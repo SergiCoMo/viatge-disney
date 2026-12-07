@@ -97,12 +97,14 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tel{white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(max-width:640px){.view{padding-top:20px}.day,.card{padding:14px}.cards{margin-top:18px;gap:10px}.days{gap:10px}td.n{white-space:nowrap}}
 /* weather */
-.wx{display:flex;align-items:center;gap:12px;margin:-2px 0 12px;padding:8px 14px 8px 8px;border-radius:16px;background:linear-gradient(135deg,light-dark(#eef3ff,#252a58),light-dark(#fff6e6,#2c2546));border:1px solid var(--line);width:fit-content;max-width:100%}
-.wx:empty{display:none}
-.wx .wi{width:52px;height:52px;flex:none}.wx .tt{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
-.wx .mx{font-size:24px;font-weight:800;color:var(--red)}.wx .mn{font-size:18px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}
-.wx .pp{display:inline-flex;align-items:center;gap:3px;font-size:14px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}.wx .pp svg{width:11px;height:13px}
-.wx .lb{display:block;font-size:12px;color:var(--soft);margin-top:1px}
+.wx{float:right;display:flex;align-items:center;gap:6px;margin:2px 0 0 8px;padding:3px 10px 3px 4px;border-radius:999px;background:linear-gradient(135deg,light-dark(#eef3ff,#252a58),light-dark(#fff6e6,#2c2546));border:1px solid var(--line)}
+.wx:empty{display:none}.wx.cl0{border-style:dashed}
+.wx .wi{width:36px;height:36px;flex:none}.wx .tt{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx .mx{font-size:19px;font-weight:800;color:var(--red)}.wx .mn{font-size:15px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}
+.wx .pp{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}.wx .pp svg{width:9px;height:11px}
+.day .sub{clear:right}
+.day{container-type:inline-size}
+@container (max-width:280px){.day .wx{float:none;display:flex;width:fit-content;margin:0 0 10px}}
 .wxnow{display:flex;align-items:center;gap:14px;margin:4px 0 22px;padding:14px 18px 14px 12px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#232766,#433594 60%,#c2185b);box-shadow:0 8px 24px rgba(35,39,102,.25);max-width:560px}
 .wxnow .wi{width:78px;height:78px;flex:none}.wxnow .t{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .wxnow .s{font-size:15px;opacity:.92;margin-top:4px}.wxnow .w{font-size:13px;opacity:.85;margin-top:3px;display:flex;align-items:center;gap:6px}
@@ -347,8 +349,8 @@ function icon(k,night){const s=night?MOON:SUN,sp=night?MOONP:SUNP;
  const b={sun:s,partly:sp+CL,cloud:CL,fog:CLF+FOG,drizzle:sp+CLD+drops(2),rain:CLD+drops(3),snow:CLD+FLAKES,storm:CLS+BOLT}[k];
  return `<svg class="wi" viewBox="0 0 64 64" role="img" aria-label="${LBL[k]}">${b}</svg>`}
 function badge(el,f){const l=LOC[el.dataset.loc];
- if(f){el.innerHTML=icon(f.k)+`<div><div class="tt"><span class="mx">${f.mx}°</span><span class="mn">${f.mn}°</span><span class="pp" title="Probabilitat de pluja">${drop}${f.p}%</span></div><span class="lb">${LBL[f.k]} · previsió per a ${l.n}</span></div>`;return}
- const c=CLIM[el.dataset.d];el.innerHTML=icon('partly')+`<div><div class="tt"><span class="mx">${c[0]}°</span><span class="mn">${c[1]}°</span><span class="pp" title="Dies amb pluja">${drop}40%</span></div><span class="lb">El temps habitual a principis de gener · la previsió surt 16 dies abans</span></div>`}
+ if(f){el.classList.remove('cl0');el.title=`${LBL[f.k]} · previsió per a ${l.n}: màxima ${f.mx}°, mínima ${f.mn}°, pluja ${f.p}%`;el.innerHTML=icon(f.k)+`<div class="tt"><span class="mx">${f.mx}°</span><span class="mn">${f.mn}°</span><span class="pp">${drop}${f.p}%</span></div>`;return}
+ const c=CLIM[el.dataset.d];el.classList.add('cl0');el.title=`Temps habitual a principis de gener: màxima ${c[0]}°, mínima ${c[1]}°, plou 4 de cada 10 dies. La previsió real surt 16 dies abans.`;el.innerHTML=icon('partly')+`<div class="tt"><span class="mx">${c[0]}°</span><span class="mn">${c[1]}°</span><span class="pp">${drop}40%</span></div>`}
 const days=[...document.querySelectorAll('.wx[data-d]')];days.forEach(el=>badge(el,null));
 const url=(l,cur)=>`https://api.open-meteo.com/v1/forecast?latitude=${l.la}&longitude=${l.lo}${cur?'&current=temperature_2m,apparent_temperature,weather_code,is_day':''}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=16`;
 const now=document.getElementById('wxnow');
