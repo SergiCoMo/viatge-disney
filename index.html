@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Viatge a Disneyland Paris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Parisienne&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festive family trip, Parisian winter magic, still practical on a phone
+   IDEA: a Paris street plaque and a night sky over Haussmann rooftops with the Eiffel Tower lit up
+   PICTURE: SVG skyline: violet night, fireworks, snow, golden Eiffel Tower, mansard roofs with lit windows
+   COLOUR and TYPE: bleu nuit to violet field, blush paper, raspberry accent, gold only in light; Playfair Display titles, Parisienne tagline, Figtree text
+   LAYOUT: skyline header, enamel-plaque tabs, plaque day headings, cards; restaurants voting list; map */
+:root{color-scheme:light dark;--bg:light-dark(#fffafb,#15132c);--paper:light-dark(#fbeef2,#211d40);--ink:light-dark(#1d1a3d,#f2eff9);--soft:light-dark(#6b6483,#b7b0cf);--line:light-dark(#f0d8e0,#36315b);--sea:#232766;--sea2:#433594;--red:#c2185b;--redsoft:light-dark(#fde4ed,#3e1a30);--gold:#f1c76b;--rose:#f6c7d3;--plaque:#1f3f8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,#141850 0%,#2b2770 55%,#46337f 100%);color:#fff}
+.script{font-family:Parisienne,cursive;font-size:30px;color:var(--rose);margin:0 0 2px!important;line-height:1}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:28px;padding-bottom:18px}
+.hero h1{font-size:clamp(34px,6vw,52px)}
+.hero p{margin:10px 0 0;color:#e4def5;font-size:17px}
+.hero svg{width:100%;height:auto;display:block}
+.tabs{position:sticky;top:0;z-index:5;background:#46337f;box-shadow:0 2px 0 var(--gold)}
+.tabs .wrap{display:flex;gap:6px;padding-top:8px}
+.tabs a{color:#fff;text-decoration:none;padding:11px 18px;border-radius:10px 10px 0 0;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-weight:600;min-height:44px;-webkit-tap-highlight-color:transparent}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--red);box-shadow:none}
+.tabs .s{display:none}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr) 118px;align-items:center;padding-top:18px;padding-bottom:14px;gap:12px}.hero h1{font-size:28px}.hero p{font-size:15px;margin-top:6px}.hero svg{max-height:140px}
+.tabs .wrap{padding-left:8px;padding-right:8px;gap:4px}.tabs a{flex:1 1 0;text-align:center;padding:12px 4px;font-size:15px}.tabs .l{display:none}.tabs .s{display:inline}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="script">Bon voyage!</p>
+      <h1>Disneyland Paris<br>4–7 de gener de 2027</h1>
+      <p>8 viatgers, 3 famílies · Disney Newport Bay Club · 3 nits amb mitja pensió</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 420 230">
+        <defs><linearGradient id="tw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#e3a843"/></linearGradient>
+          <g id="ray"><path d="M0 -9V-25"/></g></defs>
+        <g fill="#fff"><circle cx="30" cy="24" r="1.5" opacity=".8"/><circle cx="150" cy="14" r="1.2" opacity=".7"/><circle cx="250" cy="22" r="1.4" opacity=".8"/><circle cx="398" cy="70" r="1.2" opacity=".7"/><circle cx="60" cy="110" r="1.1" opacity=".6"/><circle cx="270" cy="96" r="1.2" opacity=".6"/></g>
+        <path d="M330 32 L420 8 L420 22 Z" fill="#fff" opacity=".13"/><path d="M330 32 L240 6 L240 18 Z" fill="#fff" opacity=".08"/>
+        <g transform="translate(95 68)" stroke="var(--rose)" stroke-width="2.4" stroke-linecap="round"><use href="#ray"/><use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(120)"/><use href="#ray" transform="rotate(150)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(210)"/><use href="#ray" transform="rotate(240)"/><use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(300)"/><use href="#ray" transform="rotate(330)"/></g>
+        <g transform="translate(205 46) scale(.62)" stroke="var(--gold)" stroke-width="2.6" stroke-linecap="round"><use href="#ray"/><use href="#ray" transform="rotate(36)"/><use href="#ray" transform="rotate(72)"/><use href="#ray" transform="rotate(108)"/><use href="#ray" transform="rotate(144)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(216)"/><use href="#ray" transform="rotate(252)"/><use href="#ray" transform="rotate(288)"/><use href="#ray" transform="rotate(324)"/></g>
+        <g fill="#fff" opacity=".9"><circle cx="95" cy="68" r="3"/><circle cx="205" cy="46" r="2.4"/></g>
+        <path d="M296 210 Q316 152 322 114 L338 114 Q344 152 364 210 Z" fill="url(#tw)"/>
+        <path d="M309 210 Q330 170 351 210 Z" fill="#3c3080"/>
+        <path d="M316 180 L344 162 M344 180 L316 162 M322 142 L338 126 M338 142 L322 126" stroke="#8a5a1c" stroke-opacity=".4" stroke-width="1.5"/>
+        <rect x="309" y="152" width="42" height="5" rx="1" fill="#fff0c2"/><rect x="317" y="112" width="26" height="4" rx="1" fill="#fff0c2"/>
+        <path d="M322 114 L327.5 50 L332.5 50 L338 114 Z" fill="url(#tw)"/>
+        <rect x="325.5" y="43" width="9" height="8" rx="1" fill="#fff0c2"/><path d="M330 43V26" stroke="#fff0c2" stroke-width="2"/>
+        <path d="M0 230V194l12-10h46l10 10v-7h8v7l12-10h52l10 10v-8h8v8l12-11h52l10 11v-6h8v6l12-9h48l10 9v-7h8v7l12-10h50l10 10v-6h8v6l10-8h10v38z" fill="#14123a"/>
+        <g fill="var(--gold)" opacity=".85"><rect x="20" y="200" width="7" height="9"/><rect x="40" y="200" width="7" height="9"/><rect x="104" y="202" width="7" height="9"/><rect x="124" y="214" width="7" height="9"/><rect x="186" y="201" width="7" height="9"/><rect x="206" y="214" width="7" height="9"/><rect x="262" y="203" width="7" height="9"/><rect x="292" y="215" width="7" height="9"/><rect x="342" y="202" width="7" height="9"/><rect x="380" y="214" width="7" height="9"/></g>
+        <g fill="#fff" opacity=".75"><circle cx="48" cy="150" r="1.6"/><circle cx="130" cy="128" r="1.3"/><circle cx="176" cy="160" r="1.8"/><circle cx="236" cy="140" r="1.3"/><circle cx="270" cy="172" r="1.6"/><circle cx="392" cy="150" r="1.8"/><circle cx="12" cy="90" r="1.3"/><circle cx="380" cy="110" r="1.3"/></g>
+      </svg>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Seccions"><div class="wrap">
+  <a href="#resum" id="t-resum"><span class="l">Resum del viatge</span><span class="s">Resum</span></a>
+  <a href="#restaurants" id="t-restaurants"><span class="l">Triem restaurants</span><span class="s">Restaurants</span></a>
+  <a href="#mapa" id="t-mapa"><span class="l">Mapa i temps a peu</span><span class="s">Mapa</span></a>
+</div></nav>
+
+<style>
+.view{display:none;padding-top:28px;padding-bottom:56px}.view.on{display:block}
+.days{display:grid;gap:14px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.day{background:var(--paper);border-radius:18px;padding:18px}
+.day h3{display:inline-block;margin-bottom:12px;background:var(--plaque);color:#fff;font-size:18px;padding:7px 14px 8px;border-radius:7px;border:3px solid #2f6a4f;box-shadow:inset 0 0 0 2px #fff}.day .sub{color:var(--soft);font-size:14px;margin:-6px 0 10px}
+.day ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.day li{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;font-size:15px}
+.day li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.day li.meal{color:var(--red);font-weight:600}
+.cards{display:grid;gap:14px;margin-top:28px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--bg)}
+.card h3{margin-bottom:8px;color:var(--red)}.card p{margin:6px 0}.card ul{margin:6px 0;padding-left:20px}
+.card .k{color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px}
+th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.warn{background:var(--redsoft);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.tel{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.view{padding-top:20px}.day,.card{padding:14px}.cards{margin-top:18px;gap:10px}.days{gap:10px}td.n{white-space:nowrap}}
+</style>
+<main>
+<section class="view wrap" id="v-resum" aria-labelledby="h-resum">
+  <h2 id="h-resum">El viatge, dia a dia</h2>
+  <div class="days">
+    <article class="day"><h3>Dilluns 4</h3><p class="sub">Viatge i primera tarda de parc</p><ol>
+      <li><b>~04:30</b><span>Sortida de casa cap a l'aeroport</span></li>
+      <li><b>05:00</b><span>Trobada a la T1 de Barcelona</span></li>
+      <li><b>07:10</b><span>Vol VY8018 cap a París Orly</span></li>
+      <li><b>09:45</b><span>Transfer a l'hotel des de les arribades</span></li>
+      <li><b>~10:45</b><span>Hotel: deixem maletes i cap als parcs</span></li>
+      <li class="meal"><b>~19:30</b><span>Sopar (restaurant per triar)</span></li></ol></article>
+    <article class="day"><h3>Dimarts 5</h3><p class="sub">Dia complet de parcs</p><ol>
+      <li><b>~07:30</b><span>Esmorzar a l'hotel</span></li>
+      <li><b>08:30</b><span>Entrada anticipada als parcs</span></li>
+      <li><b>09:30</b><span>Parcs oberts fins a les 21:00</span></li>
+      <li class="meal"><b>~19:00</b><span>Sopar (restaurant per triar)</span></li>
+      <li><b>20:20</b><span>Espectacle de Doctor Strange (o 21:05)</span></li>
+      <li><b>Nit</b><span>Nit de Reis</span></li></ol></article>
+    <article class="day"><h3>Dimecres 6</h3><p class="sub">Excursió a París</p><ol>
+      <li><b>10:35</b><span>Bus a París des del Disney Hotel New York</span></li>
+      <li><b>Matí</b><span>Bus turístic hop-on hop-off i dinar</span></li>
+      <li><b>16:00</b><span>Trobada a la Place de Sydney (Torre Eiffel)</span></li>
+      <li><b>16:15</b><span>Torre Eiffel i després creuer pel Sena</span></li>
+      <li><b>19:00</b><span>Bus de tornada (o tren RER A)</span></li>
+      <li class="meal"><b>~20:45</b><span>Sopar a prop de l'hotel</span></li></ol></article>
+    <article class="day"><h3>Dijous 7</h3><p class="sub">Últim dia · aniversari de l'Antonia</p><ol>
+      <li><b>11:00</b><span>Check-out i maletes a la consigna</span></li>
+      <li><b>Matí</b><span>Darreres hores de parcs</span></li>
+      <li><b>17:55</b><span>Transfer a Orly des de l'hotel</span></li>
+      <li><b>21:55</b><span>Vol VY8027 cap a Barcelona</span></li>
+      <li><b>23:35</b><span>Arribada a la T1</span></li></ol></article>
+  </div>
+
+  <div class="cards">
+    <article class="card"><h3>Vols (Vueling)</h3>
+      <p><b>Anada</b> · dl 4 · VY8018 · 07:10 Barcelona T1 → 09:00 París Orly</p>
+      <p><b>Tornada</b> · dj 7 · VY8027 · 21:55 París Orly → 23:35 Barcelona</p>
+      <p class="k">El check-in en línia s'obre 24 h abans de cada vol. Seients sense triar.</p></article>
+    <article class="card"><h3>Equipatge</h3>
+      <p>Tothom pot portar una bossa de 40 × 30 × 20 cm sota el seient. A més:</p>
+      <table class="stack"><thead><tr><th>Família</th><th>Facturada 20 kg</th><th>Cabina 10 kg</th></tr></thead><tbody>
+        <tr><td>Pili, Toni i Sara</td><td>1 (Toni)</td><td>Cap</td></tr>
+        <tr><td>Alicia, Lola i Sergi</td><td>1 (Alicia)</td><td>Cap</td></tr>
+        <tr><td>Antonio i Antonia</td><td>1 (Antonia)</td><td>2</td></tr></tbody></table>
+      <p class="warn">Una maleta de rodes de cabina no hi cap si no està contractada.</p></article>
+    <article class="card"><h3>Hotel</h3>
+      <p><b>Disney Newport Bay Club</b>, Avenue Robert Schuman, 77700 Coupvray · <span class="tel">+33 1 66 30 50 10</span></p>
+      <p>Habitacions a partir de les 15:00 · sortida abans de les 11:00 · consigna de maletes.</p>
+      <p>Mitja pensió: esmorzar a l'hotel i un sopar cada nit. Entrades als parcs incloses.</p></article>
+    <article class="card"><h3>Transfers a París</h3>
+      <p><b>Orly → hotel</b> · dl 4 a les 09:45. El xofer espera a les arribades amb un cartell amb el nom d'<b>Antonia García Ratia</b>.</p>
+      <p><b>Hotel → Orly</b> · dj 7 a les 17:55. El xofer espera només 15 minuts: cal ser-hi a l'hora.</p>
+      <p class="k">Sun Transfer: <span class="tel">+34 931 81 68 96</span></p></article>
+    <article class="card"><h3>Dimecres a París</h3>
+      <p>Bus a les 10:35 des del Disney Hotel New York, a pocs minuts a peu del nostre hotel. Torna a les 19:00 des del peu de la Torre Eiffel.</p>
+      <p>Torre Eiffel (1a i 2a planta) a les 16:15 i creuer d'una hora. Ens hi trobem a les 16:00 a la Place de Sydney. Porteu auriculars per a l'audioguia.</p>
+      <p class="warn">El creuer acaba just quan surt el bus. Si no hi arribem, tornem amb el tren RER A fins a Marne-la-Vallée–Chessy.</p></article>
+    <article class="card"><h3>Què cal portar</h3><ul>
+      <li>DNI o passaport vigent, també les nenes</li>
+      <li>Targeta sanitària europea</li>
+      <li>Mòbil amb itinerància, carregador i bateria externa</li>
+      <li>Roba d'abric i impermeable</li>
+      <li>Auriculars (audioguies del dia 6)</li></ul></article>
+    <article class="card"><h3>Telèfons útils</h3>
+      <table><tbody>
+        <tr><td>Emergències a França</td><td class="n tel">112</td></tr>
+        <tr><td>Hotel</td><td class="n tel">+33 1 66 30 50 10</td></tr>
+        <tr><td>Transfers (Sun Transfer)</td><td class="n tel">+34 931 81 68 96</td></tr>
+        <tr><td>Torre Eiffel i bus (Extime, WhatsApp)</td><td class="n tel">+33 6 14 96 42 81</td></tr>
+        <tr><td>Assegurança, assistència 24 h</td><td class="n tel">+34 91 197 62 31</td></tr></tbody></table>
+      <p class="k">L'assegurança (pòlissa 913541) cobreix la Pili, la Sara, en Sergi i la Lola.</p></article>
+  </div>
+</section>
+
+<style>
+.intro{max-width:70ch}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.who button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600}
+.who button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.status{font-size:14px;color:var(--soft);min-height:1.5em}
+.tally{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin:18px 0 26px}
+.tally article{background:var(--paper);border-radius:14px;padding:16px}
+.tally h3{font-size:17px;margin-bottom:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px;margin-bottom:8px}
+.bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line)}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--red)}
+.empty{color:var(--soft);font-size:15px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:44px}
+.filters button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.rest{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.rest .meta{font-size:14px;color:var(--soft)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--paper);margin-right:4px}
+.tag.c{background:var(--redsoft)}
+.nights{display:flex;gap:6px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.nights button{flex:1 1 80px;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;min-height:44px;font-size:14px;font-weight:600}
+.nights button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.nights button:disabled{opacity:.45;cursor:not-allowed}
+.nights small{display:block;font-weight:400;font-size:12px}
+.copy{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.copy button{background:var(--sea);color:#fff;border:0;border-radius:10px;padding:12px 18px;min-height:44px;font-weight:600}
+@media(max-width:640px){
+.who,.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}
+.who button,.filters button{flex:none}
+.tally{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}
+.tally article{flex:0 0 82%;scroll-snap-align:start}
+.list{grid-template-columns:1fr}.rest{padding:14px}
+.copy{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;border-top:1px solid var(--line)}
+.copy button{width:100%}}
+</style>
+<section class="view wrap" id="v-restaurants" aria-labelledby="h-rest">
+  <h2 id="h-rest">Triem on sopem</h2>
+  <p class="intro">Cada família marca els restaurants que li agraden per a cada nit. Quan ho tingueu, premeu el botó de baix «Copia les nostres tries» i enganxeu-ho al grup de WhatsApp: els més votats seran els primers que intentarem reservar. Els restaurants dels parcs tanquen a les 21:00, per això el dimecres, que tornem tard de París, només surten els de fora dels parcs.</p>
+  <div class="who" role="group" aria-label="La vostra família" id="who"></div>
+  <p class="status" id="status" role="status">Primer, digueu quina família sou.</p>
+  <div class="tally" id="tally" hidden></div>
+  <div class="filters" role="group" aria-label="Filtrar per zona" id="filters"></div>
+  <div class="list" id="list"></div>
+  <div class="copy"><button type="button" id="copyBtn">Copia les nostres tries per al WhatsApp</button><span class="status" id="copyMsg"></span></div>
+</section>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
+.ctl span{font-weight:600;margin-right:2px}
+.ctl button{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
+.ctl button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.mapbox{background:var(--paper);border-radius:16px;padding:8px;margin-top:12px}
+.mapbox svg{width:100%;height:auto;display:block}
+.mapbox text{font-family:Figtree,system-ui,sans-serif}
+.zone-l{font:700 15px 'Playfair Display',Georgia,serif;fill:var(--soft)}
+.nd{cursor:pointer}.nd circle.dot{stroke:var(--bg);stroke-width:2}
+.nd text{font-size:14px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.nd .t{font-weight:700;fill:var(--red)}
+.edge{stroke:var(--soft);stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
+.route{stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.detail{margin:12px 0 0;font-size:17px;min-height:1.6em}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.tt{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:22px}
+.tt article{border:1px solid var(--line);border-radius:14px;padding:16px}
+.tt h3{margin-bottom:6px}
+.tt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.tt ul{list-style:none;margin:0;padding:0}.tt li:last-child{border:0}
+.tt li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tt li small{display:block;color:var(--soft)}
+@media(max-width:640px){
+.ctl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px)}
+.ctl button,.ctl span{flex:none}
+.mapbox{margin-inline:calc(-1*max(4vw,16px));border-radius:0;padding:4px}
+.nd text{font-size:16px}
+.zone-l{font-size:17px}
+.detail{font-size:16px}}
+</style>
+<section class="view wrap" id="v-mapa" aria-labelledby="h-mapa">
+  <h2 id="h-mapa">On som i quant es triga a peu</h2>
+  <p class="intro">Esquema del complex Disney, no a escala ni orientat al nord. Trieu un punt de sortida i el ritme, i toqueu qualsevol lloc del mapa per veure'n el camí. Els temps són a peu i aproximats; a l'entrada dels parcs cal afegir-hi el control de seguretat.</p>
+  <div class="ctl" role="group" aria-label="Punt de sortida" id="origins"><span>Des de:</span></div>
+  <div class="ctl" role="group" aria-label="Ritme" id="paces"><span>Ritme:</span></div>
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 720" role="img" aria-label="Esquema del complex Disneyland Paris amb hotels, Disney Village, estació i parcs">
+    <g id="zones"></g><g id="edges"></g><path id="route" class="route" d=""/><g id="nodes"></g>
+  </svg></div>
+  <p class="detail" id="detail" role="status">Toqueu un lloc del mapa.</p>
+  <div class="legend"><span><i style="background:var(--sea)"></i>Hotels</span><span><i style="background:var(--red)"></i>Zones dels parcs</span><span><i style="background:#2f8f6b"></i>Transport i trobades</span><span><i style="background:#b07d12"></i>Disney Village</span></div>
+  <div class="tt" id="tt"></div>
+  <p class="k" style="color:var(--soft);font-size:14px;margin-top:18px">Distàncies aproximades. L'única mesura publicada és la del nostre hotel a l'entrada del parc, uns 950 m o 14 minuts a ritme normal (<a href="https://www.mycastleclub.co.uk/disneyland-paris-tips-guides/which-disneyland-paris-hotel-is-closest-to-the-park/">My Castle Club</a>). La resta són estimacions sobre l'esquema. El bus llançadora gratuït de l'hotel deixa a l'estació d'autobusos, al costat de l'estació de tren.</p>
+</section>
+</main>
+
+<script>
+{
+const FAMS=[{id:'pili-toni-sara',n:'Pili, Toni i Sara'},{id:'alicia-lola-sergi',n:'Alicia, Lola i Sergi'},{id:'antonio-antonia',n:'Antonio i Antonia'}];
+const NIGHTS=[{id:'d4',n:'Dl 4'},{id:'d5',n:'Dt 5'},{id:'d6',n:'Dc 6'}];
+const ZONES={hotel:'Hotels',village:'Disney Village',park:'Parcs'};
+const R=[
+['capecod','Cape Cod','Newport Bay Club (el nostre hotel)','hotel','Bufet','0 min','Bufet variat d\'estil mediterrani. El més còmode després d\'un dia llarg.'],
+['yacht','Yacht Club','Newport Bay Club (el nostre hotel)','hotel','Taula','0 min','Restaurant de temàtica nàutica, amb peix i carn.'],
+['downtown','Downtown Restaurant','Disney Hotel New York','hotel','Bufet','5–10 min','Bufet americà i italià, en un hotel decorat amb art de Marvel.'],
+['manhattan','Manhattan Restaurant','Disney Hotel New York','hotel','Taula','5–10 min','Cuina italiana en un ambient elegant.'],
+['hunters','Hunter\'s Grill','Disney Sequoia Lodge','hotel','Bufet','~10 min','Graella i rostits en un refugi de muntanya.'],
+['annettes','Annette\'s Diner','Disney Village','village','Taula','~14 min','Diner dels anys 50: hamburgueses i batuts.'],
+['steakhouse','The Steakhouse','Disney Village','village','Taula','10–15 min','Carn a la brasa, ambient tranquil.'],
+['billybob','La Grange at Billy Bob\'s','Disney Village','village','Bufet','10–15 min','Bufet tex-mex i americà en un saló de l\'Oest.'],
+['plaza','Plaza Gardens','Disneyland Park · Main Street','park','Bufet','15–20 min','Bufet d\'estil francès en un saló victorià.'],
+['agrabah','Agrabah Café','Disneyland Park · Adventureland','park','Bufet','20–25 min','Cuina de l\'Orient Mitjà en un basar àrab.'],
+['silverspur','Silver Spur Steakhouse','Disneyland Park · Frontierland','park','Taula','20–25 min','Carns a la brasa en una casa de l\'Oest.'],
+['lucky','Lucky Nugget Saloon','Disneyland Park · Frontierland','park','Taula','20–25 min','Cuina americana i tex-mex en un saló de l\'Oest.'],
+['captainjack','Captain Jack\'s','Disneyland Park · Adventureland','park','Taula','20–25 min','Cuina caribenya dins del decorat de Pirates of the Caribbean.',1],
+['walts','Walt\'s – An American Restaurant','Disneyland Park · Main Street','park','Taula','15–20 min','Restaurant elegant de cuina americana.',1],
+['remy','Bistrot Chez Rémy','Disney Adventure World · Ratatouille','park','Taula','15–20 min','Cuina francesa com si fóssim de la mida d\'una rata.',1],
+['pym','PYM Kitchen','Disney Adventure World · Avengers Campus','park','Bufet','15–20 min','Bufet Marvel amb plats de mides canviants, al costat de l\'espectacle.']
+].map(a=>({id:a[0],name:a[1],where:a[2],zone:a[3],type:a[4],walk:a[5],desc:a[6],check:!!a[7]}));
+const IDS=new Set(R.map(r=>r.id));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({d4:[],d5:[],d6:[]});
+let votes={};FAMS.forEach(f=>votes[f.id]=blank());
+let me=null,zone='all',db=null,canWrite=true,shared=false,timer=null,pending=false,loadTimer=null;
+try{const v=JSON.parse(localStorage.getItem('dlp-votes')||'null');if(v)for(const f of FAMS)if(v[f.id])votes[f.id]=clean(v[f.id]);me=localStorage.getItem('dlp-fam')}catch(e){}
+if(!FAMS.some(f=>f.id===me))me=null;
+
+function clean(d){const o=blank();for(const n of NIGHTS){const a=d&&Array.isArray(d[n.id])?d[n.id]:[];o[n.id]=[...new Set(a.filter(x=>typeof x==='string'&&IDS.has(x)))]}o.d6=o.d6.filter(id=>R.find(r=>r.id===id).zone!=='park');return o}
+function saveLocal(){try{localStorage.setItem('dlp-votes',JSON.stringify(votes));if(me)localStorage.setItem('dlp-fam',me)}catch(e){}}
+function status(t){$('#status').textContent=t}
+
+function route(){const h=location.hash.slice(1);const v=['restaurants','mapa'].includes(h)?h:'resum';for(const k of ['resum','restaurants','mapa']){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}}
+addEventListener('hashchange',route);route();
+
+function renderWho(){$('#who').innerHTML=FAMS.map(f=>`<button type="button" data-f="${f.id}" aria-pressed="${f.id===me}">${esc(f.n)}</button>`).join('')}
+function renderFilters(){const opts=[['all','Tots'],...Object.entries(ZONES)];$('#filters').innerHTML=opts.map(([k,n])=>`<button type="button" data-z="${k}" aria-pressed="${k===zone}">${esc(n)}</button>`).join('')}
+function renderTally(){
+  $('#tally').innerHTML=NIGHTS.map(n=>{const c={};for(const f of FAMS)for(const id of votes[f.id][n.id])c[id]=(c[id]||0)+1;
+    const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const rows=top.length?top.map(([id,k])=>{const r=R.find(x=>x.id===id);return `<div class="row"><span>${esc(r.name)}</span><span>${k} de 3</span><div class="bar"><i style="width:${Math.round(k/3*100)}%"></i></div></div>`}).join(''):'<p class="empty">Encara no hi ha vots.</p>';
+    return `<article><h3>Sopar del ${esc(n.n.replace('Dl','dilluns').replace('Dt','dimarts').replace('Dc','dimecres'))}</h3>${rows}</article>`}).join('')}
+function renderList(){
+  const mine=me?votes[me]:null;
+  $('#list').innerHTML=R.filter(r=>zone==='all'||r.zone===zone).map(r=>`<article class="rest"><h3>${esc(r.name)}</h3>
+    <div class="meta">${esc(r.where)} · ${esc(r.walk)} a peu</div>
+    <div><span class="tag">${esc(r.type)}</span>${r.check?'<span class="tag c">Confirmar que entra al pla</span>':''}</div>
+    <p style="margin:2px 0">${esc(r.desc)}</p>
+    <div class="nights">${NIGHTS.map(n=>{const off=n.id==='d6'&&r.zone==='park';const on=!!mine&&mine[n.id].includes(r.id);
+      return `<button type="button" data-r="${r.id}" data-n="${n.id}" aria-pressed="${on}" ${off||!me?'disabled':''} aria-label="${esc(r.name)}, ${n.n}">${n.n}${off?'<small>tancat</small>':''}</button>`}).join('')}</div></article>`).join('')}
+function render(){renderWho();renderFilters();renderList()}
+
+$('#who').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;me=b.dataset.f;saveLocal();render();status(shared?'Les vostres tries es comparteixen amb tothom.':'Marqueu els restaurants que us agraden.')});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zone=b.dataset.z;renderFilters();renderList()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b||b.disabled||!me)return;
+  const arr=votes[me][b.dataset.n];const i=arr.indexOf(b.dataset.r);if(i>=0)arr.splice(i,1);else arr.push(b.dataset.r);
+  saveLocal();renderList();status('Desat en aquest mòbil. Quan acabeu, copieu les tries i envieu-les al grup.')});
+
+function queueWrite(){if(!db||!canWrite){status('Les tries es guarden en aquest mòbil. Feu servir el botó de copiar per enviar-les al grup.');return}
+  pending=true;clearTimeout(timer);status('Desant…');timer=setTimeout(write,800)}
+async function write(){const fam=me;try{await db.doc('votes/'+fam).set({...votes[fam],at:new Date().toISOString()});status('Desat. Tothom veu les vostres tries.')}
+  catch(e){canWrite=false;status('No s\'ha pogut desar per a tothom: les tries es queden en aquest mòbil. Feu servir el botó de copiar.')}
+  finally{pending=false}}
+
+$('#copyBtn').addEventListener('click',async()=>{
+  if(!me){$('#copyMsg').textContent='Primer trieu la vostra família.';return}
+  const f=FAMS.find(x=>x.id===me);
+  const lines=[`Sopars Disney · tries de ${f.n}:`];
+  for(const n of NIGHTS){const names=votes[me][n.id].map(id=>R.find(r=>r.id===id).name);lines.push(`${n.n}: ${names.length?names.join(', '):'sense preferència'}`)}
+  const txt=lines.join('\n');
+  try{await navigator.clipboard.writeText(txt);$('#copyMsg').textContent='Copiat. Enganxeu-lo al grup.'}catch(e){$('#copyMsg').textContent=txt}});
+
+render();
+if(me)status('Marqueu els restaurants que us agraden.');
+
+}
+</script>
+<script>
+{
+const C={hotel:'var(--sea)',park:'var(--red)',tr:'#2f8f6b',vil:'#b07d12',j:'transparent'};
+const N={
+ nbc:{l:'Newport Bay Club',k:'hotel'},lakeN:{l:'',k:'j'},hny:{l:'Disney Hotel New York',k:'hotel'},seq:{l:'Sequoia Lodge',k:'hotel'},
+ vW:{l:'The Steakhouse',k:'vil'},vM:{l:'Billy Bob\'s',k:'vil'},vE:{l:'Annette\'s Diner',k:'vil'},
+ plaza:{l:'Entrada als parcs',s:'Entrada parcs',k:'tr'},station:{l:'Estació de tren (RER A)',s:'Estació RER A',k:'tr'},bus:{l:'Llançadora de l\'hotel',s:'Llançadora',k:'tr'},
+ gate:{l:'Entrada Disneyland Park',s:'Entrada Disneyland',k:'park'},main:{l:'Main Street',k:'park'},hub:{l:'Castell',k:'park'},adv:{l:'Adventureland',k:'park'},front:{l:'Frontierland',k:'park'},fanta:{l:'Fantasyland',k:'park'},disco:{l:'Discoveryland',k:'park'},
+ dgate:{l:'Entrada Adventure World',s:'Entrada Adventure',k:'park'},dhub:{l:'Plaça central',k:'park'},aven:{l:'Avengers Campus',k:'park'},pixar:{l:'Worlds of Pixar',k:'park'},frozen:{l:'World of Frozen',k:'park'}};
+const LAY={
+ land:{vb:'0 0 1000 720',
+  zones:'<rect x="575" y="20" width="405" height="310" rx="28" fill="var(--red)" fill-opacity=".09"/><text class="zone-l" x="595" y="48">Disneyland Park</text><rect x="250" y="20" width="300" height="290" rx="28" fill="var(--sea2)" fill-opacity=".12"/><text class="zone-l" x="270" y="48">Disney Adventure World</text><path d="M640 455 L380 560" stroke="var(--soft)" stroke-opacity=".18" stroke-width="44" stroke-linecap="round"/><text class="zone-l" x="470" y="490" transform="rotate(-21 470 490)">Disney Village</text><ellipse cx="260" cy="610" rx="150" ry="52" fill="#5b8bd0" fill-opacity=".3"/><text class="zone-l" x="215" y="642">Llac Disney</text>',
+  p:{nbc:[110,575,-6,28,'start'],lakeN:[250,535],hny:[405,610,14,24,'start'],seq:[260,690,16,5,'start'],vW:[450,545,-12,-12,'end'],vM:[535,510,0,28,'middle'],vE:[612,478,14,22,'start'],plaza:[650,400,-14,5,'end'],station:[770,420,14,5,'start'],bus:[775,480,14,5,'start'],gate:[770,322,14,5,'start'],main:[770,262,14,5,'start'],hub:[770,190,14,5,'start'],adv:[655,235,0,27,'middle'],front:[650,112,-12,5,'end'],fanta:[800,88,14,5,'start'],disco:[900,215,0,26,'middle'],dgate:[520,300,-12,5,'end'],dhub:[440,235,0,27,'middle'],aven:[315,205,0,26,'middle'],pixar:[320,95,0,-14,'middle'],frozen:[470,110,0,-14,'middle']}},
+ port:{vb:'0 0 500 1010',short:true,
+  zones:'<rect x="10" y="14" width="480" height="318" rx="22" fill="var(--red)" fill-opacity=".09"/><text class="zone-l" x="26" y="42">Disneyland Park</text><rect x="10" y="350" width="262" height="236" rx="22" fill="var(--sea2)" fill-opacity=".12"/><text class="zone-l" x="26" y="378">Disney Adventure World</text><path d="M305 685 L205 835" stroke="var(--soft)" stroke-opacity=".18" stroke-width="40" stroke-linecap="round"/><text class="zone-l" x="290" y="810">Disney Village</text><ellipse cx="190" cy="935" rx="160" ry="46" fill="#5b8bd0" fill-opacity=".3"/><text class="zone-l" x="26" y="992">Llac Disney</text>',
+  p:{front:[60,110,12,5,'start'],fanta:[300,80,12,5,'start'],hub:[300,190,-14,5,'end'],disco:[410,175,0,28,'middle'],adv:[150,240,0,28,'middle'],main:[300,262,12,5,'start'],gate:[300,318,-14,5,'end'],
+   pixar:[40,420,12,5,'start'],frozen:[215,465,12,5,'start'],dhub:[130,515,12,5,'start'],aven:[40,550,12,5,'start'],dgate:[250,588,-12,24,'end'],
+   plaza:[315,612,12,5,'start'],station:[410,665,0,28,'middle'],bus:[420,740,0,28,'middle'],
+   vE:[300,690,-14,5,'end'],vM:[255,760,-14,5,'end'],vW:[210,830,-14,5,'end'],
+   lakeN:[180,880],hny:[330,895,0,30,'middle'],nbc:[45,912,-4,32,'start'],seq:[330,985,-14,5,'end']}}};
+let L=LAY.land;
+const E=[['nbc','lakeN',300],['lakeN','hny',150],['lakeN','vW',200],['hny','vW',100],['seq','hny',300],['nbc','seq',600],['vW','vM',120],['vM','vE',130],['vE','plaza',150],['plaza','gate',100],['plaza','dgate',150],['plaza','station',100],['station','bus',80],['gate','main',150],['main','hub',250],['hub','adv',300],['hub','front',350],['adv','front',250],['hub','fanta',200],['hub','disco',250],['dgate','dhub',150],['dhub','aven',250],['dhub','pixar',350],['dhub','frozen',250],['aven','pixar',250]];
+const INFO={
+ tr:[['nbc','Transfer a Orly (dj 7, 17:55)','Davant de l\'hotel'],['hny','Bus a París (dc 6, 10:35)','Magic Ways'],['plaza','Control de seguretat dels parcs',''],['station','Tren RER A a París','Marne-la-Vallée–Chessy'],['bus','Bus llançadora gratuït als hotels','Estació d\'autobusos']],
+ rest:[['nbc','Cape Cod','Bufet'],['nbc','Yacht Club','Taula'],['hny','Downtown Restaurant','Bufet'],['hny','Manhattan Restaurant','Taula'],['seq','Hunter\'s Grill','Bufet'],['vW','The Steakhouse','Taula'],['vM','La Grange at Billy Bob\'s','Bufet'],['vE','Annette\'s Diner','Taula'],['main','Plaza Gardens','Bufet'],['main','Walt\'s','Taula'],['adv','Agrabah Café','Bufet'],['adv','Captain Jack\'s','Taula'],['front','Silver Spur Steakhouse','Taula'],['front','Lucky Nugget Saloon','Taula'],['aven','PYM Kitchen','Bufet'],['pixar','Bistrot Chez Rémy','Taula']],
+ atr:[['hub','Castell de la Bella Dorment',''],['adv','Pirates of the Caribbean',''],['adv','Indiana Jones',''],['front','Big Thunder Mountain',''],['front','Phantom Manor',''],['fanta','Peter Pan\'s Flight',''],['fanta','"it\'s a small world"',''],['disco','Star Wars Hyperspace Mountain',''],['disco','Buzz Lightyear Laser Blast',''],['aven','Spider-Man W.E.B. Adventure',''],['aven','Avengers Assemble: Flight Force',''],['pixar','Ratatouille: The Adventure',''],['pixar','Crush\'s Coaster',''],['frozen','Frozen Ever After',''],['dhub','The Twilight Zone Tower of Terror','']]};
+const ORIG=[['nbc','El nostre hotel'],['plaza','Entrada dels parcs'],['station','Estació'],['hny','Hotel New York (bus a París)']];
+const PACE=[[50,'Tranquil (3 km/h)'],[75,'Normal (4,5 km/h)']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const adj={};for(const k in N)adj[k]=[];for(const [a,b,m] of E){adj[a].push([b,m]);adj[b].push([a,m])}
+let from='nbc',pace=50,sel=null,dist={},prev={};
+function solve(){dist={};prev={};const q=new Set(Object.keys(N));for(const k in N)dist[k]=Infinity;dist[from]=0;
+ while(q.size){let u=null;for(const k of q)if(u===null||dist[k]<dist[u])u=k;q.delete(u);for(const [v,m] of adj[u]){const d=dist[u]+m;if(d<dist[v]){dist[v]=d;prev[v]=u}}}}
+const mins=m=>Math.max(1,Math.ceil(m/pace));
+const km=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m/10)*10+' m';
+function draw(){
+ const P=L.p;const svg=document.getElementById('map');svg.setAttribute('viewBox',L.vb);document.getElementById('zones').innerHTML=L.zones;
+ document.getElementById('edges').innerHTML=E.map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
+ document.getElementById('nodes').innerHTML=Object.entries(N).filter(([,n])=>n.k!=='j').map(([k,n])=>{const t=k===from?'sortida':mins(dist[k])+' min';const [x,y,dx,dy,an]=P[k];const lb=L.short&&n.s?n.s:n.l;
+  return `<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(t)}"><circle class="dot" cx="${x}" cy="${y}" r="${k===from?13:9}" fill="${C[n.k]}"/>
+  <text x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(lb)} <tspan class="t">${esc(t)}</tspan></text></g>`}).join('');
+ const r=document.getElementById('route');
+ if(sel&&sel!==from){const p=[];let c=sel;while(c){p.unshift(c);c=prev[c]}r.setAttribute('d','M'+p.map(k=>P[k][0]+' '+P[k][1]).join(' L'))}else r.setAttribute('d','');
+}
+function detail(){const el=document.getElementById('detail');if(!sel||sel===from){el.textContent='Toqueu un lloc del mapa per veure el camí des de '+N[from].l+'.';return}
+ const here=[...INFO.rest,...INFO.atr,...INFO.tr].filter(x=>x[0]===sel).map(x=>x[1]);
+ el.textContent=`${N[from].l} → ${N[sel].l}: ${km(dist[sel])}, uns ${mins(dist[sel])} minuts a peu.`+(here.length?' Aquí hi ha: '+here.join(', ')+'.':'')}
+function table(){const grp=[['tr','Transport i trobades'],['rest','Restaurants per sopar'],['atr','Atraccions principals']];
+ document.getElementById('tt').innerHTML=grp.map(([g,h])=>`<article><h3>${h}</h3><ul>${INFO[g].slice().sort((a,b)=>dist[a[0]]-dist[b[0]]).map(([k,n,s])=>`<li><span>${esc(n)}<small>${esc(N[k].l)}${s?' · '+esc(s):''}</small></span><b>${k===from?'aquí':mins(dist[k])+' min'}</b></li>`).join('')}</ul></article>`).join('')}
+function ctl(){document.getElementById('origins').innerHTML='<span>Des de:</span>'+ORIG.map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k===from}">${esc(n)}</button>`).join('');
+ document.getElementById('paces').innerHTML='<span>Ritme:</span>'+PACE.map(([v,n])=>`<button type="button" data-p="${v}" aria-pressed="${v===pace}">${esc(n)}</button>`).join('')}
+function all(){solve();ctl();draw();detail();table()}
+document.getElementById('origins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;from=b.dataset.o;all()});
+document.getElementById('paces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pace=+b.dataset.p;all()});
+const pick=e=>{const g=e.target.closest('.nd');if(!g)return;sel=g.dataset.k;draw();detail()};
+document.getElementById('nodes').addEventListener('click',pick);
+document.getElementById('nodes').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
+const mq=matchMedia('(max-width:640px)');const setL=()=>{L=mq.matches?LAY.port:LAY.land};setL();
+try{mq.addEventListener('change',()=>{setL();draw()})}catch(e){}
+all();
+}
+</script>
+</body>
+</html>
