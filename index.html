@@ -250,6 +250,20 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .edge{stroke:var(--soft);stroke-opacity:.35;stroke-width:3;stroke-linecap:round}
 .route{stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .detail{margin:12px 0 0;font-size:17px;min-height:1.6em}
+.detail{scroll-margin-top:72px}
+.route-box{background:var(--paper);border-radius:16px;padding:14px 16px;margin-top:12px}
+.route-box h3{font-size:19px;margin:0 0 4px}.route-box .sum{color:var(--soft);margin:0 0 10px;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:start;padding:6px 0;position:relative}
+.steps li i{width:14px;height:14px;border-radius:50%;border:3px solid var(--red);background:var(--bg);margin:4px 0 0 4px;position:relative;z-index:1}
+.steps li:first-child i,.steps li:last-child i{background:var(--red)}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:14px;top:22px;bottom:-8px;border-left:3px dotted var(--red);opacity:.5}
+.steps li span small{display:block;color:var(--soft);font-size:13px}
+.steps li b{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px}
+.here{margin-top:10px;font-size:15px}
+.rbtn{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.rbtn button{border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;background:var(--sea);color:#fff}
+.rbtn button.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .tt{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:22px}
@@ -273,11 +287,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   <div class="ctl" role="group" aria-label="Punt de sortida" id="origins"><span>Des de:</span></div>
   <div class="ctl" role="group" aria-label="Ritme" id="paces"><span>Ritme:</span></div>
   <div class="ctl" role="group" aria-label="Vista del mapa" id="views"><span>Vista:</span></div>
+  <div class="ctl" role="group" aria-label="Què es mostra" id="shows"><span>Mostrar:</span></div>
   <div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 1000 720" role="img" aria-label="Esquema del complex Disneyland Paris amb hotels, Disney Village, estació i parcs">
     <g id="zones"></g><g id="edges"></g><path id="route" class="route" d=""/><g id="nodes"></g>
   </svg></div>
   <p class="mapnote" id="mapnote" hidden>Zoom aproximat del parc: entrada a baix. Els temps compten des del punt de sortida triat; a l'entrada cal afegir-hi el control de seguretat.</p>
-  <p class="detail" id="detail" role="status">Toqueu un lloc del mapa.</p>
+  <div class="detail" id="detail" role="status">Toqueu un lloc del mapa.</div>
   <div class="legend"><span><i style="background:var(--sea)"></i>Hotels</span><span><i style="background:var(--red)"></i>Zones dels parcs</span><span><i style="background:#2f8f6b"></i>Transport i trobades</span><span><i style="background:#b07d12"></i>Disney Village</span><span><i style="background:var(--bg);border:2px solid var(--red)"></i>Restaurants (número a la llista)</span><span><i style="background:var(--red)"></i>Restaurants reservats</span></div>
   <div class="tt" id="tt"></div>
   <p class="k" style="color:var(--soft);font-size:14px;margin-top:18px">Distàncies aproximades. L'única mesura publicada és la del nostre hotel a l'entrada del parc, uns 950 m o 14 minuts a ritme normal (<a href="https://www.mycastleclub.co.uk/disneyland-paris-tips-guides/which-disneyland-paris-hotel-is-closest-to-the-park/">My Castle Club</a>). La resta són estimacions sobre l'esquema. El bus llançadora gratuït de l'hotel deixa a l'estació d'autobusos, al costat de l'estació de tren.</p>
@@ -341,7 +356,7 @@ render();
 {
 const C={atr:'#6d4bb3',rest:'var(--red)',hotel:'var(--sea)',park:'var(--red)',tr:'#2f8f6b',vil:'#b07d12',j:'transparent'};
 const N={
- nbc:{l:'Newport Bay Club',k:'hotel',b:['Cape Cod · dc 6, 21:00']},lakeN:{l:'',k:'j'},hny:{l:'Disney Hotel New York',k:'hotel'},seq:{l:'Sequoia Lodge',k:'hotel'},
+ nbc:{l:'Newport Bay Club',k:'hotel',b:['Cape Cod · dc 6, 21:00']},lakeN:{l:'',st:'Passeig vora el llac',k:'j'},hny:{l:'Disney Hotel New York',k:'hotel'},seq:{l:'Sequoia Lodge',k:'hotel'},
  vW:{l:'The Steakhouse',k:'vil'},vM:{l:'Billy Bob\'s',k:'vil'},vE:{l:'Annette\'s Diner',k:'vil'},
  plaza:{l:'Entrada als parcs',s:'Entrada parcs',k:'tr'},station:{l:'Estació de tren (RER A)',s:'Estació RER A',k:'tr'},bus:{l:'Llançadora de l\'hotel',s:'Llançadora',k:'tr'},
  gate:{l:'Entrada Disneyland Park',s:'Entrada Disneyland',k:'park'},main:{l:'Main Street',k:'park'},hub:{l:'Castell',dl:'Central Plaza',k:'park'},adv:{l:'Adventureland',k:'park',b:['Agrabah Café · dl 4, 15:30','Captain Jack\'s · dj 7, 12:45']},front:{l:'Frontierland',k:'park'},fanta:{l:'Fantasyland',k:'park'},disco:{l:'Discoveryland',k:'park'},
@@ -374,15 +389,17 @@ const PACE=[[50,'Tranquil (3 km/h)'],[75,'Normal (4,5 km/h)']];
 const VIEWS=[['all','Tot el complex'],['dlp','Disneyland Park'],['daw','Disney Adventure World']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const adj={};for(const k in N)adj[k]=[];for(const [a,b,m] of E){adj[a].push([b,m]);adj[b].push([a,m])}
-let from='nbc',pace=50,sel=null,dist={},prev={},view='all';
+let from='nbc',pace=50,sel=null,dist={},prev={},view='all',show='all';
+const SHOWS=[['all','Tot'],['rest','Restaurants'],['atr','Atraccions']];
+const vis=k=>{const n=N[k];return !(n.k==='rest'&&show==='atr')&&!(n.k==='atr'&&show==='rest')};
 function solve(){dist={};prev={};const q=new Set(Object.keys(N));for(const k in N)dist[k]=Infinity;dist[from]=0;
  while(q.size){let u=null;for(const k of q)if(u===null||dist[k]<dist[u])u=k;q.delete(u);for(const [v,m] of adj[u]){const d=dist[u]+m;if(d<dist[v]){dist[v]=d;prev[v]=u}}}}
 const mins=m=>Math.max(1,Math.ceil(m/pace));
 const km=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m/10)*10+' m';
 function draw(){
  const P=L.p;const svg=document.getElementById('map');svg.setAttribute('viewBox',L.vb);document.getElementById('zones').innerHTML=L.zones+(L.ranch||'');
- document.getElementById('edges').innerHTML=E.filter(([a,b])=>P[a]&&P[b]).map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
- document.getElementById('nodes').innerHTML=Object.entries(N).filter(([k,n])=>n.k!=='j'&&P[k]).map(([k,n])=>{const t=k===from?'sortida':mins(dist[k])+' min';const [x,y,dx,dy,an]=P[k];const lb=L.detail&&n.dl?n.dl:(L.short&&n.s?n.s:n.l);
+ document.getElementById('edges').innerHTML=E.filter(([a,b])=>P[a]&&P[b]&&vis(a)&&vis(b)).map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
+ document.getElementById('nodes').innerHTML=Object.entries(N).filter(([k,n])=>n.k!=='j'&&P[k]&&(vis(k)||k===sel)).map(([k,n])=>{const t=k===from?'sortida':mins(dist[k])+' min';const [x,y,dx,dy,an]=P[k];const lb=L.detail&&n.dl?n.dl:(L.short&&n.s?n.s:n.l);
   if(n.k==='rest')return `<g class="nd rs${n.bk?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${n.num}. ${esc(n.l)}, ${esc(t)}${n.bk?', reservat '+esc(n.bk):''}"><circle cx="${x}" cy="${y}" r="11"/><text class="num" x="${x}" y="${y+4.5}" text-anchor="middle">${n.num}</text>${L.names?`<text class="rn${n.bk?' b':''}" x="${x+dx+4}" y="${y+dy}" text-anchor="${an}">${esc(n.l)}${n.bk?' · '+esc(n.bk.split(', ')[1]):''}</text>`:''}</g>`;
   if(n.k==='atr')return `<g class="nd at" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(t)}"><rect x="${x-6}" y="${y-6}" width="12" height="12" rx="2" transform="rotate(45 ${x} ${y})" fill="${C.atr}"/><text x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(L.short&&n.s?n.s:n.l)}</text></g>`;
   return `<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(t)}"><circle class="dot" cx="${x}" cy="${y}" r="${k===from?13:9}" fill="${C[n.k]}"/>
@@ -390,24 +407,33 @@ function draw(){
  const r=document.getElementById('route');
  if(sel&&sel!==from&&P[sel]){const p=[];let c=sel;while(c){p.unshift(c);c=prev[c]}const q=p.filter(k=>P[k]);r.setAttribute('d',q.length>1?'M'+q.map(k=>P[k][0]+' '+P[k][1]).join(' L'):'')}else r.setAttribute('d','');
 }
-function detail(){const el=document.getElementById('detail');if(!sel||sel===from){el.textContent='Toqueu un lloc del mapa per veure el camí des de '+N[from].l+'.';return}
- const here=[...INFO.atr,...INFO.tr].filter(x=>x[0]===sel).map(x=>x[1]);if(N[sel].bk)here.unshift('reserva '+N[sel].bk);
- el.textContent=`${N[from].l} → ${N[sel].l}: ${km(dist[sel])}, uns ${mins(dist[sel])} minuts a peu.`+(here.length?' Aquí hi ha: '+here.join(', ')+'.':'')}
+function detail(){const el=document.getElementById('detail');
+ if(!sel||sel===from){el.innerHTML='';el.textContent='Toqueu un lloc del mapa per veure la ruta des de '+N[from].l+'.';return}
+ const p=[];let c=sel;while(c){p.unshift(c);c=prev[c]}
+ const nm=k=>N[k].st||N[k].l;
+ const steps=p.map((k,i)=>{const n=N[k];const sub=i===0?'Sortida':(i===p.length-1?'Arribada':(n.k==='rest'?'Restaurant':n.k==='atr'?'Atracció':n.k==='hotel'?'Hotel':n.k==='tr'?'Transport':n.k==='vil'?'Disney Village':n.k==='j'?'Camí':'Zona del parc'));
+  return `<li><i></i><span>${esc(nm(k))}<small>${esc(sub)}${i>0?' · '+esc(km(dist[k]-dist[p[i-1]])):''}</small></span><b>${i===0?'0 min':mins(dist[k])+' min'}</b></li>`}).join('');
+ const here=[...INFO.atr,...INFO.tr].filter(x=>x[0]===sel&&x[1]!==N[sel].l).map(x=>x[1]);if(N[sel].bk)here.unshift('reserva '+N[sel].bk);
+ const ip=p.indexOf('plaza'),ig=Math.max(p.indexOf('gate'),p.indexOf('dgate'));const sec=ip>=0&&ig>ip?'<p class="sum">Compteu uns minuts més pel control de seguretat de l\'entrada.</p>':'';
+ el.innerHTML=`<div class="route-box"><h3>${esc(N[from].l)} → ${esc(N[sel].l)}</h3><p class="sum">${esc(km(dist[sel]))} · uns ${mins(dist[sel])} minuts a peu, ${pace===50?'a pas tranquil':'a ritme normal'} · ${p.length-1} trams</p>${sec}<ol class="steps">${steps}</ol>${here.length?`<p class="here">Aquí: ${esc(here.join(', '))}.</p>`:''}<div class="rbtn"><button type="button" data-act="from">Sóc aquí: surt d'aquest punt</button><button type="button" class="alt" data-act="clear">Tanca la ruta</button></div></div>`}
+document.getElementById('detail').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;if(b.dataset.act==='from'){from=sel;sel=null}else sel=null;all()});
 function table(){
  const li=([k,n,s])=>`<li><span>${esc(n)}<small>${esc(N[k].l)}${s?' · '+esc(s):''}</small></span><b>${k===from?'aquí':mins(dist[k])+' min'}</b></li>`;
  const sec=(h3,rows)=>`<article><h3>${h3}</h3><ul>${rows}</ul></article>`;
  const by=a=>a.slice().sort((x,y)=>dist[x[0]]-dist[y[0]]);
  const rs=Object.entries(N).filter(([,n])=>n.k==='rest').map(([k,n])=>[k,n]).concat([['vW',{l:'The Steakhouse',ty:'Taula'}],['vM',{l:'La Grange at Billy Bob\'s',ty:'Bufet'}],['vE',{l:'Annette\'s Diner',ty:'Taula'}]]).sort((a,b)=>dist[a[0]]-dist[b[0]]);
  const rrows=rs.map(([k,n])=>`<li${n.bk?' style="color:var(--red);font-weight:600"':''}><span>${n.num?`<span class="n${n.bk?' on':''}">${n.num}</span>`:''}${esc(n.l)}<small>${esc(n.ty||'')}${n.bk?' · reservat '+esc(n.bk):''}</small></span><b>${mins(dist[k])+' min'}</b></li>`).join('')+'<li style="color:var(--red);font-weight:600"><span>Crockett\'s Tavern<small>Davy Crockett Ranch · reservat dt 5, 21:00</small></span><b>15 min en cotxe</b></li>';
- document.getElementById('tt').innerHTML=sec('Restaurants',rrows)+sec('Transport i trobades',by(INFO.tr).map(li).join(''))+sec('Atraccions principals',by(INFO.atr).map(li).join(''));
+ document.getElementById('tt').innerHTML=(show!=='atr'?sec('Restaurants',rrows):'')+(show==='all'?sec('Transport i trobades',by(INFO.tr).map(li).join('')):'')+(show!=='rest'?sec('Atraccions principals',by(INFO.atr).map(li).join('')):'');
 }
-function ctl(){document.getElementById('origins').innerHTML='<span>Des de:</span>'+ORIG.map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k===from}">${esc(n)}</button>`).join('');
+function ctl(){document.getElementById('origins').innerHTML='<span>Des de:</span>'+(ORIG.some(o=>o[0]===from)?'':`<button type="button" data-o="${from}" aria-pressed="true">${esc(N[from].st||N[from].l)}</button>`)+ORIG.map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k===from}">${esc(n)}</button>`).join('');
+ document.getElementById('shows').innerHTML='<span>Mostrar:</span>'+SHOWS.map(([v,n])=>`<button type="button" data-s="${v}" aria-pressed="${v===show}">${esc(n)}</button>`).join('');
  document.getElementById('paces').innerHTML='<span>Ritme:</span>'+PACE.map(([v,n])=>`<button type="button" data-p="${v}" aria-pressed="${v===pace}">${esc(n)}</button>`).join('');
  document.getElementById('views').innerHTML='<span>Vista:</span>'+VIEWS.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===view}">${esc(n)}</button>`).join('')}
 function all(){solve();ctl();draw();detail();table()}
-document.getElementById('origins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;from=b.dataset.o;all()});
+document.getElementById('origins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;from=b.dataset.o;if(sel===from)sel=null;all()});
+document.getElementById('shows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show=b.dataset.s;all();if(show==='atr'&&view==='all')document.getElementById('detail').textContent='Les atraccions es veuen al zoom de cada parc: trieu Disneyland Park o Disney Adventure World a «Vista».'});
 document.getElementById('paces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pace=+b.dataset.p;all()});
-const pick=e=>{const g=e.target.closest('.nd');if(!g)return;sel=g.dataset.k;draw();detail()};
+const pick=e=>{const g=e.target.closest('.nd');if(!g)return;sel=g.dataset.k;draw();detail();if(mq.matches)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
 document.getElementById('nodes').addEventListener('click',pick);
 document.getElementById('nodes').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e)}});
 const mq=matchMedia('(max-width:640px)');const setL=()=>{L=view!=='all'?LAY[view]:(mq.matches?LAY.port:LAY.land);document.getElementById('mapbox').classList.toggle('det',view!=='all');document.getElementById('mapnote').hidden=view==='all'};setL();
