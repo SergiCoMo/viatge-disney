@@ -387,7 +387,7 @@ const INFO={
  atr:[['castle','Castell de la Bella Dorment',''],['bt','Big Thunder Mountain',''],['pm','Phantom Manor',''],['pc','Pirates of the Caribbean',''],['ij','Indiana Jones',''],['pp','Peter Pan\'s Flight',''],['du','Dumbo',''],['sw','"it\'s a small world"',''],['hm','Star Wars Hyperspace Mountain',''],['bl','Buzz Lightyear Laser Blast',''],['tot','The Twilight Zone Tower of Terror',''],['sm','Spider-Man W.E.B. Adventure',''],['ff','Avengers Assemble: Flight Force',''],['rat','Ratatouille: The Adventure',''],['cr','Crush\'s Coaster',''],['ts','Toy Story Playland',''],['fea','Frozen Ever After',''],['tg','Raiponce Tangled Spin','']]};
 const ORIG=[['nbc','El nostre hotel'],['plaza','Entrada dels parcs'],['station','Estació'],['hny','Hotel New York (bus a París)']];
 const PACE=[[50,'Tranquil (3 km/h)'],[75,'Normal (4,5 km/h)']];
-const GEO=[['nbc',48.86447,2.79122],['seq',48.86821,2.79138],['hny',48.87000,2.78778],['station',48.8699,2.78272],['vM',48.8699,2.7856],['plaza',48.8701,2.7810],['hub',48.87261,2.77675],['dhub',48.86722,2.77917],['ranch',48.83499,2.82492]];
+const GEO=[['nbc',48.86614,2.78784],['seq',48.8683,2.7910],['hny',48.87048,2.78838],['station',48.8700,2.7825],['vW',48.86889,2.78492],['vM',48.86911,2.78460],['vE',48.86971,2.78368],['plaza',48.8695,2.7812],['gate',48.8704,2.7803],['main',48.87166,2.77804],['hub',48.87260,2.77676],['castle',48.87318,2.77602],['adv',48.87212,2.77332],['front',48.87042,2.77496],['fanta',48.87415,2.77502],['disco',48.87355,2.77919],['r6',48.87261,2.77814],['r7',48.87167,2.77774],['r8',48.87271,2.77520],['r9',48.87336,2.77266],['r10',48.87143,2.77699],['r11',48.87164,2.77674],['pm',48.87034,2.77726],['bt',48.8716,2.7745],['pc',48.87410,2.77236],['pp',48.87377,2.77376],['dgate',48.86812,2.78046],['dhub',48.86729,2.77901],['r12',48.86598,2.77997],['r13',48.86752,2.77596],['rat',48.86758,2.77640],['tot',48.86642,2.77852],['sm',48.86595,2.77916],['aven',48.86549,2.77934],['ts',48.86678,2.77659],['tg',48.86625,2.77643],['frozen',48.86440,2.77330],['ranch',48.83499,2.82492]];
 const hav=(a,b,c,d)=>{const R=6371e3,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,s=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(s))};
 const GEO_OK=location.hostname.endsWith('github.io');
 const VIEWS=[['all','Tot el complex'],['dlp','Disneyland Park'],['daw','Disney Adventure World']];
@@ -395,14 +395,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const adj={};for(const k in N)adj[k]=[];for(const [a,b,m] of E){adj[a].push([b,m]);adj[b].push([a,m])}
 let from='nbc',pace=50,sel=null,dist={},prev={},view='all',show='all';
 const SHOWS=[['all','Tot'],['rest','Restaurants'],['atr','Atraccions']];
-const vis=k=>{const n=N[k];return !(n.k==='rest'&&show==='atr')&&!(n.k==='atr'&&show==='rest')};
+const vis=k=>{const n=N[k];if(k===from||k===sel||show==='all')return true;
+ if(show==='rest')return n.k==='rest'||n.k==='vil'||(L.detail&&n.k==='park');
+ return n.k==='atr'||(L.detail&&n.k==='park')};
+const leafHidden=k=>['rest','atr','vil'].includes(N[k].k)&&!vis(k);
 function solve(){dist={};prev={};const q=new Set(Object.keys(N));for(const k in N)dist[k]=Infinity;dist[from]=0;
  while(q.size){let u=null;for(const k of q)if(u===null||dist[k]<dist[u])u=k;q.delete(u);for(const [v,m] of adj[u]){const d=dist[u]+m;if(d<dist[v]){dist[v]=d;prev[v]=u}}}}
 const mins=m=>Math.max(1,Math.ceil(m/pace));
 const km=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m/10)*10+' m';
 function draw(){
  const P=L.p;const svg=document.getElementById('map');svg.setAttribute('viewBox',L.vb);document.getElementById('zones').innerHTML=L.zones+(L.ranch||'');
- document.getElementById('edges').innerHTML=E.filter(([a,b])=>P[a]&&P[b]&&vis(a)&&vis(b)).map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
+ document.getElementById('edges').innerHTML=E.filter(([a,b])=>P[a]&&P[b]&&!leafHidden(a)&&!leafHidden(b)).map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
  document.getElementById('nodes').innerHTML=Object.entries(N).filter(([k,n])=>n.k!=='j'&&P[k]&&(vis(k)||k===sel)).map(([k,n])=>{const t=k===from?'sortida':mins(dist[k])+' min';const [x,y,dx,dy,an]=P[k];const lb=L.detail&&n.dl?n.dl:(L.short&&n.s?n.s:n.l);
   if(n.k==='rest')return `<g class="nd rs${n.bk?' on':''}" data-k="${k}" tabindex="0" role="button" aria-label="${n.num}. ${esc(n.l)}, ${esc(t)}${n.bk?', reservat '+esc(n.bk):''}"><circle cx="${x}" cy="${y}" r="11"/><text class="num" x="${x}" y="${y+4.5}" text-anchor="middle">${n.num}</text>${L.names?`<text class="rn${n.bk?' b':''}" x="${x+dx+4}" y="${y+dy}" text-anchor="${an}">${esc(n.l)}${n.bk?' · '+esc(n.bk.split(', ')[1]):''}</text>`:''}</g>`;
   if(n.k==='atr')return `<g class="nd at" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(t)}"><rect x="${x-6}" y="${y-6}" width="12" height="12" rx="2" transform="rotate(45 ${x} ${y})" fill="${C.atr}"/><text x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(L.short&&n.s?n.s:n.l)}</text></g>`;
@@ -444,11 +447,13 @@ function locate(){
   const dHotel=hav(la,lo,GEO[0][1],GEO[0][2]);
   if(best[0]==='ranch'&&best[1]<800){geoMsg('Sou al Davy Crockett Ranch, fora del complex: per tornar cal taxi (15 min en cotxe).');return}
   if(dHotel>2500){geoMsg(`Sou a uns ${(dHotel/1000).toFixed(1).replace('.',',')} km de l'hotel, fora del complex. Quan hi sigueu, torneu a prémer el botó.`);return}
-  from=best[0];sel=null;all();
-  const where=best[0]==='hub'?'dins de Disneyland Park (us poso a la Central Plaza)':best[0]==='dhub'?'dins de Disney Adventure World (us poso a la World Premiere Plaza)':'a prop de '+N[best[0]].l;
-  geoMsg(`Sou ${where}, a uns ${Math.round(best[1]/10)*10} m${ac?` (precisió del GPS: ±${Math.round(ac)} m)`:''}. Ara els temps compten des d'aquí: toqueu un lloc per veure la ruta.`);
+  from=best[0];sel=null;const k=from,inP=LAY.dlp.p[k]&&!LAY.land.p[k]||['main','hub','castle','adv','front','fanta','disco','r6','r7','r8','r9','r10','r11'].includes(k)?'dlp':LAY.daw.p[k]&&!LAY.land.p[k]||['dhub','r12','r13','aven','frozen'].includes(k)?'daw':null;
+  if(inP&&LAY[inP].p[k]){view=inP;setL()}else if(!(view==='all'?LAY.land:LAY[view]).p[k]){view='all';setL()}
+  all();
+  const where=(inP==='dlp'?'dins de Disneyland Park, ':inP==='daw'?'dins de Disney Adventure World, ':'')+'a prop de '+(N[k].st||N[k].l);
+  geoMsg(`Sou ${where}, ${best[1]<15?'gairebé al mateix punt':'a uns '+Math.round(best[1]/10)*10+' m'}${ac?` (precisió del GPS: ±${Math.round(ac)} m)`:''}. Ara els temps compten des d'aquí: toqueu un lloc per veure la ruta.`);
  },err=>{geoMsg(err.code===1?'No heu donat permís per fer servir la ubicació. Podeu activar-lo a la configuració del navegador.':'No s\'ha pogut obtenir la ubicació. Proveu-ho a l\'aire lliure o trieu el punt al mapa amb «Sóc aquí».')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
-document.getElementById('shows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show=b.dataset.s;all();if(show==='atr'&&view==='all')document.getElementById('detail').textContent='Les atraccions es veuen al zoom de cada parc: trieu Disneyland Park o Disney Adventure World a «Vista».'});
+document.getElementById('shows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show=b.dataset.s;const sw=show==='atr'&&view==='all';if(sw){view=LAY.daw.p[from]&&!LAY.dlp.p[from]?'daw':'dlp';sel=null;setL()}all();if(sw)document.getElementById('detail').textContent='Les atraccions es veuen dins de cada parc: us mostro '+(view==='dlp'?'Disneyland Park. Per a Adventure World':'Disney Adventure World. Per a Disneyland Park')+', canvieu-ho a «Vista».'});
 document.getElementById('paces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pace=+b.dataset.p;all()});
 const pick=e=>{const g=e.target.closest('.nd');if(!g)return;sel=g.dataset.k;draw();detail();if(mq.matches)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
 document.getElementById('nodes').addEventListener('click',pick);
