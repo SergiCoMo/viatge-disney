@@ -263,6 +263,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .here{margin-top:10px;font-size:15px}
 .rbtn{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
 .rbtn button{border:0;border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600;background:var(--sea);color:#fff}
+.ctl button.geo{background:var(--red);border-color:var(--red);color:#fff}
 .rbtn button.alt{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-top:8px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -283,7 +284,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <section class="view wrap" id="v-mapa" aria-labelledby="h-mapa">
   <h2 id="h-mapa">On som i quant es triga a peu</h2>
-  <p class="intro">Esquema del complex Disney, no a escala ni orientat al nord. Trieu un punt de sortida i el ritme, i toqueu qualsevol lloc del mapa per veure'n el camí. Els temps són a peu i aproximats; a l'entrada dels parcs cal afegir-hi el control de seguretat.</p>
+  <p class="intro">Esquema del complex Disney, no a escala ni orientat al nord. Trieu un punt de sortida (o premeu «La meva ubicació») i el ritme, i toqueu qualsevol lloc del mapa per veure'n la ruta. Els temps són a peu i aproximats; a l'entrada dels parcs cal afegir-hi el control de seguretat.</p>
   <div class="ctl" role="group" aria-label="Punt de sortida" id="origins"><span>Des de:</span></div>
   <div class="ctl" role="group" aria-label="Ritme" id="paces"><span>Ritme:</span></div>
   <div class="ctl" role="group" aria-label="Vista del mapa" id="views"><span>Vista:</span></div>
@@ -359,7 +360,7 @@ const N={
  nbc:{l:'Newport Bay Club',k:'hotel',b:['Cape Cod · dc 6, 21:00']},lakeN:{l:'',st:'Passeig vora el llac',k:'j'},hny:{l:'Disney Hotel New York',k:'hotel'},seq:{l:'Sequoia Lodge',k:'hotel'},
  vW:{l:'The Steakhouse',k:'vil'},vM:{l:'Billy Bob\'s',k:'vil'},vE:{l:'Annette\'s Diner',k:'vil'},
  plaza:{l:'Entrada als parcs',s:'Entrada parcs',k:'tr'},station:{l:'Estació de tren (RER A)',s:'Estació RER A',k:'tr'},bus:{l:'Llançadora de l\'hotel',s:'Llançadora',k:'tr'},
- gate:{l:'Entrada Disneyland Park',s:'Entrada Disneyland',k:'park'},main:{l:'Main Street',k:'park'},hub:{l:'Castell',dl:'Central Plaza',k:'park'},adv:{l:'Adventureland',k:'park',b:['Agrabah Café · dl 4, 15:30','Captain Jack\'s · dj 7, 12:45']},front:{l:'Frontierland',k:'park'},fanta:{l:'Fantasyland',k:'park'},disco:{l:'Discoveryland',k:'park'},
+ gate:{l:'Entrada Disneyland Park',s:'Entrada Disneyland',k:'park'},main:{l:'Main Street',k:'park'},hub:{l:'Castell',dl:'Central Plaza',st:'Central Plaza',k:'park'},adv:{l:'Adventureland',k:'park',b:['Agrabah Café · dl 4, 15:30','Captain Jack\'s · dj 7, 12:45']},front:{l:'Frontierland',k:'park'},fanta:{l:'Fantasyland',k:'park'},disco:{l:'Discoveryland',k:'park'},
  r1:{l:'Cape Cod',k:'rest',num:1,ty:'Bufet',bk:'dc 6, 21:00'}, r2:{l:'Yacht Club',k:'rest',num:2,ty:'Taula',bk:''}, r3:{l:'Downtown Restaurant',k:'rest',num:3,ty:'Bufet',bk:''}, r4:{l:'Manhattan Restaurant',k:'rest',num:4,ty:'Taula',bk:''}, r5:{l:'Hunter\'s Grill',k:'rest',num:5,ty:'Bufet',bk:''}, r6:{l:'Plaza Gardens',k:'rest',num:6,ty:'Bufet',bk:''}, r7:{l:'Walt\'s',k:'rest',num:7,ty:'Taula',bk:''}, r8:{l:'Agrabah Café',k:'rest',num:8,ty:'Bufet',bk:'dl 4, 15:30'}, r9:{l:'Captain Jack\'s',k:'rest',num:9,ty:'Taula',bk:'dj 7, 12:45'}, r10:{l:'Silver Spur Steakhouse',k:'rest',num:10,ty:'Taula',bk:''}, r11:{l:'Lucky Nugget Saloon',k:'rest',num:11,ty:'Taula',bk:''}, r12:{l:'PYM Kitchen',k:'rest',num:12,ty:'Bufet',bk:''}, r13:{l:'Bistrot Chez Rémy',k:'rest',num:13,ty:'Taula',bk:''},
  castle:{l:'Castell de la Bella Dorment',s:'Castell',k:'atr'}, bt:{l:'Big Thunder Mountain',k:'atr'}, pm:{l:'Phantom Manor',k:'atr'}, pc:{l:'Pirates of the Caribbean',k:'atr'}, ij:{l:'Indiana Jones',k:'atr'}, pp:{l:'Peter Pan\'s Flight',k:'atr'}, du:{l:'Dumbo',k:'atr'}, sw:{l:'"it\'s a small world"',k:'atr'}, hm:{l:'Star Wars Hyperspace Mountain',s:'Hyperspace Mountain',k:'atr'}, bl:{l:'Buzz Lightyear Laser Blast',s:'Buzz Lightyear',k:'atr'}, tot:{l:'The Twilight Zone Tower of Terror',s:'Tower of Terror',k:'atr'}, sm:{l:'Spider-Man W.E.B. Adventure',s:'Spider-Man W.E.B.',k:'atr'}, ff:{l:'Avengers Assemble: Flight Force',s:'Flight Force',k:'atr'}, rat:{l:'Ratatouille: The Adventure',s:'Ratatouille',k:'atr'}, cr:{l:'Crush\'s Coaster',k:'atr'}, ts:{l:'Toy Story Playland',k:'atr'}, fea:{l:'Frozen Ever After',k:'atr'}, tg:{l:'Raiponce Tangled Spin',k:'atr'},
  dgate:{l:'Entrada Adventure World',s:'Entrada Adventure',k:'park'},dhub:{l:'World Premiere Plaza',s:'Premiere Plaza',k:'park'},aven:{l:'Avengers Campus',k:'park'},pixar:{l:'Worlds of Pixar',k:'park'},frozen:{l:'World of Frozen',k:'park'}};
@@ -386,6 +387,9 @@ const INFO={
  atr:[['castle','Castell de la Bella Dorment',''],['bt','Big Thunder Mountain',''],['pm','Phantom Manor',''],['pc','Pirates of the Caribbean',''],['ij','Indiana Jones',''],['pp','Peter Pan\'s Flight',''],['du','Dumbo',''],['sw','"it\'s a small world"',''],['hm','Star Wars Hyperspace Mountain',''],['bl','Buzz Lightyear Laser Blast',''],['tot','The Twilight Zone Tower of Terror',''],['sm','Spider-Man W.E.B. Adventure',''],['ff','Avengers Assemble: Flight Force',''],['rat','Ratatouille: The Adventure',''],['cr','Crush\'s Coaster',''],['ts','Toy Story Playland',''],['fea','Frozen Ever After',''],['tg','Raiponce Tangled Spin','']]};
 const ORIG=[['nbc','El nostre hotel'],['plaza','Entrada dels parcs'],['station','Estació'],['hny','Hotel New York (bus a París)']];
 const PACE=[[50,'Tranquil (3 km/h)'],[75,'Normal (4,5 km/h)']];
+const GEO=[['nbc',48.86447,2.79122],['seq',48.86821,2.79138],['hny',48.87000,2.78778],['station',48.8699,2.78272],['vM',48.8699,2.7856],['plaza',48.8701,2.7810],['hub',48.87261,2.77675],['dhub',48.86722,2.77917],['ranch',48.83499,2.82492]];
+const hav=(a,b,c,d)=>{const R=6371e3,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t,s=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(s))};
+const GEO_OK=location.hostname.endsWith('github.io');
 const VIEWS=[['all','Tot el complex'],['dlp','Disneyland Park'],['daw','Disney Adventure World']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const adj={};for(const k in N)adj[k]=[];for(const [a,b,m] of E){adj[a].push([b,m]);adj[b].push([a,m])}
@@ -425,12 +429,25 @@ function table(){
  const rrows=rs.map(([k,n])=>`<li${n.bk?' style="color:var(--red);font-weight:600"':''}><span>${n.num?`<span class="n${n.bk?' on':''}">${n.num}</span>`:''}${esc(n.l)}<small>${esc(n.ty||'')}${n.bk?' · reservat '+esc(n.bk):''}</small></span><b>${mins(dist[k])+' min'}</b></li>`).join('')+'<li style="color:var(--red);font-weight:600"><span>Crockett\'s Tavern<small>Davy Crockett Ranch · reservat dt 5, 21:00</small></span><b>15 min en cotxe</b></li>';
  document.getElementById('tt').innerHTML=(show!=='atr'?sec('Restaurants',rrows):'')+(show==='all'?sec('Transport i trobades',by(INFO.tr).map(li).join('')):'')+(show!=='rest'?sec('Atraccions principals',by(INFO.atr).map(li).join('')):'');
 }
-function ctl(){document.getElementById('origins').innerHTML='<span>Des de:</span>'+(ORIG.some(o=>o[0]===from)?'':`<button type="button" data-o="${from}" aria-pressed="true">${esc(N[from].st||N[from].l)}</button>`)+ORIG.map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k===from}">${esc(n)}</button>`).join('');
+function ctl(){document.getElementById('origins').innerHTML='<span>Des de:</span><button type="button" data-geo="1" class="geo">La meva ubicació</button>'+(ORIG.some(o=>o[0]===from)?'':`<button type="button" data-o="${from}" aria-pressed="true">${esc(N[from].st||N[from].l)}</button>`)+ORIG.map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k===from}">${esc(n)}</button>`).join('');
  document.getElementById('shows').innerHTML='<span>Mostrar:</span>'+SHOWS.map(([v,n])=>`<button type="button" data-s="${v}" aria-pressed="${v===show}">${esc(n)}</button>`).join('');
  document.getElementById('paces').innerHTML='<span>Ritme:</span>'+PACE.map(([v,n])=>`<button type="button" data-p="${v}" aria-pressed="${v===pace}">${esc(n)}</button>`).join('');
  document.getElementById('views').innerHTML='<span>Vista:</span>'+VIEWS.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===view}">${esc(n)}</button>`).join('')}
 function all(){solve();ctl();draw();detail();table()}
-document.getElementById('origins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;from=b.dataset.o;if(sel===from)sel=null;all()});
+document.getElementById('origins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.geo){locate();return}from=b.dataset.o;if(sel===from)sel=null;all()});
+function geoMsg(t){const el=document.getElementById('detail');el.innerHTML='';el.textContent=t}
+function locate(){
+ if(!GEO_OK||!navigator.geolocation){geoMsg('Aquí la pàgina no pot fer servir la ubicació del mòbil. Obriu la versió de GitHub (sergicomo.github.io/viatge-disney) per fer-ho.');return}
+ geoMsg('Buscant la vostra ubicació…');
+ navigator.geolocation.getCurrentPosition(pos=>{const {latitude:la,longitude:lo,accuracy:ac}=pos.coords;
+  let best=null;for(const [k,a,b] of GEO){const d=hav(la,lo,a,b);if(!best||d<best[1])best=[k,d]}
+  const dHotel=hav(la,lo,GEO[0][1],GEO[0][2]);
+  if(best[0]==='ranch'&&best[1]<800){geoMsg('Sou al Davy Crockett Ranch, fora del complex: per tornar cal taxi (15 min en cotxe).');return}
+  if(dHotel>2500){geoMsg(`Sou a uns ${(dHotel/1000).toFixed(1).replace('.',',')} km de l'hotel, fora del complex. Quan hi sigueu, torneu a prémer el botó.`);return}
+  from=best[0];sel=null;all();
+  const where=best[0]==='hub'?'dins de Disneyland Park (us poso a la Central Plaza)':best[0]==='dhub'?'dins de Disney Adventure World (us poso a la World Premiere Plaza)':'a prop de '+N[best[0]].l;
+  geoMsg(`Sou ${where}, a uns ${Math.round(best[1]/10)*10} m${ac?` (precisió del GPS: ±${Math.round(ac)} m)`:''}. Ara els temps compten des d'aquí: toqueu un lloc per veure la ruta.`);
+ },err=>{geoMsg(err.code===1?'No heu donat permís per fer servir la ubicació. Podeu activar-lo a la configuració del navegador.':'No s\'ha pogut obtenir la ubicació. Proveu-ho a l\'aire lliure o trieu el punt al mapa amb «Sóc aquí».')},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})}
 document.getElementById('shows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;show=b.dataset.s;all();if(show==='atr'&&view==='all')document.getElementById('detail').textContent='Les atraccions es veuen al zoom de cada parc: trieu Disneyland Park o Disney Adventure World a «Vista».'});
 document.getElementById('paces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pace=+b.dataset.p;all()});
 const pick=e=>{const g=e.target.closest('.nd');if(!g)return;sel=g.dataset.k;draw();detail();if(mq.matches)document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
