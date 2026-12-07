@@ -49,8 +49,9 @@ button{font:inherit;cursor:pointer}
       <h1>Disneyland Paris<br>4–7 de gener de 2027</h1>
       <p>8 viatgers, 3 famílies · Disney Newport Bay Club · 3 nits amb mitja pensió</p>
     </div>
-    <div class="art" aria-hidden="true">
-      <svg viewBox="0 0 420 230">
+    <div class="art">
+      <div class="wxnow" id="wxnow" hidden></div>
+      <svg viewBox="0 0 420 230" aria-hidden="true">
         <defs><linearGradient id="tw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#e3a843"/></linearGradient>
           <g id="ray"><path d="M0 -9V-25"/></g></defs>
         <g fill="#fff"><circle cx="30" cy="24" r="1.5" opacity=".8"/><circle cx="150" cy="14" r="1.2" opacity=".7"/><circle cx="250" cy="22" r="1.4" opacity=".8"/><circle cx="398" cy="70" r="1.2" opacity=".7"/><circle cx="60" cy="110" r="1.1" opacity=".6"/><circle cx="270" cy="96" r="1.2" opacity=".6"/></g>
@@ -99,15 +100,17 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 /* weather */
 .wx{float:right;display:flex;align-items:center;gap:6px;margin:2px 0 0 8px;padding:3px 10px 3px 4px;border-radius:999px;background:linear-gradient(135deg,light-dark(#eef3ff,#252a58),light-dark(#fff6e6,#2c2546));border:1px solid var(--line)}
 .wx:empty{display:none}.wx.cl0{border-style:dashed}
-.wx .wi{width:36px;height:36px;flex:none}.wx .tt{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.wx .mx{font-size:19px;font-weight:800;color:var(--red)}.wx .mn{font-size:15px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}
+.wx .wi{width:38px;height:38px;flex:none}.wx .t2{display:flex;gap:8px;line-height:1.1;white-space:nowrap}.wx .fl{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:light-dark(#6b3fa0,#c8a8ff)}.wx .fl svg{width:8px;height:13px}.wx .tt{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx .tt{line-height:1.05}.wx .mx{font-size:19px;font-weight:800;color:var(--red)}.wx .mn{font-size:15px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}
 .wx .pp{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:700;color:light-dark(#2f5fb3,#8fb4ff)}.wx .pp svg{width:9px;height:11px}
 .day .sub{clear:right}
 .day{container-type:inline-size}
 @container (max-width:280px){.day .wx{float:none;display:flex;width:fit-content;margin:0 0 10px}}
-.wxnow{display:flex;align-items:center;gap:14px;margin:4px 0 22px;padding:14px 18px 14px 12px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#232766,#433594 60%,#c2185b);box-shadow:0 8px 24px rgba(35,39,102,.25);max-width:560px}
-.wxnow .wi{width:78px;height:78px;flex:none}.wxnow .t{font-size:46px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.wxnow .s{font-size:15px;opacity:.92;margin-top:4px}.wxnow .w{font-size:13px;opacity:.85;margin-top:3px;display:flex;align-items:center;gap:6px}
+.wxnow{color:#fff;margin:0 0 6px}.wxnow .k{font-size:13px;color:#e4def5;letter-spacing:.01em}
+.wxnow .row{display:flex;align-items:center;gap:6px}.wxnow .wi{width:46px;height:46px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+.wxnow .t{font-size:34px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}.wxnow .s{font-size:13px;color:#e4def5;line-height:1.25}
+.wxnow a{color:#fff;font-size:13px}
+@media (max-width:640px){.wxnow .row{flex-wrap:wrap;gap:2px 6px}.wxnow .wi{width:34px;height:34px}.wxnow .t{font-size:26px}.wxnow .k,.wxnow .s{font-size:12px}.wxnow .s{flex-basis:100%}.wxnow .s br,.wxnow .cnd{display:none}}
 .wxnow .live{width:8px;height:8px;border-radius:50%;flex:none;background:#5ee08a;box-shadow:0 0 0 0 rgba(94,224,138,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(94,224,138,0)}100%{box-shadow:0 0 0 0 rgba(94,224,138,0)}}
 .wi .rays{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
@@ -125,7 +128,6 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <main>
 <section class="view wrap" id="v-resum" aria-labelledby="h-resum">
   <h2 id="h-resum">El viatge, dia a dia</h2>
-  <div class="wxnow" id="wxnow" hidden></div>
   <div class="days">
     <article class="day"><h3>Dilluns 4</h3><div class="wx" data-d="2027-01-04" data-loc="dlp"></div><p class="sub">Viatge i primera tarda de parc</p><ol>
       <li><b>~04:30</b><span>Sortida de casa cap a l'aeroport</span></li>
@@ -330,7 +332,8 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 (()=>{
 const LOC={dlp:{n:'Disneyland Paris',la:48.8674,lo:2.7836},paris:{n:'París',la:48.8566,lo:2.3522}};
 // usual weather 4-7 January at Disneyland Paris, 2016-2026 (Open-Meteo archive): max, min
-const CLIM={'2027-01-04':[7,2],'2027-01-05':[7,2],'2027-01-06':[6,1],'2027-01-07':[6,2]};
+const CLIM={'2027-01-04':[7,2,-2],'2027-01-05':[7,2,-1],'2027-01-06':[6,1,-2],'2027-01-07':[6,2,-3]};
+const thermo='<svg viewBox="0 0 10 16" aria-hidden="true"><path d="M3 2a2 2 0 0 1 4 0v7.3a3.5 3.5 0 1 1-4 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="12" r="1.8" fill="currentColor"/><path d="M5 6v5" stroke="currentColor" stroke-width="1.6"/></svg>';
 const drop='<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M6 0C4 4 1 6.5 1 9a5 5 0 0 0 10 0C11 6.5 8 4 6 0z" fill="currentColor"/></svg>';
 const cloud=(y,f,s)=>`<path class="cl" d="M19 ${y}h28a10 10 0 0 0 1-20 15 15 0 0 0-28-4 12 12 0 0 0-1 24z" fill="${f}" stroke="${s}" stroke-width="2"/>`;
 const CL=cloud(47,'#f4f3fb','#9a96b8'),CLD=cloud(43,'#cfcbe3','#7d789f'),CLS=cloud(43,'#9e98bf','#6b6690'),CLF=cloud(36,'#dcd9ec','#8f8aae');
@@ -348,19 +351,20 @@ const LBL={sun:'Serè',partly:'Sol i núvols',cloud:'Ennuvolat',fog:'Boira',driz
 function icon(k,night){const s=night?MOON:SUN,sp=night?MOONP:SUNP;
  const b={sun:s,partly:sp+CL,cloud:CL,fog:CLF+FOG,drizzle:sp+CLD+drops(2),rain:CLD+drops(3),snow:CLD+FLAKES,storm:CLS+BOLT}[k];
  return `<svg class="wi" viewBox="0 0 64 64" role="img" aria-label="${LBL[k]}">${b}</svg>`}
+const vals=(mx,mn,p,fl)=>`<div><div class="tt"><span class="mx">${mx}°</span><span class="mn">${mn}°</span></div><div class="t2"><span class="pp">${drop}${p}%</span><span class="fl">${thermo}${fl}°</span></div></div>`;
 function badge(el,f){const l=LOC[el.dataset.loc];
- if(f){el.classList.remove('cl0');el.title=`${LBL[f.k]} · previsió per a ${l.n}: màxima ${f.mx}°, mínima ${f.mn}°, pluja ${f.p}%`;el.innerHTML=icon(f.k)+`<div class="tt"><span class="mx">${f.mx}°</span><span class="mn">${f.mn}°</span><span class="pp">${drop}${f.p}%</span></div>`;return}
- const c=CLIM[el.dataset.d];el.classList.add('cl0');el.title=`Temps habitual a principis de gener: màxima ${c[0]}°, mínima ${c[1]}°, plou 4 de cada 10 dies. La previsió real surt 16 dies abans.`;el.innerHTML=icon('partly')+`<div class="tt"><span class="mx">${c[0]}°</span><span class="mn">${c[1]}°</span><span class="pp">${drop}40%</span></div>`}
+ if(f){el.classList.remove('cl0');el.title=`${LBL[f.k]} · previsió per a ${l.n}: màxima ${f.mx}°, mínima ${f.mn}°, sensació mínima ${f.fl}°, pluja ${f.p}%`;el.innerHTML=icon(f.k)+vals(f.mx,f.mn,f.p,f.fl);return}
+ const c=CLIM[el.dataset.d];el.classList.add('cl0');el.title=`Temps habitual a principis de gener: màxima ${c[0]}°, mínima ${c[1]}°, sensació mínima ${c[2]}°, plou 4 de cada 10 dies. La previsió real surt 16 dies abans.`;el.innerHTML=icon('partly')+vals(c[0],c[1],40,c[2])}
 const days=[...document.querySelectorAll('.wx[data-d]')];days.forEach(el=>badge(el,null));
-const url=(l,cur)=>`https://api.open-meteo.com/v1/forecast?latitude=${l.la}&longitude=${l.lo}${cur?'&current=temperature_2m,apparent_temperature,weather_code,is_day':''}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=16`;
+const url=(l,cur)=>`https://api.open-meteo.com/v1/forecast?latitude=${l.la}&longitude=${l.lo}${cur?'&current=temperature_2m,apparent_temperature,weather_code,is_day':''}&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=16`;
 const now=document.getElementById('wxnow');
 function showNow(c){const k=kind(c.weather_code),t=new Date().toLocaleTimeString('ca',{hour:'2-digit',minute:'2-digit'});now.hidden=false;now.dataset.ok='1';
- now.innerHTML=icon(k,!c.is_day)+`<div><div class="t">${Math.round(c.temperature_2m)}°</div><div class="s">${LBL[k]} · sensació ${Math.round(c.apparent_temperature)}°</div><div class="w"><span class="live"></span>Ara a Disneyland Paris · actualitzat a les ${t}</div></div>`}
+ now.title=`París, actualitzat a les ${t}`;now.innerHTML=`<div class="k">París ara:</div><div class="row">${icon(k,!c.is_day)}<span class="t">${Math.round(c.temperature_2m)}°</span><span class="s"><span class="cnd">${LBL[k]}<br></span>sensació ${Math.round(c.apparent_temperature)}°</span></div>`}
 async function load(){
- try{const [a,b]=await Promise.all([fetch(url(LOC.dlp,true)).then(r=>r.json()),fetch(url(LOC.paris,false)).then(r=>r.json())]);
-  const pick=(j,d)=>{const i=j.daily.time.indexOf(d);return i<0?null:{k:kind(j.daily.weather_code[i]),mx:Math.round(j.daily.temperature_2m_max[i]),mn:Math.round(j.daily.temperature_2m_min[i]),p:j.daily.precipitation_probability_max[i]??0}};
-  days.forEach(el=>badge(el,pick(el.dataset.loc==='paris'?b:a,el.dataset.d)));showNow(a.current);
- }catch(e){if(now.dataset.ok)return;now.hidden=false;now.innerHTML=icon('partly')+'<div><div class="s" style="font-size:17px;font-weight:700;opacity:1">Temps en directe</div><div class="w">La temperatura d\'ara i la previsió real es veuen a la versió de GitHub: <a href="https://sergicomo.github.io/viatge-disney/" target="_blank" rel="noopener" style="color:#fff">sergicomo.github.io/viatge-disney</a></div></div>'}}
+ try{const [a,b]=await Promise.all([fetch(url(LOC.dlp,false)).then(r=>r.json()),fetch(url(LOC.paris,true)).then(r=>r.json())]);
+  const pick=(j,d)=>{const i=j.daily.time.indexOf(d);return i<0?null:{k:kind(j.daily.weather_code[i]),mx:Math.round(j.daily.temperature_2m_max[i]),mn:Math.round(j.daily.temperature_2m_min[i]),p:j.daily.precipitation_probability_max[i]??0,fl:Math.round(j.daily.apparent_temperature_min[i])}};
+  days.forEach(el=>badge(el,pick(el.dataset.loc==='paris'?b:a,el.dataset.d)));showNow(b.current);
+ }catch(e){if(now.dataset.ok)return;now.hidden=false;now.innerHTML='<div class="k">París ara:</div><a href="https://sergicomo.github.io/viatge-disney/" target="_blank" rel="noopener">temps en directe ↗</a>'}}
 load();setInterval(load,10*60*1000);
 })();
 
