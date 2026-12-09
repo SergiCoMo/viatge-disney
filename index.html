@@ -40,7 +40,9 @@ button{font:inherit;cursor:pointer}
 .tabs a[aria-current=page]{background:var(--bg);color:var(--red);box-shadow:none}
 .tabs .s{display:none}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr) 118px;align-items:center;padding-top:18px;padding-bottom:14px;gap:12px}.hero h1{font-size:28px}.hero p{font-size:15px;margin-top:6px}.hero svg{max-height:140px}
-.tabs .wrap{padding-left:8px;padding-right:8px;gap:4px}.tabs a{flex:1 1 0;text-align:center;padding:12px 4px;font-size:15px}.tabs .l{display:none}.tabs .s{display:inline}}
+.tabs .wrap{padding-left:8px;padding-right:8px;gap:4px}.tabs a{flex:1 1 0;text-align:center;padding:12px 4px;font-size:15px}
+@media (max-width:420px){.tabs a{font-size:13.5px;padding:12px 2px;letter-spacing:-.01em}}
+@media (max-width:340px){.tabs a{font-size:12px}}.tabs .l{display:none}.tabs .s{display:inline}}
 </style>
 <header class="hero">
   <div class="wrap">
@@ -75,6 +77,7 @@ button{font:inherit;cursor:pointer}
 <nav class="tabs" aria-label="Seccions"><div class="wrap">
   <a href="#resum" id="t-resum"><span class="l">Resum del viatge</span><span class="s">Resum</span></a>
   <a href="#restaurants" id="t-restaurants"><span class="l">Triem restaurants</span><span class="s">Restaurants</span></a>
+  <a href="#atraccions" id="t-atraccions"><span class="l">Atraccions</span><span class="s">Atraccions</span></a>
   <a href="#mapa" id="t-mapa"><span class="l">Mapa i temps a peu</span><span class="s">Mapa</span></a>
 </div></nav>
 
@@ -252,7 +255,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
 <section class="view wrap" id="v-restaurants" aria-labelledby="h-rest">
   <h2 id="h-rest">On mengem</h2>
-  <p class="intro">Ja tenim les quatre reserves. Les tres primeres van amb la mitja pensió; el dinar del dijous es paga a part. A sota hi ha la resta de restaurants del pla.</p>
+  <p class="intro">Ja tenim les cinc reserves. La mitja pensió cobreix tres àpats i el dinar del dijous es paga a part: falta confirmar quin altre es paga a part. A sota hi ha la resta de restaurants del pla.</p>
   <div class="res" id="res"></div>
   <h3 class="sub2">Tots els restaurants del pla</h3>
   <div class="filters" role="group" aria-label="Filtrar per zona" id="filters"></div>
@@ -315,6 +318,36 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .zone-l{font-size:17px}
 .detail{font-size:16px}}
 </style>
+<section class="view wrap" id="v-atraccions" aria-labelledby="h-atr">
+  <h2 id="h-atr">Atraccions</h2>
+  <p class="intro">Les atraccions dels dos parcs, amb l'alçada mínima i el que cal saber. Toqueu-ne una per veure'n el detall i com arribar-hi. Les que tenen més cua solen tenir Disney Premier Access de pagament a l'app.</p>
+  <input type="search" id="aq" class="asearch" placeholder="Cerca: Frozen, muntanya russa, Fantasyland…" aria-label="Cerca atraccions" autocomplete="off">
+  <div class="ctl" role="group" aria-label="Parc" id="apark"></div>
+  <div class="ctl" role="group" aria-label="Tipus" id="atype"></div>
+  <p class="acount" id="acount" aria-live="polite"></p>
+  <div class="alist" id="alist"></div>
+</section>
+
+<style>
+.asearch{width:100%;max-width:560px;font:inherit;font-size:16px;padding:12px 16px;min-height:48px;border:2px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);margin-top:6px}
+.asearch:focus{outline:3px solid var(--gold);outline-offset:1px}
+.acount{margin:12px 0 8px;color:var(--soft);font-size:14px}
+.alist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));align-items:start}
+.ac{background:var(--paper);border-radius:16px;border-left:5px solid #6d4bb3}
+.ac.off{border-left-color:var(--soft);opacity:.75}.ac.off .an{text-decoration:line-through}
+.ac summary{list-style:none;cursor:pointer;padding:14px 16px;display:grid;gap:4px}
+.ac summary::-webkit-details-marker{display:none}
+.ac summary:focus-visible{outline:3px solid var(--gold);border-radius:16px}
+.an{font-weight:700;font-size:17px}.az{font-size:14px;color:var(--soft)}
+.ab{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.b{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b0{background:light-dark(#e5f4e4,#1f3b2a);color:light-dark(#1d6b3a,#8fe0a8)}.bh{background:light-dark(#f9eeda,#3b2f16);color:light-dark(#8a5a00,#f1c76b)}
+.bt-fort{background:light-dark(#fbebeb,#46202c);color:var(--red)}.bt-fam,.bt-pet,.bt-pas,.bt-esp{background:light-dark(#efedff,#2c2650);color:light-dark(#5b3fa8,#c8b8ff)}
+.bx{background:var(--soft);color:var(--bg)}
+.ad{padding:0 16px 16px}.ad p{margin:0 0 8px}.ad ul{margin:0 0 12px;padding-left:18px}.ad li{margin:3px 0}.ax{font-weight:700;color:var(--red)}
+.tomap{border:0;background:var(--sea);color:#fff;border-radius:999px;padding:10px 18px;min-height:44px;font:inherit;font-weight:700;cursor:pointer}
+</style>
+
 <section class="view wrap" id="v-mapa" aria-labelledby="h-mapa">
   <h2 id="h-mapa">On som i quant es triga a peu</h2>
   <p class="intro">Esquema del complex Disney, no a escala ni orientat al nord. Trieu un punt de sortida (o premeu «La meva ubicació») i el ritme, i toqueu qualsevol lloc del mapa per veure'n la ruta. Els temps són a peu i aproximats; a l'entrada dels parcs cal afegir-hi el control de seguretat.</p>
@@ -412,7 +445,7 @@ function clean(d){const o=blank();for(const n of NIGHTS){const a=d&&Array.isArra
 function saveLocal(){try{localStorage.setItem('dlp-votes',JSON.stringify(votes));if(me)localStorage.setItem('dlp-fam',me)}catch(e){}}
 function status(t){$('#status').textContent=t}
 
-function route(){const h=location.hash.slice(1);const v=['restaurants','mapa'].includes(h)?h:'resum';for(const k of ['resum','restaurants','mapa']){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}}
+function route(){const h=location.hash.slice(1);const v=['restaurants','atraccions','mapa'].includes(h)?h:'resum';for(const k of ['resum','restaurants','atraccions','mapa']){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}}
 addEventListener('hashchange',route);route();
 
 function renderRes(){$('#res').innerHTML=RES.map(x=>{const r=R.find(y=>y.id===x.id);return `<article class="bk"><div class="when"><span>${esc(x.d)} · ${esc(x.m)}</span><b>${esc(x.h)}</b></div><h3>${esc(r.name)}</h3><div class="how">${esc(x.how)}</div>${x.alert?`<div class="alert">${esc(x.alert)}</div>`:''}</article>`}).join('')}
@@ -549,6 +582,79 @@ const mq=matchMedia('(max-width:640px)');const setL=()=>{L=view!=='all'?LAY[view
 document.getElementById('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;sel=null;setL();all()});
 try{mq.addEventListener('change',()=>{setL();draw()})}catch(e){}
 all();
+
+// ---- Atraccions tab ----
+const AT=[
+// Disneyland Park
+{n:'Disneyland Railroad',p:'dlp',z:'Main Street, U.S.A.',m:'main',t:'pas',h:0,d:'Tren de vapor que fa la volta al parc, amb estacions a Main Street, Frontierland, Fantasyland i Discoveryland.',i:['Bona manera de descansar i creuar el parc.','L\'estació de Main Street tanca per obres a partir del 7 de gener.']},
+{n:'Big Thunder Mountain',p:'dlp',z:'Frontierland',m:'bt',t:'fort',h:102,d:'Tren miner desbocat per una muntanya de l\'Oest, amb corbes i baixades ràpides però sense loopings. Passa per sota el riu.',i:['Una de les cues més llargues: millor a primera hora o al vespre.']},
+{n:'Phantom Manor',p:'dlp',z:'Frontierland',m:'pm',t:'fam',h:0,d:'Recorregut per una mansió encantada, ple de fantasmes i efectes.',i:['Fosc i amb escenes que poden fer por als més petits.']},
+{n:'Thunder Mesa Riverboat Landing',p:'dlp',z:'Frontierland',m:'front',t:'pas',h:0,d:'Vaixell de vapor que fa la volta a l\'illa de Big Thunder Mountain.',x:'Tancada per obres del 4 al 22 de gener'},
+{n:'Pirates of the Caribbean',p:'dlp',z:'Adventureland',m:'pc',t:'fam',h:0,d:'Barca per una cova i un port assetjat pels pirates, amb dues baixades curtes.',i:['Fosc i amb soroll de canons.','El restaurant Captain Jack\'s és a dins.']},
+{n:'Indiana Jones and the Temple of Peril',s:'Indiana Jones',p:'dlp',z:'Adventureland',m:'ij',t:'fort',h:140,d:'Muntanya russa a l\'aire lliure entre ruïnes de la jungla, amb un looping.',x:'Tancada per obres des del 4 de gener, durant uns quants mesos'},
+{n:'La Cabane des Robinson',p:'dlp',z:'Adventureland',m:'adv',t:'pas',h:0,d:'Casa dalt d\'un arbre gegant que es visita a peu.',i:['Moltes escales.']},
+{n:'Adventure Isle',p:'dlp',z:'Adventureland',m:'adv',t:'pas',h:0,d:'Illa per explorar a peu, amb coves, ponts penjants, la Roca de la Calavera i un vaixell pirata.'},
+{n:'Le Passage Enchanté d\'Aladdin',p:'dlp',z:'Adventureland',m:'adv',t:'pas',h:0,d:'Passatge a peu amb escenes de la història d\'Aladdin.'},
+{n:'Castell de la Bella Dorment',s:'Castell',p:'dlp',z:'Fantasyland',m:'castle',t:'pas',h:0,d:'S\'hi entra a peu. A dalt hi ha la galeria de la Bella Dorment, amb vitralls i tapissos.',i:['El drac de sota el castell (La Tanière du Dragon) tanca per obres el 4 de gener.']},
+{n:'Peter Pan\'s Flight',p:'dlp',z:'Fantasyland',m:'pp',t:'fam',h:0,d:'Vaixell volador que passa per sobre de Londres i el País de Mai Més.',i:['Cua molt llarga tot el dia: millor a primera hora.']},
+{n:'Dumbo the Flying Elephant',s:'Dumbo',p:'dlp',z:'Fantasyland',m:'du',t:'pet',h:0,d:'Elefants que volen en cercle; des de dins es controla l\'alçada.'},
+{n:'"it\'s a small world"',p:'dlp',z:'Fantasyland',m:'sw',t:'fam',h:0,d:'Barca tranquil·la entre nines de tot el món que canten.'},
+{n:'Mad Hatter\'s Tea Cups',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Tasses que giren; com més es gira el volant, més voltes.',i:['Pot marejar.']},
+{n:'Casey Jr. – le Petit Train du Cirque',s:'Casey Jr.',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Tren de circ que fa de muntanya russa suau per als petits.'},
+{n:'Le Pays des Contes de Fées',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Barqueta tranquil·la entre miniatures de contes.'},
+{n:'Alice\'s Curious Labyrinth',p:'dlp',z:'Fantasyland',m:'fanta',t:'pas',h:0,d:'Laberint a peu amb personatges d\'Alícia i el castell de la Reina de Cors al final.'},
+{n:'Blanche-Neige et les Sept Nains',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Recorregut a les fosques per la història de la Blancaneu.',i:['Les escenes de la bruixa poden fer por als petits.']},
+{n:'Les Voyages de Pinocchio',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Recorregut a les fosques per la història de Pinotxo.'},
+{n:'Le Carrousel de Lancelot',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Carrusel de cavalls davant del castell.'},
+{n:'Star Wars Hyperspace Mountain',s:'Hyperspace Mountain',p:'dlp',z:'Discoveryland',m:'hm',t:'fort',h:120,d:'Muntanya russa a les fosques, amb llançament i loopings, enmig d\'una batalla de Star Wars.',i:['La més intensa del parc.']},
+{n:'Buzz Lightyear Laser Blast',s:'Buzz Lightyear',p:'dlp',z:'Discoveryland',m:'bl',t:'fam',h:0,d:'Es dispara amb pistoles làser contra dianes i se sumen punts.'},
+{n:'Star Tours: L\'Aventure Continue',s:'Star Tours',p:'dlp',z:'Discoveryland',m:'disco',t:'fort',h:102,d:'Simulador de nau amb ulleres 3D, que es mou molt, per destinacions de Star Wars que canvien cada viatge.',i:['Pot marejar.']},
+{n:'Orbitron',p:'dlp',z:'Discoveryland',m:'disco',t:'pet',h:0,d:'Naus que giren en alçada; des de dins es puja i es baixa.'},
+{n:'Autopia',p:'dlp',z:'Discoveryland',m:'disco',t:'fam',h:81,hx:'81 cm amb un adult; 1,32 m per conduir sol',d:'Cotxes per un circuit guiat.'},
+{n:'Les Mystères du Nautilus',p:'dlp',z:'Discoveryland',m:'disco',t:'pas',h:0,d:'Visita a peu de l\'interior del submarí de Vint mil llegües de viatge submarí.'},
+{n:'Mickey\'s PhilharMagic',p:'dlp',z:'Discoveryland',m:'disco',t:'fam',h:0,d:'Cinema 3D amb l\'ànec Donald i cançons de pel·lícules Disney.'},
+// Disney Adventure World
+{n:'The Twilight Zone Tower of Terror',s:'Tower of Terror',p:'daw',z:'Production Courtyard',m:'tot',t:'fort',h:102,d:'Ascensor d\'un hotel embruixat de Hollywood, amb caigudes lliures a les fosques.',i:['Molt intensa; fa por.']},
+{n:'Spider-Man W.E.B. Adventure',s:'Spider-Man',p:'daw',z:'Avengers Campus',m:'sm',t:'fam',h:0,d:'Atracció interactiva amb ulleres 3D: es llancen teranyines movent els braços contra robots.'},
+{n:'Avengers Assemble: Flight Force',s:'Flight Force',p:'daw',z:'Avengers Campus',m:'ff',t:'fort',h:120,d:'Muntanya russa amb llançament i loopings a les fosques, amb Iron Man i Capitana Marvel.'},
+{n:'Doctor Strange: Mystery of the Mystics',s:'Doctor Strange',p:'daw',z:'Avengers Campus',m:'aven',t:'esp',h:0,d:'Espectacle a l\'aire lliure al vespre, amb Doctor Strange.',i:['Horaris del dia a l\'app de Disneyland Paris.']},
+{n:'Ratatouille: The Adventure',s:'Ratatouille',p:'daw',z:'Worlds of Pixar',m:'rat',t:'fam',h:0,d:'Vehicles amb forma de rata per la cuina del restaurant Gusteau\'s, sense rails i amb ulleres 3D.',i:['El restaurant Chez Rémy és al costat.']},
+{n:'Crush\'s Coaster',p:'daw',z:'Worlds of Pixar',m:'cr',t:'fort',h:107,d:'Muntanya russa giratòria en closques de tortuga, pel món de Nemo.',x:'Tancada per obres fins a l\'estiu del 2027'},
+{n:'RC Racer',p:'daw',z:'Worlds of Pixar · Toy Story Playland',m:'ts',t:'fort',h:120,d:'Cotxe teledirigit gegant que puja i baixa per una mitja pipa.'},
+{n:'Toy Soldiers Parachute Drop',p:'daw',z:'Worlds of Pixar · Toy Story Playland',m:'ts',t:'fam',h:81,d:'Torre de paracaigudes dels soldadets de Toy Story.'},
+{n:'Slinky Dog Zigzag Spin',p:'daw',z:'Worlds of Pixar · Toy Story Playland',m:'ts',t:'pet',h:0,d:'El gos Slinky dona voltes i fa ziga-zagues; per als petits.'},
+{n:'Cars ROAD TRIP',p:'daw',z:'Worlds of Pixar',m:'pixar',t:'pas',h:0,d:'Tren pels decorats de la Ruta 66 de Cars.'},
+{n:'Cars Quatre Roues Rallye',p:'daw',z:'Worlds of Pixar',m:'pixar',t:'pet',h:0,d:'Cotxes de Cars que giren i derrapen.'},
+{n:'Les Tapis Volants – Flying Carpets Over Agrabah',s:'Tapis Volants',p:'daw',z:'World Premiere Plaza',m:'dhub',t:'pet',h:0,d:'Catifes voladores que giren en cercle; es controla l\'alçada i la inclinació.'},
+{n:'Frozen Ever After',p:'daw',z:'World of Frozen',m:'fea',t:'fam',h:0,d:'Barca per Arendelle i el palau de gel de l\'Elsa, amb les cançons de Frozen i una baixada curta enrere.',i:['La novetat del 2026: cues molt llargues, millor a primera hora.','Zones molt fosques; et pots mullar una mica.']},
+{n:'Raiponce Tangled Spin',s:'Tangled Spin',p:'daw',z:'Adventure Way',m:'tg',t:'pet',h:0,d:'Barquetes que giren entre els fanalets de Rapunzel.'}
+].map((a,i)=>({...a,id:'a'+i}));
+const TY={fort:'Emocions fortes',fam:'Per a tothom',pet:'Per als petits',pas:'Passejar i veure',esp:'Espectacle'};
+const PK={dlp:'Disneyland Park',daw:'Disney Adventure World'};
+let aq='',ap='all',at='all',hotelDist=null;
+function hd(){if(hotelDist)return hotelDist;const f=from,s=sel;from='nbc';solve();hotelDist={...dist};from=f;sel=s;solve();return hotelDist}
+const hfmt=a=>a.hx?a.hx:a.h?`Mínim ${(a.h/100).toFixed(2).replace('.',',')} m`:'Sense alçada mínima';
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function atrRender(){
+ const D=hd(),q=norm(aq.trim());
+ const rows=AT.filter(a=>(ap==='all'||a.p===ap)&&(at==='all'||a.t===at)&&(!q||norm([a.n,a.s||'',a.z,PK[a.p],TY[a.t],a.d,(a.i||[]).join(' ')].join(' ')).includes(q)));
+ document.getElementById('acount').textContent=rows.length===1?'1 atracció':rows.length+' atraccions';
+ document.getElementById('alist').innerHTML=rows.map(a=>`<details class="ac${a.x?' off':''}" id="${a.id}"><summary><span class="an">${esc(a.n)}</span><span class="az">${esc(PK[a.p])} · ${esc(a.z)}</span><span class="ab"><span class="b ${a.h?'bh':'b0'}">${esc(a.h?hfmt(a).replace(' amb un adult; 1,32 m per conduir sol',' amb adult'):'Sense alçada mínima')}</span><span class="b bt-${a.t}">${esc(TY[a.t])}</span>${a.x?'<span class="b bx">Tancada</span>':''}</span></summary>
+ <div class="ad">${a.x?`<p class="ax">${esc(a.x)}.</p>`:''}<p>${esc(a.d)}</p><ul><li><b>Alçada:</b> ${esc(hfmt(a))}</li>${(a.i||[]).map(t=>`<li>${esc(t)}</li>`).join('')}<li><b>Des de l'hotel:</b> uns ${mins(D[a.m])} min a peu, a pas tranquil</li></ul><button type="button" class="tomap" data-m="${a.m}">Veure al mapa</button></div></details>`).join('')||'<p class="intro">Cap atracció coincideix amb la cerca.</p>';
+}
+function atrCtl(){
+ const chip=(set,k,n,cur)=>`<button type="button" data-${set}="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`;
+ document.getElementById('apark').innerHTML='<span>Parc:</span>'+[['all','Tots'],['dlp','Disneyland Park'],['daw','Adventure World']].map(([k,n])=>chip('p',k,n,ap)).join('');
+ document.getElementById('atype').innerHTML='<span>Tipus:</span>'+[['all','Totes'],...Object.entries(TY)].map(([k,n])=>chip('t',k,n,at)).join('');
+}
+document.getElementById('aq').addEventListener('input',e=>{aq=e.target.value;atrRender()});
+document.getElementById('apark').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ap=b.dataset.p;atrCtl();atrRender()});
+document.getElementById('atype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;at=b.dataset.t;atrCtl();atrRender()});
+document.getElementById('alist').addEventListener('click',e=>{const b=e.target.closest('.tomap');if(!b)return;const m=b.dataset.m;
+ view=LAY.dlp.p[m]?'dlp':LAY.daw.p[m]?'daw':'all';show='all';sel=m;setL();location.hash='#mapa';all();
+ setTimeout(()=>document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'start'}),60)});
+atrCtl();atrRender();
+
 }
 </script>
 </body>
