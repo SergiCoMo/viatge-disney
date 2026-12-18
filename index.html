@@ -48,6 +48,7 @@ button{font:inherit;cursor:pointer}
 @media (max-width:420px){.tabs a{font-size:13.5px;padding:12px 2px;letter-spacing:-.01em}}
 @media (max-width:340px){.tabs a{font-size:12px}}.tabs .l{display:none}.tabs .s{display:inline}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.totop{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:6;width:56px;height:56px;border-radius:50%;border:0;background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.totop[hidden]{display:none}.totop svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
 .loading{padding:40px 0;color:var(--soft);font-size:17px}
 .hero2{background:linear-gradient(160deg,#232766,#46337f);color:#fff;border-radius:20px;padding:20px 22px;margin:6px 0 8px;box-shadow:0 3px 0 var(--gold)}
 .hero2 p{margin:0}.hero2 .k2{font-weight:700;color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
@@ -382,6 +383,7 @@ button:active,.tabs a:active,.ac summary:active{filter:brightness(.9)}
   <p class="k" style="color:var(--soft);font-size:14px;margin-top:18px">Distàncies aproximades. L'única mesura publicada és la del nostre hotel a l'entrada del parc, uns 950 m o 14 minuts a ritme normal (<a href="https://www.mycastleclub.co.uk/disneyland-paris-tips-guides/which-disneyland-paris-hotel-is-closest-to-the-park/">My Castle Club</a>). La resta es calculen a partir de la posició real de cada lloc a <a href="https://www.openstreetmap.org/#map=16/48.8695/2.7790">OpenStreetMap</a>, sumant-hi una mica pels revolts del camí. El bus llançadora gratuït de l'hotel deixa a l'estació d'autobusos, al costat de l'estació de tren.</p>
 </section>
 </main>
+<button type="button" class="totop" id="totop" aria-label="Torna a dalt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <script>
 (()=>{
@@ -451,6 +453,11 @@ function route(){let h=location.hash.slice(1);const jump=h==='restaurants'?'p-re
  for(const k of TABS){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
  if(jump)setTimeout(()=>document.getElementById(jump)?.scrollIntoView({block:'start'}),30)}
 addEventListener('hashchange',route);route();
+// back-to-top button on the Pla tab
+{const b=$('#totop');const upd=()=>{b.hidden=!($('#v-pla').classList.contains('on')&&scrollY>500)};
+ addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));
+ b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));}
+
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const id=b.dataset.go;
  if(id.startsWith('#')){location.hash=id;return}location.hash='#pla';setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}),40)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-veure]');if(!b)return;dispatchEvent(new CustomEvent('veure',{detail:b.dataset.veure}))});
@@ -490,7 +497,6 @@ function renderAra(){if(!D)return;const now=ara(),t0=dt(D.viatge.inici),t1=dt(D.
  if(now<t0){const ms=t0-now,dd=Math.floor(ms/864e5);
   h+=`<article class="hero2"><p class="k2">Falten</p><p class="big">${dd>=1?`${dd}<small> ${dd===1?'dia':'dies'}</small>`:esc(dur(ms))}</p><p>per marxar cap a Disneyland Paris · ${esc(dlong(D.viatge.inici.slice(0,10)))} de gener, sortida de casa a les ${esc(hm(t0))}</p></article>`;
   if(alerts.length)h+=`<div class="alerts">${alerts.map(a=>`<p>${esc(a)}</p>`).join('')}</div>`;
-  h+=`<h3 class="sub2">Abans de marxar</h3><ul class="pend-l">${D.pendents.slice(0,6).map(p=>`<li>${esc(p.text)}${pendWhen(p)}</li>`).join('')}</ul>${D.pendents.length>6?`<button type="button" class="link" data-go="p-pend">Tots els pendents (${D.pendents.length})</button>`:''}`;
   h+=`<h3 class="sub2">Reserves fetes</h3><ul class="mini">${D.reserves.map(x=>`<li><b>${esc(dshort(x.data))} · ${esc(x.hora)}</b><span>${esc(x.apat)} · ${esc(restOf(x.rest).nom)}</span></li>`).join('')}</ul>`;
  }else if(now<=t1){const day=D.dies.find(d=>d.data===ymd(now));const its=day?todayItems(day):[];
   const cur=[...its].reverse().find(i=>i.t<=now),nxt=its.find(i=>i.t>now);
