@@ -570,7 +570,8 @@
    "notes": [
     "Bona manera de descansar i creuar el parc.",
     "L'estació de Main Street tanca per obres a partir del 7 de gener."
-   ]
+   ],
+   "api": "Disneyland Railroad Main Street Station"
   },
   {
    "nom": "Big Thunder Mountain",
@@ -809,7 +810,8 @@
    "curt": "Star Tours",
    "notes": [
     "Pot marejar."
-   ]
+   ],
+   "api": "Star Tours: The Adventures Continue*"
   },
   {
    "nom": "Orbitron",
@@ -905,7 +907,8 @@
    "curt": "Ratatouille",
    "notes": [
     "El restaurant Chez Rémy és al costat."
-   ]
+   ],
+   "api": "Ratatouille : L’Aventure Totalement Toquée de Rémy"
   },
   {
    "nom": "Crush's Coaster",

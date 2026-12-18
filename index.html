@@ -59,7 +59,7 @@ button{font:inherit;cursor:pointer}
 .pend-l{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}.pend-l small,#pend small{color:var(--soft)}
 .mini{list-style:none;margin:0;padding:0;display:grid;gap:2px}.mini li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
 .mini li b{font-variant-numeric:tabular-nums;color:var(--red)}.mini small{display:block;color:var(--soft);font-size:14px}
-.waits li{grid-template-columns:4.6em minmax(0,1fr)}.w{display:inline-block;text-align:center;border-radius:8px;padding:2px 6px;color:#fff!important;font-size:15px}
+.waits li{grid-template-columns:5.6em minmax(0,1fr)}.w{display:inline-block;text-align:center;border-radius:8px;padding:2px 6px;color:#fff!important;font-size:15px}
 .w.lo{background:#2f8f6b}.w.md{background:#b07d12}.w.hi{background:var(--red)}
 .link{border:0;background:none;color:var(--red);font:inherit;font-weight:700;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline}
 .hours{font-size:15px}.hours small{display:block;color:var(--soft);font-size:13px}.hours td,.hours th{padding:8px 6px}
@@ -526,15 +526,15 @@ function hoursCell(rows){if(!rows||!rows.length)return '<span class="k">—</spa
  if(!op)return 'Tancat';return `${esc(hm(new Date(op.obre)))}–${esc(hm(new Date(op.tanca)))}${ex?`<small>accés anticipat ${esc(hm(new Date(ex.obre)))}</small>`:''}`}
 function hoursTable(dates){const H=window.LIVE?.horaris;if(!H)return '';const rows=dates.filter(d=>['dlp','daw'].some(p=>H[p]?.some(r=>r.data===d)));if(!rows.length)return '';
  return `<table class="hours"><thead><tr><th>Dia</th><th>${PKN.dlp}</th><th>${PKN.daw}</th></tr></thead><tbody>${rows.map(d=>`<tr${d===ymd(ara())?' class="today"':''}><td>${d===ymd(ara())?'Avui':esc(dshort(d))}</td><td>${hoursCell(H.dlp?.filter(r=>r.data===d))}</td><td>${hoursCell(H.daw?.filter(r=>r.data===d))}</td></tr>`).join('')}</tbody></table>`}
-function showsToday(now,max){const L=window.LIVE;if(!L?.espectacles)return [];const out=[];for(const s of L.espectacles)for(const t of s.hores){const x=new Date(t);if(x>now&&ymd(x)===ymd(now))out.push({nom:s.nom,parc:s.parc,t:x})}
+function showsToday(now,max){const L=window.LIVE;if(!L?.espectacles)return [];const out=[];for(const s of L.espectacles.filter(s=>!/^reserved/i.test(s.nom)))for(const t of s.hores){const x=new Date(t);if(x>now&&ymd(x)===ymd(now))out.push({nom:s.nom,parc:s.parc,t:x})}
  return out.sort((a,b)=>a.t-b.t).slice(0,max)}
 function stamp(){const L=window.LIVE;if(!L)return '';const t=new Date(L.actualitzat);return `<p class="src">Dades de ThemeParks.wiki · ${ymd(t)===ymd(new Date())?'actualitzat a les '+esc(hm(t)):'del '+esc(dshort(ymd(t)))+' a les '+esc(hm(t))}. Per a Premier Access i canvis d'última hora, l'app oficial.</p>`}
-function waitsList(max){const AT=D.atraccions.filter(a=>!a.tancada);const rows=[];for(const a of AT){const l=window.liveFor?.(a.nom);if(l&&l.estat==='OPERATING'&&l.espera!=null)rows.push({a,w:l.espera})}
+function waitsList(max){const AT=D.atraccions.filter(a=>!a.tancada&&['fort','fam','pet'].includes(a.tipus));const rows=[];for(const a of AT){const l=window.liveFor?.(a.api||a.nom);if(l&&l.estat==='OPERATING'&&l.espera!=null)rows.push({a,w:l.espera})}
  return rows.sort((x,y)=>x.w-y.w).slice(0,max)}
 function liveAra(now){const L=window.LIVE;if(!L)return '';const t0=dt(D.viatge.inici),inTrip=now>=t0&&now<=dt(D.viatge.fi);let h='';
  const tab=hoursTable(inTrip?[ymd(now)]:[ymd(now),...D.dies.map(d=>d.data)].filter((v,i,a)=>a.indexOf(v)===i).sort());
  if(tab)h+=`<h3 class="sub2">${inTrip?'Parcs avui':'Horaris dels parcs'}</h3>${tab}`;
- const w=waitsList(8);if(w.length)h+=`<h3 class="sub2">Cues més curtes ara</h3><ul class="mini waits">${w.map(x=>`<li><b class="w ${x.w>=45?'hi':x.w>=20?'md':'lo'}">${x.w} min</b><span>${esc(x.a.nom)}<small>${esc(PKN[x.a.parc])}</small></span></li>`).join('')}</ul><button type="button" class="link" data-go="#parcs">Totes les atraccions</button>`;
+ const w=waitsList(8);if(w.length)h+=`<h3 class="sub2">Cues més curtes ara</h3><ul class="mini waits">${w.map(x=>`<li><b class="w ${x.w>=45?'hi':x.w>=20?'md':'lo'}">${x.w?x.w+' min':'Sense cua'}</b><span>${esc(x.a.nom)}<small>${esc(PKN[x.a.parc])}</small></span></li>`).join('')}</ul><button type="button" class="link" data-go="#parcs">Totes les atraccions</button>`;
  const s=showsToday(now,5);if(s.length)h+=`<h3 class="sub2">Propers espectacles</h3><ul class="mini">${s.map(x=>`<li><b>${esc(hm(x.t))}</b><span>${esc(x.nom)}<small>${esc(PKN[x.parc]||'')}</small></span></li>`).join('')}</ul>`;
  return h?h+stamp():''}
 function renderParcsLive(){const el=$('#plive');if(!el||!window.LIVE)return;const now=ara();
@@ -690,12 +690,12 @@ try{mq.addEventListener('change',()=>{setL();draw()})}catch(e){}
 all();
 
 // ---- Atraccions tab ----
-const AT=DD.atraccions.map((a,i)=>({n:a.nom,p:a.parc,z:a.zona,m:a.mapa,t:a.tipus,h:a.alcada,d:a.desc,s:a.curt,hx:a.alcadaText,i:a.notes,x:a.tancada,id:'a'+i}));
+const AT=DD.atraccions.map((a,i)=>({n:a.nom,p:a.parc,z:a.zona,m:a.mapa,t:a.tipus,h:a.alcada,d:a.desc,s:a.curt,hx:a.alcadaText,i:a.notes,x:a.tancada,api:a.api,id:'a'+i}));
 const TY={fort:'Emocions fortes',fam:'Per a tothom',pet:'Per als petits',pas:'Passejar i veure',esp:'Espectacle'};
 const PK={dlp:'Disneyland Park',daw:'Disney Adventure World'};
 let aq='',ap='all',at='all',ao='zona',hotelDist=null;
-const LV=a=>window.liveFor?window.liveFor(a.n):null;
-const lvB=a=>{const l=LV(a);if(!l||a.x)return '';if(l.estat==='OPERATING'&&l.espera!=null)return `<span class="b bw ${l.espera>=45?'hi':l.espera>=20?'md':'lo'}">${l.espera} min</span>`;if(l.estat==='DOWN')return '<span class="b bw dn">Aturada ara</span>';if(l.estat==='REFURBISHMENT')return '<span class="b bw dn">En obres</span>';return ''};
+const LV=a=>window.liveFor?window.liveFor(a.api||a.n):null;
+const lvB=a=>{const l=LV(a);if(!l||a.x)return '';if(l.estat==='OPERATING'&&l.espera!=null)return `<span class="b bw ${l.espera>=45?'hi':l.espera>=20?'md':'lo'}">${l.espera?l.espera+' min':'Sense cua'}</span>`;if(l.estat==='DOWN')return '<span class="b bw dn">Aturada ara</span>';if(l.estat==='REFURBISHMENT')return '<span class="b bw dn">En obres</span>';return ''};
 function hd(){if(hotelDist)return hotelDist;const f=from,s=sel,mo=mode;from='nbc';mode='peu';solve();hotelDist={...tm};from=f;sel=s;mode=mo;solve();return hotelDist}
 const hfmt=a=>a.hx?a.hx:a.h?(a.h<100?`Mínim ${a.h} cm`:`Mínim ${(a.h/100).toFixed(2).replace('.',',')} m`):'Sense alçada mínima';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
