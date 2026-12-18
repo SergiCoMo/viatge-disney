@@ -453,8 +453,8 @@ function route(){let h=location.hash.slice(1);const jump=h==='restaurants'?'p-re
  for(const k of TABS){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
  if(jump)setTimeout(()=>document.getElementById(jump)?.scrollIntoView({block:'start'}),30)}
 addEventListener('hashchange',route);route();
-// back-to-top button on the Pla tab
-{const b=$('#totop');const upd=()=>{b.hidden=!($('#v-pla').classList.contains('on')&&scrollY>500)};
+// back-to-top button on every tab
+{const b=$('#totop');const upd=()=>{b.hidden=!(scrollY>500)};
  addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));
  b.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));}
 
