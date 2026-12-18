@@ -1,0 +1,41 @@
+# Every 15 minutes, saves Disneyland Paris hours, waits and show times
+# to live.json on the "dades-live" branch (one commit, overwritten each time).
+name: Dades en directe dels parcs
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/**']
+permissions:
+  contents: write
+concurrency:
+  group: dades-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Llegeix ThemeParks.wiki
+        run: node .github/scripts/live.mjs out/live.json
+      - name: Publica a la branca dades-live
+        if: hashFiles('out/live.json') != ''
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          cd out
+          git init -q -b dades-live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add live.json
+          git commit -qm "Dades en directe $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${REPO}.git" dades-live

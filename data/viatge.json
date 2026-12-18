@@ -1,0 +1,1002 @@
+{
+ "nota": "Font única de dades del viatge. L'app (index.html) ho llegeix tot d'aquí.",
+ "actualitzat": "2026-12-18",
+ "viatge": {
+  "inici": "2027-01-04T04:30",
+  "fi": "2027-01-07T23:35",
+  "hotel": "nbc",
+  "titol": "Disneyland Paris · 4–7 de gener de 2027"
+ },
+ "dies": [
+  {
+   "data": "2027-01-04",
+   "nom": "Dilluns 4",
+   "resum": "Viatge i primera tarda de parc",
+   "temps": "dlp",
+   "items": [
+    {
+     "hora": "~04:30",
+     "a": "04:30",
+     "text": "Sortida de casa cap a l'aeroport"
+    },
+    {
+     "hora": "05:00",
+     "a": "05:00",
+     "text": "Trobada a la T1 de Barcelona"
+    },
+    {
+     "hora": "07:10",
+     "a": "07:10",
+     "text": "Vol VY8018 cap a París Orly"
+    },
+    {
+     "hora": "09:45",
+     "a": "09:45",
+     "text": "Transfer a l'hotel des de les arribades"
+    },
+    {
+     "hora": "~10:45",
+     "a": "10:45",
+     "text": "Hotel: deixem maletes i cap als parcs"
+    },
+    {
+     "hora": "15:30",
+     "a": "15:30",
+     "text": "Dinar a l'Agrabah Café (Adventureland)",
+     "tipus": "meal"
+    },
+    {
+     "hora": "21:15",
+     "a": "21:15",
+     "text": "Sopar al Cape Cod (al nostre hotel)",
+     "tipus": "meal"
+    }
+   ]
+  },
+  {
+   "data": "2027-01-05",
+   "nom": "Dimarts 5",
+   "resum": "Dia complet de parcs",
+   "temps": "dlp",
+   "items": [
+    {
+     "hora": "~07:30",
+     "a": "07:30",
+     "text": "Esmorzar a l'hotel"
+    },
+    {
+     "hora": "08:30",
+     "a": "08:30",
+     "text": "Entrada anticipada als parcs"
+    },
+    {
+     "hora": "09:30",
+     "a": "09:30",
+     "text": "Parcs oberts fins a les 21:00"
+    },
+    {
+     "hora": "Migdia",
+     "a": "13:00",
+     "text": "Dinar, pel nostre compte",
+     "tipus": "pend"
+    },
+    {
+     "hora": "20:20",
+     "a": "20:20",
+     "text": "Espectacle de Doctor Strange (o 21:05)"
+    },
+    {
+     "hora": "21:00",
+     "a": "21:00",
+     "text": "Sopar a La Cantina (Disney Hotel Santa Fe)",
+     "tipus": "meal"
+    },
+    {
+     "hora": "Nit",
+     "a": "22:00",
+     "text": "Nit de Reis"
+    }
+   ]
+  },
+  {
+   "data": "2027-01-06",
+   "nom": "Dimecres 6",
+   "resum": "Excursió a París",
+   "temps": "paris",
+   "items": [
+    {
+     "hora": "10:35",
+     "a": "10:35",
+     "text": "Bus a París des del Disney Hotel New York"
+    },
+    {
+     "hora": "Matí",
+     "a": "09:00",
+     "text": "Bus turístic hop-on hop-off"
+    },
+    {
+     "hora": "Migdia",
+     "a": "13:00",
+     "text": "Dinar a París, pel nostre compte",
+     "tipus": "pend"
+    },
+    {
+     "hora": "16:00",
+     "a": "16:00",
+     "text": "Trobada a la Place de Sydney (Torre Eiffel)"
+    },
+    {
+     "hora": "16:15",
+     "a": "16:15",
+     "text": "Torre Eiffel i després creuer pel Sena"
+    },
+    {
+     "hora": "19:00",
+     "a": "19:00",
+     "text": "Bus de tornada (o tren RER A)"
+    },
+    {
+     "hora": "21:30",
+     "a": "21:30",
+     "text": "Sopar al Cape Cod (al nostre hotel)",
+     "tipus": "meal"
+    }
+   ]
+  },
+  {
+   "data": "2027-01-07",
+   "nom": "Dijous 7",
+   "resum": "Últim dia · aniversari de l'Antonia",
+   "temps": "dlp",
+   "items": [
+    {
+     "hora": "11:00",
+     "a": "11:00",
+     "text": "Check-out i maletes a la consigna"
+    },
+    {
+     "hora": "Matí",
+     "a": "09:00",
+     "text": "Darreres hores de parcs"
+    },
+    {
+     "hora": "12:45",
+     "a": "12:45",
+     "text": "Dinar al Captain Jack's (Adventureland)",
+     "tipus": "meal"
+    },
+    {
+     "hora": "17:55",
+     "a": "17:55",
+     "text": "Transfer a Orly des de l'hotel"
+    },
+    {
+     "hora": "~19:30",
+     "a": "19:30",
+     "text": "Sopar a l'aeroport d'Orly, pel nostre compte",
+     "tipus": "own"
+    },
+    {
+     "hora": "21:55",
+     "a": "21:55",
+     "text": "Vol VY8027 cap a Barcelona"
+    },
+    {
+     "hora": "23:35",
+     "a": "23:35",
+     "text": "Arribada a la T1"
+    }
+   ]
+  }
+ ],
+ "reserves": [
+  {
+   "data": "2027-01-04",
+   "apat": "Dinar",
+   "hora": "15:30",
+   "rest": "agrabah",
+   "com": "Disneyland Park, Adventureland, a l'entrada des de la Central Plaza. Uns 29 minuts a peu des de l'hotel, a pas tranquil."
+  },
+  {
+   "data": "2027-01-04",
+   "apat": "Sopar",
+   "hora": "21:15",
+   "rest": "capecod",
+   "com": "Al nostre hotel, el Newport Bay Club.",
+   "avis": "Amb aquest sopar, del dilluns al dimecres tenim un àpat més dels tres que entren a la mitja pensió: cal confirmar quin es paga a part."
+  },
+  {
+   "data": "2027-01-05",
+   "apat": "Sopar",
+   "hora": "21:00",
+   "rest": "cantina",
+   "com": "Disney Hotel Santa Fe. Uns 22 minuts a peu des del nostre hotel i uns 25 des de l'entrada dels parcs, a pas tranquil: per arribar a les 21:00 cal sortir dels parcs cap a les 20:30."
+  },
+  {
+   "data": "2027-01-06",
+   "apat": "Sopar",
+   "hora": "21:30",
+   "rest": "capecod",
+   "com": "Al nostre hotel, el Newport Bay Club. Tornem de París cap a les 20:15."
+  },
+  {
+   "data": "2027-01-07",
+   "apat": "Dinar",
+   "hora": "12:45",
+   "rest": "captainjack",
+   "com": "Disneyland Park, Adventureland, al costat de Pirates of the Caribbean. Es paga a part. Després, cap a l'hotel a recollir maletes (transfer a les 17:55)."
+  }
+ ],
+ "pendents": [
+  {
+   "text": "Reservar el dinar del dimarts 5"
+  },
+  {
+   "text": "Reservar el dinar a París del dimecres 6"
+  },
+  {
+   "text": "Confirmar quin dels quatre àpats del dilluns al dimecres no entra a la mitja pensió"
+  },
+  {
+   "text": "Escriure a Extime Travel (WhatsApp +33 6 14 96 42 81) per lligar el creuer amb el bus de tornada de les 19:00"
+  },
+  {
+   "text": "Confirmar amb el bo de l'agència els horaris del bus a París del dia 6 (sortida 10:35, tornada 19:00)"
+  },
+  {
+   "text": "Confirmar que la minivan és prou gran per a 8 persones i 8 maletes"
+  },
+  {
+   "text": "Corregir el bo de l'hotel perquè hi hagi una nena a l'habitació 1 i una altra a la 2"
+  },
+  {
+   "text": "Decidir el transport de casa a la T1 i fixar el punt i l'hora de trobada"
+  },
+  {
+   "text": "Decidir com celebrem la Nit de Reis (5/1) i l'aniversari de l'Antonia (7/1)"
+  },
+  {
+   "text": "Fer el check-in en línia de l'anada",
+   "des": "2027-01-03T07:10",
+   "fins": "2027-01-04T05:00"
+  },
+  {
+   "text": "Fer el check-in en línia de la tornada",
+   "des": "2027-01-06T21:55",
+   "fins": "2027-01-07T20:00"
+  }
+ ],
+ "avisos": [
+  {
+   "des": "2027-01-03T07:10",
+   "fins": "2027-01-03T23:59",
+   "text": "Ja es pot fer el check-in en línia del vol d'anada (VY8018)."
+  },
+  {
+   "des": "2027-01-04T09:00",
+   "fins": "2027-01-04T10:30",
+   "text": "A Orly, el xofer de Sun Transfer espera a les arribades amb un cartell amb el nom d'Antonia García Ratia. Si no el trobeu: +34 931 81 68 96."
+  },
+  {
+   "des": "2027-01-05T20:10",
+   "fins": "2027-01-05T20:50",
+   "text": "Hora de sortir cap a La Cantina (21:00): des de l'estació d'autobusos, bus E (Santa Fe), uns 5 minuts; o uns 25 minuts a peu des de l'entrada dels parcs."
+  },
+  {
+   "des": "2027-01-05T22:15",
+   "fins": "2027-01-05T23:45",
+   "text": "Tornada de La Cantina: uns 20 minuts a peu fins a l'hotel, o bus E fins a l'estació i allà el bus B (Newport Bay Club)."
+  },
+  {
+   "des": "2027-01-06T10:05",
+   "fins": "2027-01-06T10:35",
+   "text": "El bus a París surt a les 10:35 del Disney Hotel New York, a uns 10 minuts a peu."
+  },
+  {
+   "des": "2027-01-06T18:20",
+   "fins": "2027-01-06T19:05",
+   "text": "El bus de tornada surt a les 19:00 del peu de la Torre Eiffel. Si no hi arribeu: RER A fins a Marne-la-Vallée–Chessy (2,55 € per adult; només els trens que hi posen Chessy)."
+  },
+  {
+   "des": "2027-01-06T21:55",
+   "fins": "2027-01-06T23:59",
+   "text": "Ja es pot fer el check-in en línia del vol de tornada (VY8027)."
+  },
+  {
+   "des": "2027-01-07T10:30",
+   "fins": "2027-01-07T11:00",
+   "text": "Check-out abans de les 11:00: deixeu les maletes a la consigna de l'hotel."
+  },
+  {
+   "des": "2027-01-07T17:30",
+   "fins": "2027-01-07T17:55",
+   "text": "El transfer a Orly surt a les 17:55 de la porta de l'hotel i el xofer només espera 15 minuts."
+  }
+ ],
+ "transport": {
+  "llancadores": {
+   "horari": "Cada dia de 6:30 a 23:45",
+   "frequencia": "Cada 15–20 minuts",
+   "espera": 8,
+   "preu": "Gratuïtes",
+   "parada": "Estació d'autobusos Chessy Nord, al costat de l'estació de tren i del Disney Village, a un parell de minuts de l'entrada dels parcs. A cada hotel, davant de la porta.",
+   "linies": [
+    {
+     "lletra": "B",
+     "nom": "Disney Newport Bay Club",
+     "parades": [
+      "nbc"
+     ],
+     "min": 10,
+     "nota": "La nostra. Va plena a l'hora de tancar els parcs."
+    },
+    {
+     "lletra": "C",
+     "nom": "Disney Sequoia Lodge i Disney Hotel New York",
+     "parades": [
+      "hny",
+      "seq"
+     ],
+     "min": 5
+    },
+    {
+     "lletra": "D",
+     "nom": "Disney Hotel Cheyenne",
+     "parades": [],
+     "min": 5
+    },
+    {
+     "lletra": "E",
+     "nom": "Disney Hotel Santa Fe (La Cantina)",
+     "parades": [
+      "sf"
+     ],
+     "min": 5
+    }
+   ]
+  },
+  "altres": [
+   {
+    "nom": "Transfers Orly ↔ hotel",
+    "text": "Minivan privada de Sun Transfer, inclosa al paquet: dl 4 a les 09:45 des d'Orly i dj 7 a les 17:55 des de l'hotel."
+   },
+   {
+    "nom": "Bus de l'excursió a París",
+    "text": "Inclòs: dc 6, sortida a les 10:35 del Disney Hotel New York i tornada a les 19:00 des de la Torre Eiffel."
+   },
+   {
+    "nom": "RER A",
+    "text": "No inclòs. Bitllet Métro-Train-RER de 2,55 € (1,30 € de 4 a 10 anys), uns 40 minuts del centre de París a Marne-la-Vallée–Chessy. Només serveixen els trens que hi posen Chessy: molts acaben a Torcy."
+   },
+   {
+    "nom": "Disneyland Railroad",
+    "text": "Inclòs amb l'entrada: el tren que fa la volta a Disneyland Park. L'estació de Main Street tanca a partir del 7 de gener."
+   }
+  ],
+  "consells": [
+   "Les distàncies són llargues: del nostre hotel a l'entrada dels parcs hi ha uns 20–25 minuts a pas tranquil. Amb la llançadora B són uns 10 minuts més l'espera.",
+   "A l'hora de tancar els parcs la llançadora B va plena: si no hi cabem, és més ràpid anar a peu vora el llac.",
+   "No hi ha bus directe entre hotels: per anar del Santa Fe al nostre hotel cal canviar a l'estació (E i després B), o caminar uns 20 minuts.",
+   "Els horaris no són fixos: passen cada 15–20 minuts. Al mapa, trieu «Amb llançadora» per veure el temps amb bus."
+  ]
+ },
+ "restaurants": [
+  {
+   "id": "cantina",
+   "nom": "La Cantina",
+   "on": "Disney Hotel Santa Fe",
+   "zona": "hotel",
+   "tipus": "Bufet",
+   "apeu": "~22 min",
+   "desc": "Bufet tex-mex i europeu en un ambient animat, amb el tema de Cars.",
+   "mapa": "r14"
+  },
+  {
+   "id": "capecod",
+   "nom": "Cape Cod",
+   "on": "Newport Bay Club (el nostre hotel)",
+   "zona": "hotel",
+   "tipus": "Bufet",
+   "apeu": "0 min",
+   "desc": "Bufet variat d'estil mediterrani. El més còmode després d'un dia llarg.",
+   "mapa": "r1",
+   "hotel": "nbc"
+  },
+  {
+   "id": "yacht",
+   "nom": "Yacht Club",
+   "on": "Newport Bay Club (el nostre hotel)",
+   "zona": "hotel",
+   "tipus": "Taula",
+   "apeu": "0 min",
+   "desc": "Restaurant de temàtica nàutica, amb peix i carn.",
+   "mapa": "r2",
+   "hotel": "nbc"
+  },
+  {
+   "id": "downtown",
+   "nom": "Downtown Restaurant",
+   "on": "Disney Hotel New York",
+   "zona": "hotel",
+   "tipus": "Bufet",
+   "apeu": "~11 min",
+   "desc": "Bufet americà i italià, en un hotel decorat amb art de Marvel.",
+   "mapa": "r3"
+  },
+  {
+   "id": "manhattan",
+   "nom": "Manhattan Restaurant",
+   "on": "Disney Hotel New York",
+   "zona": "hotel",
+   "tipus": "Taula",
+   "apeu": "~12 min",
+   "desc": "Cuina italiana en un ambient elegant.",
+   "mapa": "r4"
+  },
+  {
+   "id": "hunters",
+   "nom": "Hunter's Grill",
+   "on": "Disney Sequoia Lodge",
+   "zona": "hotel",
+   "tipus": "Bufet",
+   "apeu": "~10 min",
+   "desc": "Graella i rostits en un refugi de muntanya.",
+   "mapa": "r5"
+  },
+  {
+   "id": "annettes",
+   "nom": "Annette's Diner",
+   "on": "Disney Village",
+   "zona": "village",
+   "tipus": "Taula",
+   "apeu": "~14 min",
+   "desc": "Diner dels anys 50: hamburgueses i batuts.",
+   "mapa": "vE"
+  },
+  {
+   "id": "steakhouse",
+   "nom": "The Steakhouse",
+   "on": "Disney Village",
+   "zona": "village",
+   "tipus": "Taula",
+   "apeu": "~10 min",
+   "desc": "Carn a la brasa, ambient tranquil.",
+   "mapa": "vW"
+  },
+  {
+   "id": "billybob",
+   "nom": "La Grange at Billy Bob's",
+   "on": "Disney Village",
+   "zona": "village",
+   "tipus": "Bufet",
+   "apeu": "~11 min",
+   "desc": "Bufet tex-mex i americà en un saló de l'Oest.",
+   "mapa": "vM"
+  },
+  {
+   "id": "plaza",
+   "nom": "Plaza Gardens",
+   "on": "Disneyland Park · Main Street (Central Plaza)",
+   "zona": "park",
+   "tipus": "Bufet",
+   "apeu": "~24 min",
+   "desc": "Bufet d'estil francès en un saló victorià. Ara és tancat per obres i reobre a principis del 2027, sense data: és probable que encara no estigui obert els nostres dies.",
+   "mapa": "r6",
+   "tancat": "Tancat per obres; reobre a principis del 2027, sense data"
+  },
+  {
+   "id": "agrabah",
+   "nom": "Agrabah Café",
+   "on": "Disneyland Park · Adventureland",
+   "zona": "park",
+   "tipus": "Bufet",
+   "apeu": "~29 min",
+   "desc": "Cuina de l'Orient Mitjà en un basar àrab.",
+   "mapa": "r8"
+  },
+  {
+   "id": "silverspur",
+   "nom": "Silver Spur Steakhouse",
+   "on": "Disneyland Park · Frontierland",
+   "zona": "park",
+   "tipus": "Taula",
+   "apeu": "~30 min",
+   "desc": "Carns a la brasa en una casa de l'Oest.",
+   "mapa": "r10"
+  },
+  {
+   "id": "lucky",
+   "nom": "Lucky Nugget Saloon",
+   "on": "Disneyland Park · Frontierland",
+   "zona": "park",
+   "tipus": "Taula",
+   "apeu": "~29 min",
+   "desc": "Cuina americana i tex-mex en un saló de l'Oest.",
+   "mapa": "r11"
+  },
+  {
+   "id": "captainjack",
+   "nom": "Captain Jack's",
+   "on": "Disneyland Park · Adventureland",
+   "zona": "park",
+   "tipus": "Taula",
+   "apeu": "~34 min",
+   "desc": "Cuina caribenya dins del decorat de Pirates of the Caribbean.",
+   "mapa": "r9",
+   "confirmar": true
+  },
+  {
+   "id": "walts",
+   "nom": "Walt's – An American Restaurant",
+   "on": "Disneyland Park · Main Street",
+   "zona": "park",
+   "tipus": "Taula",
+   "apeu": "~23 min",
+   "desc": "Restaurant elegant de cuina americana.",
+   "mapa": "r7",
+   "confirmar": true
+  },
+  {
+   "id": "remy",
+   "nom": "Bistrot Chez Rémy",
+   "on": "Disney Adventure World · Worlds of Pixar",
+   "zona": "park",
+   "tipus": "Taula",
+   "apeu": "~29 min",
+   "desc": "Cuina francesa com si fóssim de la mida d'una rata.",
+   "mapa": "r13",
+   "confirmar": true
+  },
+  {
+   "id": "pym",
+   "nom": "PYM Kitchen",
+   "on": "Disney Adventure World · Avengers Campus",
+   "zona": "park",
+   "tipus": "Bufet",
+   "apeu": "~29 min",
+   "desc": "Bufet Marvel amb plats de mides canviants, al costat de l'espectacle.",
+   "mapa": "r12"
+  }
+ ],
+ "atraccions": [
+  {
+   "nom": "Disneyland Railroad",
+   "parc": "dlp",
+   "zona": "Main Street, U.S.A.",
+   "mapa": "main",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Tren de vapor que fa la volta al parc, amb estacions a Main Street, Frontierland, Fantasyland i Discoveryland.",
+   "notes": [
+    "Bona manera de descansar i creuar el parc.",
+    "L'estació de Main Street tanca per obres a partir del 7 de gener."
+   ]
+  },
+  {
+   "nom": "Big Thunder Mountain",
+   "parc": "dlp",
+   "zona": "Frontierland",
+   "mapa": "bt",
+   "tipus": "fort",
+   "alcada": 102,
+   "desc": "Tren miner desbocat per una muntanya de l'Oest, amb corbes i baixades ràpides però sense loopings. Passa per sota el riu.",
+   "notes": [
+    "Una de les cues més llargues: millor a primera hora o al vespre."
+   ]
+  },
+  {
+   "nom": "Phantom Manor",
+   "parc": "dlp",
+   "zona": "Frontierland",
+   "mapa": "pm",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Recorregut per una mansió encantada, ple de fantasmes i efectes.",
+   "notes": [
+    "Fosc i amb escenes que poden fer por als més petits."
+   ]
+  },
+  {
+   "nom": "Thunder Mesa Riverboat Landing",
+   "parc": "dlp",
+   "zona": "Frontierland",
+   "mapa": "front",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Vaixell de vapor que fa la volta a l'illa de Big Thunder Mountain.",
+   "tancada": "Tancada per obres del 4 al 22 de gener"
+  },
+  {
+   "nom": "Pirates of the Caribbean",
+   "parc": "dlp",
+   "zona": "Adventureland",
+   "mapa": "pc",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Barca per una cova i un port assetjat pels pirates, amb dues baixades curtes.",
+   "notes": [
+    "Fosc i amb soroll de canons.",
+    "El restaurant Captain Jack's és a dins."
+   ]
+  },
+  {
+   "nom": "Indiana Jones and the Temple of Peril",
+   "parc": "dlp",
+   "zona": "Adventureland",
+   "mapa": "ij",
+   "tipus": "fort",
+   "alcada": 140,
+   "desc": "Muntanya russa a l'aire lliure entre ruïnes de la jungla, amb un looping.",
+   "curt": "Indiana Jones",
+   "tancada": "Tancada per obres des del 4 de gener, durant uns quants mesos"
+  },
+  {
+   "nom": "La Cabane des Robinson",
+   "parc": "dlp",
+   "zona": "Adventureland",
+   "mapa": "adv",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Casa dalt d'un arbre gegant que es visita a peu.",
+   "notes": [
+    "Moltes escales."
+   ]
+  },
+  {
+   "nom": "Adventure Isle",
+   "parc": "dlp",
+   "zona": "Adventureland",
+   "mapa": "adv",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Illa per explorar a peu, amb coves, ponts penjants, la Roca de la Calavera i un vaixell pirata."
+  },
+  {
+   "nom": "Le Passage Enchanté d'Aladdin",
+   "parc": "dlp",
+   "zona": "Adventureland",
+   "mapa": "adv",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Passatge a peu amb escenes de la història d'Aladdin."
+  },
+  {
+   "nom": "Castell de la Bella Dorment",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "castle",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "S'hi entra a peu. A dalt hi ha la galeria de la Bella Dorment, amb vitralls i tapissos.",
+   "curt": "Castell",
+   "notes": [
+    "El drac de sota el castell (La Tanière du Dragon) tanca per obres el 4 de gener."
+   ],
+   "notaMapa": "El drac de sota el castell (La Tanière du Dragon) tanca per obres el 4 de gener"
+  },
+  {
+   "nom": "Peter Pan's Flight",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "pp",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Vaixell volador que passa per sobre de Londres i el País de Mai Més.",
+   "notes": [
+    "Cua molt llarga tot el dia: millor a primera hora."
+   ]
+  },
+  {
+   "nom": "Dumbo the Flying Elephant",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "du",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Elefants que volen en cercle; des de dins es controla l'alçada.",
+   "curt": "Dumbo"
+  },
+  {
+   "nom": "\"it's a small world\"",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "sw",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Barca tranquil·la entre nines de tot el món que canten."
+  },
+  {
+   "nom": "Mad Hatter's Tea Cups",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Tasses que giren; com més es gira el volant, més voltes.",
+   "notes": [
+    "Pot marejar."
+   ]
+  },
+  {
+   "nom": "Casey Jr. – le Petit Train du Cirque",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Tren de circ que fa de muntanya russa suau per als petits.",
+   "curt": "Casey Jr."
+  },
+  {
+   "nom": "Le Pays des Contes de Fées",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Barqueta tranquil·la entre miniatures de contes."
+  },
+  {
+   "nom": "Alice's Curious Labyrinth",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Laberint a peu amb personatges d'Alícia i el castell de la Reina de Cors al final."
+  },
+  {
+   "nom": "Blanche-Neige et les Sept Nains",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Recorregut a les fosques per la història de la Blancaneu.",
+   "notes": [
+    "Les escenes de la bruixa poden fer por als petits."
+   ]
+  },
+  {
+   "nom": "Les Voyages de Pinocchio",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Recorregut a les fosques per la història de Pinotxo."
+  },
+  {
+   "nom": "Le Carrousel de Lancelot",
+   "parc": "dlp",
+   "zona": "Fantasyland",
+   "mapa": "fanta",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Carrusel de cavalls davant del castell."
+  },
+  {
+   "nom": "Star Wars Hyperspace Mountain",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "hm",
+   "tipus": "fort",
+   "alcada": 120,
+   "desc": "Muntanya russa a les fosques, amb llançament i loopings, enmig d'una batalla de Star Wars.",
+   "curt": "Hyperspace Mountain",
+   "notes": [
+    "La més intensa del parc."
+   ]
+  },
+  {
+   "nom": "Buzz Lightyear Laser Blast",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "bl",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Es dispara amb pistoles làser contra dianes i se sumen punts.",
+   "curt": "Buzz Lightyear"
+  },
+  {
+   "nom": "Star Tours: L'Aventure Continue",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "disco",
+   "tipus": "fort",
+   "alcada": 102,
+   "desc": "Simulador de nau amb ulleres 3D, que es mou molt, per destinacions de Star Wars que canvien cada viatge.",
+   "curt": "Star Tours",
+   "notes": [
+    "Pot marejar."
+   ]
+  },
+  {
+   "nom": "Orbitron",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "disco",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Naus que giren en alçada; des de dins es puja i es baixa."
+  },
+  {
+   "nom": "Autopia",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "disco",
+   "tipus": "fam",
+   "alcada": 81,
+   "desc": "Cotxes per un circuit guiat.",
+   "alcadaText": "81 cm amb un adult; 1,32 m per conduir sol"
+  },
+  {
+   "nom": "Les Mystères du Nautilus",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "disco",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Visita a peu de l'interior del submarí de Vint mil llegües de viatge submarí."
+  },
+  {
+   "nom": "Mickey's PhilharMagic",
+   "parc": "dlp",
+   "zona": "Discoveryland",
+   "mapa": "disco",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Cinema 3D amb l'ànec Donald i cançons de pel·lícules Disney."
+  },
+  {
+   "nom": "The Twilight Zone Tower of Terror",
+   "parc": "daw",
+   "zona": "Production Courtyard",
+   "mapa": "tot",
+   "tipus": "fort",
+   "alcada": 102,
+   "desc": "Ascensor d'un hotel embruixat de Hollywood, amb caigudes lliures a les fosques.",
+   "curt": "Tower of Terror",
+   "notes": [
+    "Molt intensa; fa por."
+   ]
+  },
+  {
+   "nom": "Spider-Man W.E.B. Adventure",
+   "parc": "daw",
+   "zona": "Avengers Campus",
+   "mapa": "sm",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Atracció interactiva amb ulleres 3D: es llancen teranyines movent els braços contra robots.",
+   "curt": "Spider-Man"
+  },
+  {
+   "nom": "Avengers Assemble: Flight Force",
+   "parc": "daw",
+   "zona": "Avengers Campus",
+   "mapa": "ff",
+   "tipus": "fort",
+   "alcada": 120,
+   "desc": "Muntanya russa amb llançament i loopings a les fosques, amb Iron Man i Capitana Marvel.",
+   "curt": "Flight Force"
+  },
+  {
+   "nom": "Doctor Strange: Mystery of the Mystics",
+   "parc": "daw",
+   "zona": "Avengers Campus",
+   "mapa": "aven",
+   "tipus": "esp",
+   "alcada": 0,
+   "desc": "Espectacle a l'aire lliure al vespre, amb Doctor Strange.",
+   "curt": "Doctor Strange",
+   "notes": [
+    "Horaris del dia a l'app de Disneyland Paris."
+   ]
+  },
+  {
+   "nom": "Ratatouille: The Adventure",
+   "parc": "daw",
+   "zona": "Worlds of Pixar",
+   "mapa": "rat",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Vehicles amb forma de rata per la cuina del restaurant Gusteau's, sense rails i amb ulleres 3D.",
+   "curt": "Ratatouille",
+   "notes": [
+    "El restaurant Chez Rémy és al costat."
+   ]
+  },
+  {
+   "nom": "Crush's Coaster",
+   "parc": "daw",
+   "zona": "Worlds of Pixar",
+   "mapa": "cr",
+   "tipus": "fort",
+   "alcada": 107,
+   "desc": "Muntanya russa giratòria en closques de tortuga, pel món de Nemo.",
+   "tancada": "Tancada per obres fins a l'estiu del 2027"
+  },
+  {
+   "nom": "RC Racer",
+   "parc": "daw",
+   "zona": "Worlds of Pixar · Toy Story Playland",
+   "mapa": "ts",
+   "tipus": "fort",
+   "alcada": 120,
+   "desc": "Cotxe teledirigit gegant que puja i baixa per una mitja pipa."
+  },
+  {
+   "nom": "Toy Soldiers Parachute Drop",
+   "parc": "daw",
+   "zona": "Worlds of Pixar · Toy Story Playland",
+   "mapa": "ts",
+   "tipus": "fam",
+   "alcada": 81,
+   "desc": "Torre de paracaigudes dels soldadets de Toy Story."
+  },
+  {
+   "nom": "Slinky Dog Zigzag Spin",
+   "parc": "daw",
+   "zona": "Worlds of Pixar · Toy Story Playland",
+   "mapa": "ts",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "El gos Slinky dona voltes i fa ziga-zagues; per als petits."
+  },
+  {
+   "nom": "Cars ROAD TRIP",
+   "parc": "daw",
+   "zona": "Worlds of Pixar",
+   "mapa": "pixar",
+   "tipus": "pas",
+   "alcada": 0,
+   "desc": "Tren pels decorats de la Ruta 66 de Cars."
+  },
+  {
+   "nom": "Cars Quatre Roues Rallye",
+   "parc": "daw",
+   "zona": "Worlds of Pixar",
+   "mapa": "pixar",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Cotxes de Cars que giren i derrapen."
+  },
+  {
+   "nom": "Les Tapis Volants – Flying Carpets Over Agrabah",
+   "parc": "daw",
+   "zona": "World Premiere Plaza",
+   "mapa": "dhub",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Catifes voladores que giren en cercle; es controla l'alçada i la inclinació.",
+   "curt": "Tapis Volants"
+  },
+  {
+   "nom": "Frozen Ever After",
+   "parc": "daw",
+   "zona": "World of Frozen",
+   "mapa": "fea",
+   "tipus": "fam",
+   "alcada": 0,
+   "desc": "Barca per Arendelle i el palau de gel de l'Elsa, amb les cançons de Frozen i una baixada curta enrere.",
+   "notes": [
+    "La novetat del 2026: cues molt llargues, millor a primera hora.",
+    "Zones molt fosques; et pots mullar una mica."
+   ]
+  },
+  {
+   "nom": "Raiponce Tangled Spin",
+   "parc": "daw",
+   "zona": "Adventure Way",
+   "mapa": "tg",
+   "tipus": "pet",
+   "alcada": 0,
+   "desc": "Barquetes que giren entre els fanalets de Rapunzel.",
+   "curt": "Tangled Spin"
+  }
+ ],
+ "textos": {
+  "restaurants": "Ja tenim les cinc reserves. La mitja pensió cobreix tres àpats i el dinar del dijous es paga a part: falta confirmar quin altre es paga a part. A sota hi ha la resta de restaurants del pla."
+ }
+}

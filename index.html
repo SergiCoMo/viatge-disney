@@ -47,6 +47,34 @@ button{font:inherit;cursor:pointer}
 .tabs .wrap{padding-left:8px;padding-right:8px;gap:4px}.tabs a{flex:1 1 0;text-align:center;padding:12px 4px;font-size:15px}
 @media (max-width:420px){.tabs a{font-size:13.5px;padding:12px 2px;letter-spacing:-.01em}}
 @media (max-width:340px){.tabs a{font-size:12px}}.tabs .l{display:none}.tabs .s{display:inline}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.loading{padding:40px 0;color:var(--soft);font-size:17px}
+.hero2{background:linear-gradient(160deg,#232766,#46337f);color:#fff;border-radius:20px;padding:20px 22px;margin:6px 0 8px;box-shadow:0 3px 0 var(--gold)}
+.hero2 p{margin:0}.hero2 .k2{font-weight:700;color:var(--gold);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.hero2 .big{font:700 64px/1.05 'Playfair Display',Georgia,serif;margin:4px 0 6px}.hero2 .big small{font-size:26px;font-weight:600}
+.hero2 .nowt,.hero2 .nxt{font-size:20px;font-weight:600;margin-top:10px;line-height:1.3}
+.hero2 .nowt span,.hero2 .nxt span{display:block;font-size:13px;font-weight:700;color:var(--rose);text-transform:uppercase;letter-spacing:.05em}
+.hero2 .nxt em{display:block;font-style:normal;font-size:16px;color:var(--gold);margin-top:2px}
+.alerts{display:grid;gap:8px;margin:12px 0}.alerts p{margin:0;background:light-dark(#fff4d6,#3b2f16);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:16px;font-weight:600}
+.pend-l{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px}.pend-l small,#pend small{color:var(--soft)}
+.mini{list-style:none;margin:0;padding:0;display:grid;gap:2px}.mini li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px;align-items:baseline}
+.mini li b{font-variant-numeric:tabular-nums;color:var(--red)}.mini small{display:block;color:var(--soft);font-size:14px}
+.waits li{grid-template-columns:4.6em minmax(0,1fr)}.w{display:inline-block;text-align:center;border-radius:8px;padding:2px 6px;color:#fff!important;font-size:15px}
+.w.lo{background:#2f8f6b}.w.md{background:#b07d12}.w.hi{background:var(--red)}
+.link{border:0;background:none;color:var(--red);font:inherit;font-weight:700;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:underline}
+.hours{font-size:15px}.hours small{display:block;color:var(--soft);font-size:13px}.hours td,.hours th{padding:8px 6px}
+.hours tr.today td{font-weight:700}#ara .sub2,#plive .sub2{margin-top:28px}#plive .sub2:first-child{margin-top:12px}.src{font-size:13px;color:var(--soft);margin-top:14px}
+.jump{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px 0 0;padding-bottom:4px}
+.jump button{flex:none;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;font:inherit;font-weight:600;font-size:15px}
+.sec{scroll-margin-top:70px;margin-top:34px}
+.trc .ln{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#2f8f6b;color:#fff;font-weight:800}
+.lines td small{display:block;color:var(--soft);font-size:13px}.lines tr.ours td{font-weight:700}.lines tr.ours .ln{background:var(--red)}
+.tips{margin:10px 0 12px;padding-left:18px;font-size:15px}.tips li{margin:4px 0}
+.tomap.sm{align-self:flex-start;margin-top:4px}.bk .tomap{justify-self:start;margin-top:8px}
+#pend{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.bw{font-weight:800;border-radius:999px;padding:2px 9px;color:#fff}.bw.lo{background:#2f8f6b}.bw.md{background:#b07d12}.bw.hi{background:var(--red)}.bw.dn{background:var(--soft)}
+.edge.bus{stroke:#2f8f6b;stroke-dasharray:7 6;stroke-width:2.5;opacity:.8}
+@media(max-width:640px){.hero2 .big{font-size:56px}}
 </style>
 <header class="hero">
   <div class="wrap">
@@ -79,10 +107,10 @@ button{font:inherit;cursor:pointer}
   </div>
 </header>
 <nav class="tabs" aria-label="Seccions"><div class="wrap">
-  <a href="#resum" id="t-resum"><span class="l">Resum del viatge</span><span class="s">Resum</span></a>
-  <a href="#restaurants" id="t-restaurants"><span class="l">Triem restaurants</span><span class="s">Restaurants</span></a>
-  <a href="#atraccions" id="t-atraccions"><span class="l">Atraccions</span><span class="s">Atraccions</span></a>
-  <a href="#mapa" id="t-mapa"><span class="l">Mapa i temps a peu</span><span class="s">Mapa</span></a>
+  <a href="#ara" id="t-ara"><span class="l">Ara</span><span class="s">Ara</span></a>
+  <a href="#pla" id="t-pla"><span class="l">El pla</span><span class="s">Pla</span></a>
+  <a href="#parcs" id="t-parcs"><span class="l">Parcs i atraccions</span><span class="s">Parcs</span></a>
+  <a href="#mapa" id="t-mapa"><span class="l">Mapa i rutes</span><span class="s">Mapa</span></a>
 </div></nav>
 
 <style>
@@ -140,43 +168,22 @@ button:active,.tabs a:active,.ac summary:active{filter:brightness(.9)}
 .wxnow a{display:inline-block;padding:10px 0;font-size:14px}
 </style>
 <main>
-<section class="view wrap" id="v-resum" aria-labelledby="h-resum">
-  <h2 id="h-resum">El viatge, dia a dia</h2>
-  <div class="days">
-    <article class="day"><h3>Dilluns 4</h3><div class="wx" data-d="2027-01-04" data-loc="dlp"></div><p class="sub">Viatge i primera tarda de parc</p><ol>
-      <li><b>~04:30</b><span>Sortida de casa cap a l'aeroport</span></li>
-      <li><b>05:00</b><span>Trobada a la T1 de Barcelona</span></li>
-      <li><b>07:10</b><span>Vol VY8018 cap a París Orly</span></li>
-      <li><b>09:45</b><span>Transfer a l'hotel des de les arribades</span></li>
-      <li><b>~10:45</b><span>Hotel: deixem maletes i cap als parcs</span></li>
-      <li class="meal"><b>15:30</b><span>Dinar a l'Agrabah Café (Adventureland)</span></li>
-      <li class="meal"><b>21:15</b><span>Sopar al Cape Cod (al nostre hotel)</span></li></ol></article>
-    <article class="day"><h3>Dimarts 5</h3><div class="wx" data-d="2027-01-05" data-loc="dlp"></div><p class="sub">Dia complet de parcs</p><ol>
-      <li><b>~07:30</b><span>Esmorzar a l'hotel</span></li>
-      <li><b>08:30</b><span>Entrada anticipada als parcs</span></li>
-      <li><b>09:30</b><span>Parcs oberts fins a les 21:00</span></li>
-      <li class="pend"><b>Migdia</b><span>Dinar, pel nostre compte <em class="tag-p">Pendent de reservar</em></span></li>
-            <li><b>20:20</b><span>Espectacle de Doctor Strange (o 21:05)</span></li>
-      <li class="meal"><b>21:00</b><span>Sopar a La Cantina (Disney Hotel Santa Fe)</span></li>
-      <li><b>Nit</b><span>Nit de Reis</span></li></ol></article>
-    <article class="day"><h3>Dimecres 6</h3><div class="wx" data-d="2027-01-06" data-loc="paris"></div><p class="sub">Excursió a París</p><ol>
-      <li><b>10:35</b><span>Bus a París des del Disney Hotel New York</span></li>
-      <li><b>Matí</b><span>Bus turístic hop-on hop-off</span></li>
-      <li class="pend"><b>Migdia</b><span>Dinar a París, pel nostre compte <em class="tag-p">Pendent de reservar</em></span></li>
-      <li><b>16:00</b><span>Trobada a la Place de Sydney (Torre Eiffel)</span></li>
-      <li><b>16:15</b><span>Torre Eiffel i després creuer pel Sena</span></li>
-      <li><b>19:00</b><span>Bus de tornada (o tren RER A)</span></li>
-      <li class="meal"><b>21:30</b><span>Sopar al Cape Cod (al nostre hotel)</span></li></ol></article>
-    <article class="day"><h3>Dijous 7</h3><div class="wx" data-d="2027-01-07" data-loc="dlp"></div><p class="sub">Últim dia · aniversari de l'Antonia</p><ol>
-      <li><b>11:00</b><span>Check-out i maletes a la consigna</span></li>
-      <li><b>Matí</b><span>Darreres hores de parcs</span></li>
-      <li class="meal"><b>12:45</b><span>Dinar al Captain Jack's (Adventureland)</span></li>
-      <li><b>17:55</b><span>Transfer a Orly des de l'hotel</span></li>
-      <li class="pend"><b>~19:30</b><span>Sopar a l'aeroport d'Orly, pel nostre compte</span></li>
-      <li><b>21:55</b><span>Vol VY8027 cap a Barcelona</span></li>
-      <li><b>23:35</b><span>Arribada a la T1</span></li></ol></article>
-  </div>
-
+<section class="view wrap" id="v-ara" aria-labelledby="h-ara">
+  <h2 id="h-ara" class="vh">Ara</h2>
+  <div id="ara"><p class="loading" id="carrega">Carregant el viatge…</p></div>
+</section>
+<section class="view wrap" id="v-pla" aria-labelledby="h-pla">
+  <h2 id="h-pla">El viatge, dia a dia</h2>
+  <div class="jump" role="group" aria-label="Seccions del pla"><button type="button" data-go="p-res">Reserves</button><button type="button" data-go="p-tr">Transport</button><button type="button" data-go="p-pend">Pendents</button><button type="button" data-go="p-info">Vols, hotel i telèfons</button><button type="button" data-go="p-rest">Restaurants</button></div>
+  <div class="days" id="days"></div>
+  <h2 class="sec" id="p-res">Reserves de restaurant</h2>
+  <p class="intro" id="rintro"></p>
+  <div class="res" id="res"></div>
+  <h2 class="sec" id="p-tr">Com ens movem</h2>
+  <div class="cards" id="transport" style="margin-top:14px"></div>
+  <h2 class="sec" id="p-pend">Pendents</h2>
+  <ul id="pend"></ul>
+  <h2 class="sec" id="p-info">Vols, hotel i telèfons</h2>
   <div class="cards">
     <article class="card"><h3>Vols (Vueling)</h3>
       <p><b>Anada</b> · dl 4 · VY8018 · 07:10 Barcelona T1 → 09:00 París Orly</p>
@@ -216,6 +223,9 @@ button:active,.tabs a:active,.ac summary:active{filter:brightness(.9)}
         <tr><td>Assegurança, assistència 24 h</td><td class="n tel">+34 91 197 62 31</td></tr></tbody></table>
       <p class="k">L'assegurança (pòlissa 913541) cobreix la Pili, la Sara, en Sergi i la Lola.</p></article>
   </div>
+  <h2 class="sec" id="p-rest">Tots els restaurants del pla</h2>
+  <div class="filters" role="group" aria-label="Filtrar per zona" id="filters"></div>
+  <div class="list" id="list"></div>
 </section>
 
 <style>
@@ -263,14 +273,7 @@ button:active,.tabs a:active,.ac summary:active{filter:brightness(.9)}
 .copy{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;border-top:1px solid var(--line)}
 .copy button{width:100%}}
 </style>
-<section class="view wrap" id="v-restaurants" aria-labelledby="h-rest">
-  <h2 id="h-rest">On mengem</h2>
-  <p class="intro">Ja tenim les cinc reserves. La mitja pensió cobreix tres àpats i el dinar del dijous es paga a part: falta confirmar quin altre es paga a part. A sota hi ha la resta de restaurants del pla.</p>
-  <div class="res" id="res"></div>
-  <h3 class="sub2">Tots els restaurants del pla</h3>
-  <div class="filters" role="group" aria-label="Filtrar per zona" id="filters"></div>
-  <div class="list" id="list"></div>
-</section>
+
 
 <style>
 .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
@@ -328,12 +331,15 @@ button:active,.tabs a:active,.ac summary:active{filter:brightness(.9)}
 .zone-l{font-size:17px}
 .detail{font-size:16px}}
 </style>
-<section class="view wrap" id="v-atraccions" aria-labelledby="h-atr">
-  <h2 id="h-atr">Atraccions</h2>
+<section class="view wrap" id="v-parcs" aria-labelledby="h-atr">
+  <h2 id="h-atr">Parcs i atraccions</h2>
+  <div id="plive" hidden></div>
+  <h3 class="sub2" style="margin-top:22px">Atraccions</h3>
   <p class="intro">Les atraccions dels dos parcs, amb l'alçada mínima i el que cal saber. Toqueu-ne una per veure'n el detall i com arribar-hi. Les que tenen més cua solen tenir Disney Premier Access de pagament a l'app.</p>
   <input type="search" id="aq" class="asearch" placeholder="Cerca: Frozen, muntanya russa, Fantasyland…" aria-label="Cerca atraccions" autocomplete="off">
   <div class="ctl" role="group" aria-label="Parc" id="apark"></div>
   <div class="ctl" role="group" aria-label="Tipus" id="atype"></div>
+  <div class="ctl" role="group" aria-label="Ordre" id="asort"></div>
   <p class="acount" id="acount" aria-live="polite"></p>
   <div class="alist" id="alist"></div>
 </section>
@@ -359,10 +365,11 @@ button:active,.tabs a:active,.ac summary:active{filter:brightness(.9)}
 </style>
 
 <section class="view wrap" id="v-mapa" aria-labelledby="h-mapa">
-  <h2 id="h-mapa">On som i quant es triga a peu</h2>
-  <p class="intro">Esquema del complex Disney, no a escala ni orientat al nord. Trieu un punt de sortida (o premeu «La meva ubicació») i el ritme, i toqueu qualsevol lloc del mapa per veure'n la ruta. Els temps són a peu i aproximats; a l'entrada dels parcs cal afegir-hi el control de seguretat.</p>
+  <h2 id="h-mapa">On som i quant es triga</h2>
+  <p class="intro">Esquema del complex Disney, no a escala ni orientat al nord. Trieu un punt de sortida (o premeu «La meva ubicació») i el ritme, i toqueu qualsevol lloc del mapa per veure'n la ruta. Els temps són aproximats; amb «Amb llançadora» inclouen els busos gratuïts dels hotels i l'espera; a l'entrada dels parcs cal afegir-hi el control de seguretat.</p>
   <div class="ctl" role="group" aria-label="Punt de sortida" id="origins"><span>Des de:</span></div>
   <div class="ctl" role="group" aria-label="Ritme" id="paces"><span>Ritme:</span></div>
+  <div class="ctl" role="group" aria-label="Com hi anem" id="modes"><span>Com:</span></div>
   <div class="ctl" role="group" aria-label="Vista del mapa" id="views"><span>Vista:</span></div>
   <div class="ctl" role="group" aria-label="Què es mostra" id="shows"><span>Mostrar:</span></div>
   <div class="mapbox" id="mapbox"><svg id="map" viewBox="0 0 1000 720" role="img" aria-label="Esquema del complex Disneyland Paris amb hotels, Disney Village, estació i parcs">
@@ -408,7 +415,7 @@ const vals=(mx,mn,p,fl)=>`<div><div class="tt"><span class="mx">${mx}°</span><s
 function badge(el,f){const l=LOC[el.dataset.loc];
  if(f){el.classList.remove('cl0');el.title=`${LBL[f.k]} · previsió per a ${l.n}: màxima ${f.mx}°, mínima ${f.mn}°, sensació mínima ${f.fl}°, pluja ${f.p}%`;el.innerHTML=icon(f.k)+vals(f.mx,f.mn,f.p,f.fl);return}
  const c=CLIM[el.dataset.d];el.classList.add('cl0');el.title=`Temps habitual a principis de gener: màxima ${c[0]}°, mínima ${c[1]}°, sensació mínima ${c[2]}°, plou 4 de cada 10 dies. La previsió real surt 16 dies abans.`;el.innerHTML=icon('partly')+vals(c[0],c[1],40,c[2])}
-const days=[...document.querySelectorAll('.wx[data-d]')];days.forEach(el=>badge(el,null));
+let days=[];addEventListener('dades',()=>{days=[...document.querySelectorAll('.wx[data-d]')];days.forEach(el=>badge(el,null));load()});
 const url=(l,cur)=>`https://api.open-meteo.com/v1/forecast?latitude=${l.la}&longitude=${l.lo}${cur?'&current=temperature_2m,apparent_temperature,weather_code,is_day':''}&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=16`;
 const now=document.getElementById('wxnow');
 function showNow(c){const k=kind(c.weather_code),t=new Date().toLocaleTimeString('ca',{hour:'2-digit',minute:'2-digit'});now.hidden=false;now.dataset.ok='1';
@@ -423,69 +430,147 @@ load();setInterval(load,10*60*1000);
 
 </script>
 <script>
-{
-const FAMS=[{id:'pili-toni-sara',n:'Pili, Toni i Sara'},{id:'alicia-lola-sergi',n:'Alicia, Lola i Sergi'},{id:'antonio-antonia',n:'Antonio i Antonia'}];
-const NIGHTS=[{id:'d4',n:'Dl 4'},{id:'d5',n:'Dt 5'},{id:'d6',n:'Dc 6'}];
-const ZONES={hotel:'Hotels',village:'Disney Village',park:'Parcs'};
-const RES=[{d:'Dilluns 4',m:'Dinar',h:'15:30',id:'agrabah',how:'Disneyland Park, Adventureland, a l\'entrada des de la Central Plaza. Uns 29 minuts a peu des de l\'hotel, a pas tranquil.'},{d:'Dilluns 4',m:'Sopar',h:'21:15',id:'capecod',how:'Al nostre hotel, el Newport Bay Club.',alert:'Amb aquest sopar, del dilluns al dimecres tenim un àpat més dels tres que entren a la mitja pensió: cal confirmar quin es paga a part.'},{d:'Dimarts 5',m:'Sopar',h:'21:00',id:'cantina',how:'Disney Hotel Santa Fe. Uns 22 minuts a peu des del nostre hotel i uns 25 des de l\'entrada dels parcs, a pas tranquil: per arribar a les 21:00 cal sortir dels parcs cap a les 20:30.'},{d:'Dimecres 6',m:'Sopar',h:'21:30',id:'capecod',how:'Al nostre hotel, el Newport Bay Club. Tornem de París cap a les 20:15.'},{d:'Dijous 7',m:'Dinar',h:'12:45',id:'captainjack',how:'Disneyland Park, Adventureland, al costat de Pirates of the Caribbean. Es paga a part. Després, cap a l\'hotel a recollir maletes (transfer a les 17:55).'}];
-const R=[
-['cantina','La Cantina','Disney Hotel Santa Fe','hotel','Bufet','~22 min','Bufet tex-mex i europeu en un ambient animat, amb el tema de Cars.'],
-['capecod','Cape Cod','Newport Bay Club (el nostre hotel)','hotel','Bufet','0 min','Bufet variat d\'estil mediterrani. El més còmode després d\'un dia llarg.'],
-['yacht','Yacht Club','Newport Bay Club (el nostre hotel)','hotel','Taula','0 min','Restaurant de temàtica nàutica, amb peix i carn.'],
-['downtown','Downtown Restaurant','Disney Hotel New York','hotel','Bufet','~11 min','Bufet americà i italià, en un hotel decorat amb art de Marvel.'],
-['manhattan','Manhattan Restaurant','Disney Hotel New York','hotel','Taula','~12 min','Cuina italiana en un ambient elegant.'],
-['hunters','Hunter\'s Grill','Disney Sequoia Lodge','hotel','Bufet','~10 min','Graella i rostits en un refugi de muntanya.'],
-['annettes','Annette\'s Diner','Disney Village','village','Taula','~14 min','Diner dels anys 50: hamburgueses i batuts.'],
-['steakhouse','The Steakhouse','Disney Village','village','Taula','~10 min','Carn a la brasa, ambient tranquil.'],
-['billybob','La Grange at Billy Bob\'s','Disney Village','village','Bufet','~11 min','Bufet tex-mex i americà en un saló de l\'Oest.'],
-['plaza','Plaza Gardens','Disneyland Park · Main Street (Central Plaza)','park','Bufet','~24 min','Bufet d\'estil francès en un saló victorià. Ara és tancat per obres i reobre a principis del 2027, sense data: és probable que encara no estigui obert els nostres dies.'],
-['agrabah','Agrabah Café','Disneyland Park · Adventureland','park','Bufet','~29 min','Cuina de l\'Orient Mitjà en un basar àrab.'],
-['silverspur','Silver Spur Steakhouse','Disneyland Park · Frontierland','park','Taula','~30 min','Carns a la brasa en una casa de l\'Oest.'],
-['lucky','Lucky Nugget Saloon','Disneyland Park · Frontierland','park','Taula','~29 min','Cuina americana i tex-mex en un saló de l\'Oest.'],
-['captainjack','Captain Jack\'s','Disneyland Park · Adventureland','park','Taula','~34 min','Cuina caribenya dins del decorat de Pirates of the Caribbean.',1],
-['walts','Walt\'s – An American Restaurant','Disneyland Park · Main Street','park','Taula','~23 min','Restaurant elegant de cuina americana.',1],
-['remy','Bistrot Chez Rémy','Disney Adventure World · Worlds of Pixar','park','Taula','~29 min','Cuina francesa com si fóssim de la mida d\'una rata.',1],
-['pym','PYM Kitchen','Disney Adventure World · Avengers Campus','park','Bufet','~29 min','Bufet Marvel amb plats de mides canviants, al costat de l\'espectacle.']
-].map(a=>({id:a[0],name:a[1],where:a[2],zone:a[3],type:a[4],walk:a[5],desc:a[6],check:!!a[7]}));
-const IDS=new Set(R.map(r=>r.id));
+// App shell: loads data/viatge.json, renders Ara / Pla / Parcs, routes tabs, reads live park data.
+(()=>{
 const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const blank=()=>({d4:[],d5:[],d6:[]});
-let votes={};FAMS.forEach(f=>votes[f.id]=blank());
-let me=null,zone='all',db=null,canWrite=true,shared=false,timer=null,pending=false,loadTimer=null;
-try{const v=JSON.parse(localStorage.getItem('dlp-votes')||'null');if(v)for(const f of FAMS)if(v[f.id])votes[f.id]=clean(v[f.id]);me=localStorage.getItem('dlp-fam')}catch(e){}
-if(!FAMS.some(f=>f.id===me))me=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DC=['dg','dl','dt','dc','dj','dv','ds'],DL=['Diumenge','Dilluns','Dimarts','Dimecres','Dijous','Divendres','Dissabte'];
+const dt=s=>new Date(s.length===10?s+'T12:00':s);
+const dshort=s=>{const x=dt(s);return DC[x.getDay()]+' '+x.getDate()};
+const dlong=s=>{const x=dt(s);return DL[x.getDay()]+' '+x.getDate()};
+const ymd=x=>`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+const hm=x=>x.toLocaleTimeString('ca',{hour:'2-digit',minute:'2-digit'});
+const QA=new URLSearchParams(location.search).get('ara');
+const ara=()=>QA?new Date(QA):new Date();
+const dur=ms=>{const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')};
+let D=null,zone='all';
 
-function clean(d){const o=blank();for(const n of NIGHTS){const a=d&&Array.isArray(d[n.id])?d[n.id]:[];o[n.id]=[...new Set(a.filter(x=>typeof x==='string'&&IDS.has(x)))]}o.d6=o.d6.filter(id=>R.find(r=>r.id===id).zone!=='park');return o}
-function saveLocal(){try{localStorage.setItem('dlp-votes',JSON.stringify(votes));if(me)localStorage.setItem('dlp-fam',me)}catch(e){}}
-function status(t){$('#status').textContent=t}
-
-function route(){const h=location.hash.slice(1);const v=['restaurants','atraccions','mapa'].includes(h)?h:'resum';for(const k of ['resum','restaurants','atraccions','mapa']){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}}
+// ---- tabs ----
+const TABS=['ara','pla','parcs','mapa'],ALIAS={resum:'pla',restaurants:'pla',atraccions:'parcs'};
+function route(){let h=location.hash.slice(1);const jump=h==='restaurants'?'p-rest':null;if(ALIAS[h])h=ALIAS[h];const v=TABS.includes(h)?h:'ara';
+ for(const k of TABS){$('#v-'+k).classList.toggle('on',k===v);const t=$('#t-'+k);if(k===v)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')}
+ if(jump)setTimeout(()=>document.getElementById(jump)?.scrollIntoView({block:'start'}),30)}
 addEventListener('hashchange',route);route();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();const id=b.dataset.go;
+ if(id.startsWith('#')){location.hash=id;return}location.hash='#pla';setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'}),40)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-veure]');if(!b)return;dispatchEvent(new CustomEvent('veure',{detail:b.dataset.veure}))});
 
-function renderRes(){$('#res').innerHTML=RES.map(x=>{const r=R.find(y=>y.id===x.id);return `<article class="bk"><div class="when"><span>${esc(x.d)} · ${esc(x.m)}</span><b>${esc(x.h)}</b></div><h3>${esc(r.name)}</h3><div class="how">${esc(x.how)}</div>${x.alert?`<div class="alert">${esc(x.alert)}</div>`:''}</article>`}).join('')}
-function renderFilters(){const opts=[['all','Tots'],...Object.entries(ZONES)];$('#filters').innerHTML=opts.map(([k,n])=>`<button type="button" data-z="${k}" aria-pressed="${k===zone}">${esc(n)}</button>`).join('')}
-function renderList(){
-  $('#list').innerHTML=R.filter(r=>zone==='all'||r.zone===zone).map(r=>{const b=RES.filter(x=>x.id===r.id).map(x=>x.d+', '+x.h).join(' · ');return `<article class="rest"><h3>${esc(r.name)}</h3>
-    <div class="meta">${esc(r.where)}${r.zone==='ranch'?' · 15 min en cotxe':' · '+esc(r.walk)+' a peu'}</div>
-    <div>${b?`<span class="tag ok">Reservat: ${esc(b)}</span>`:''}<span class="tag">${esc(r.type)}</span>${r.check&&!b?'<span class="tag c">Confirmar que entra al pla</span>':''}</div>
-    <p style="margin:2px 0">${esc(r.desc)}</p></article>`}).join('')}
-function render(){renderRes();renderFilters();renderList()}
+// ---- Pla ----
+const restOf=id=>D.restaurants.find(r=>r.id===id);
+function itemLi(it){const cls=it.tipus==='meal'?'meal':(it.tipus==='pend'||it.tipus==='own')?'pend':'';
+ return `<li${cls?` class="${cls}"`:''}><b>${esc(it.hora)}</b><span>${esc(it.text)}${it.tipus==='pend'?' <em class="tag-p">Pendent de reservar</em>':''}</span></li>`}
+function renderDies(){$('#days').innerHTML=D.dies.map(d=>`<article class="day" id="dia-${d.data}"><h3>${esc(d.nom)}</h3><div class="wx" data-d="${d.data}" data-loc="${d.temps}"></div><p class="sub">${esc(d.resum)}</p><ol>${d.items.map(itemLi).join('')}</ol></article>`).join('')}
+function bkCard(x,btn){const r=restOf(x.rest);return `<article class="bk"><div class="when"><span>${esc(dshort(x.data))} · ${esc(x.apat)}</span><b>${esc(x.hora)}</b></div><h3>${esc(r.nom)}</h3><div class="how">${esc(x.com)}</div>${x.avis?`<div class="alert">${esc(x.avis)}</div>`:''}${btn&&r.mapa?`<button type="button" class="tomap" data-veure="${r.mapa}">Com hi arribo</button>`:''}</article>`}
+function renderRes(){$('#res').innerHTML=D.reserves.map(x=>bkCard(x,true)).join('');$('#rintro').textContent=D.textos?.restaurants||''}
+const ZONES={hotel:'Hotels',village:'Disney Village',park:'Parcs'};
+function renderFilters(){$('#filters').innerHTML=[['all','Tots'],...Object.entries(ZONES)].map(([k,n])=>`<button type="button" data-z="${k}" aria-pressed="${k===zone}">${esc(n)}</button>`).join('')}
+function renderList(){$('#list').innerHTML=D.restaurants.filter(r=>zone==='all'||r.zona===zone).map(r=>{const b=D.reserves.filter(x=>x.rest===r.id).map(x=>dshort(x.data)+', '+x.hora).join(' · ');
+ return `<article class="rest"><h3>${esc(r.nom)}</h3><div class="meta">${esc(r.on)}${r.zona==='ranch'?' · 15 min en cotxe':' · '+esc(r.apeu)+' a peu'}</div>
+ <div>${b?`<span class="tag ok">Reservat: ${esc(b)}</span>`:''}<span class="tag">${esc(r.tipus)}</span>${r.tancat?'<span class="tag c">Tancat per obres</span>':''}${r.confirmar&&!b?'<span class="tag c">Confirmar que entra al pla</span>':''}</div>
+ <p style="margin:2px 0">${esc(r.desc)}</p>${r.mapa?`<button type="button" class="tomap sm" data-veure="${r.mapa}">Veure al mapa</button>`:''}</article>`}).join('')}
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zone=b.dataset.z;renderFilters();renderList()});
-render();
-}
+function renderTransport(){const T=D.transport,S=T.llancadores;
+ $('#transport').innerHTML=`<article class="card trc"><h3>Llançadores gratuïtes dels hotels</h3>
+  <p><b>${esc(S.horari)}</b> · ${esc(S.frequencia)} · ${esc(S.preu)}. No hi ha horari fix.</p>
+  <p class="k">${esc(S.parada)}</p>
+  <table class="lines"><thead><tr><th>Línia</th><th>Va a</th><th class="n">Trajecte</th></tr></thead><tbody>${S.linies.map(l=>`<tr${l.parades.includes(D.viatge.hotel)?' class="ours"':''}><td><span class="ln">${esc(l.lletra)}</span></td><td>${esc(l.nom)}${l.nota?`<small>${esc(l.nota)}</small>`:''}</td><td class="n">~${l.min} min</td></tr>`).join('')}</tbody></table>
+  <ul class="tips">${(T.consells||[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+  <button type="button" class="tomap" data-go="#mapa" data-bus="1">Rutes amb llançadora al mapa</button></article>
+  ${T.altres.map(a=>`<article class="card"><h3>${esc(a.nom)}</h3><p>${esc(a.text)}</p></article>`).join('')}`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-bus]'))dispatchEvent(new CustomEvent('modebus'))});
+function pendWhen(p){if(!p.des)return '';const a=dt(p.des);return ` <small>(s'obre ${esc(dshort(ymd(a)))} a les ${esc(hm(a))})</small>`}
+function renderPend(){$('#pend').innerHTML=D.pendents.map(p=>`<li>${esc(p.text)}${pendWhen(p)}</li>`).join('')}
+
+// ---- Ara ----
+function todayItems(day){return day.items.filter(i=>i.a).map(i=>({...i,t:dt(day.data+'T'+i.a)}))}
+function activeAlerts(now){const a=D.avisos.filter(x=>dt(x.des)<=now&&now<=dt(x.fins)).map(x=>x.text);
+ D.pendents.filter(p=>p.des&&dt(p.des)<=now&&now<=dt(p.fins)).forEach(p=>a.push(p.text+'.'));return a}
+function renderAra(){if(!D)return;const now=ara(),t0=dt(D.viatge.inici),t1=dt(D.viatge.fi);let h='';
+ const alerts=activeAlerts(now);
+ if(now<t0){const ms=t0-now,dd=Math.floor(ms/864e5);
+  h+=`<article class="hero2"><p class="k2">Falten</p><p class="big">${dd>=1?`${dd}<small> ${dd===1?'dia':'dies'}</small>`:esc(dur(ms))}</p><p>per marxar cap a Disneyland Paris · ${esc(dlong(D.viatge.inici.slice(0,10)))} de gener, sortida de casa a les ${esc(hm(t0))}</p></article>`;
+  if(alerts.length)h+=`<div class="alerts">${alerts.map(a=>`<p>${esc(a)}</p>`).join('')}</div>`;
+  h+=`<h3 class="sub2">Abans de marxar</h3><ul class="pend-l">${D.pendents.slice(0,6).map(p=>`<li>${esc(p.text)}${pendWhen(p)}</li>`).join('')}</ul>${D.pendents.length>6?`<button type="button" class="link" data-go="p-pend">Tots els pendents (${D.pendents.length})</button>`:''}`;
+  h+=`<h3 class="sub2">Reserves fetes</h3><ul class="mini">${D.reserves.map(x=>`<li><b>${esc(dshort(x.data))} · ${esc(x.hora)}</b><span>${esc(x.apat)} · ${esc(restOf(x.rest).nom)}</span></li>`).join('')}</ul>`;
+ }else if(now<=t1){const day=D.dies.find(d=>d.data===ymd(now));const its=day?todayItems(day):[];
+  const cur=[...its].reverse().find(i=>i.t<=now),nxt=its.find(i=>i.t>now);
+  const nd=D.dies.find(d=>d.data>ymd(now));const tomorrow=!nxt&&nd?todayItems(nd)[0]:null;
+  h+=`<article class="hero2 now"><p class="k2">${esc(day?day.nom:'Avui')} · ${esc(hm(now))}</p>${cur?`<p class="nowt"><span>Ara</span>${esc(cur.text)}</p>`:''}
+   ${nxt?`<p class="nxt"><span>Següent · ${esc(nxt.hora)}</span>${esc(nxt.text)}<em>d'aquí ${esc(dur(nxt.t-now))}</em></p>`:tomorrow?`<p class="nxt"><span>Demà · ${esc(tomorrow.hora)}</span>${esc(tomorrow.text)}</p>`:''}</article>`;
+  if(alerts.length)h+=`<div class="alerts">${alerts.map(a=>`<p>${esc(a)}</p>`).join('')}</div>`;
+  const rs=D.reserves.filter(x=>x.data===ymd(now)&&dt(x.data+'T'+x.hora)>new Date(now-36e5));
+  if(rs.length)h+=`<h3 class="sub2">Reserves d'avui</h3><div class="res">${rs.map(x=>bkCard(x,true)).join('')}</div>`;
+  if(day)h+=`<h3 class="sub2">Tot el dia</h3><article class="day"><ol>${day.items.map(itemLi).join('')}</ol></article>`;
+ }else{h+=`<article class="hero2"><p class="big" style="font-size:40px">Fins aviat!</p><p>El viatge ja s'ha acabat. Aquí queda tot el pla per recordar-lo.</p></article>`}
+ h+=liveAra(now);
+ $('#ara').innerHTML=h}
+
+// ---- live park data (ThemeParks.wiki, via the dades-live branch and direct) ----
+const LIVE_URL='https://raw.githubusercontent.com/SergiCoMo/viatge-disney/dades-live/live.json';
+const API='https://api.themeparks.wiki/v1/entity/';
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');
+function parseLive(parts,parcs){const at=[],sh=[];parts.forEach((j,i)=>{const pk=parcs[i].clau;for(const e of j.liveData||[]){
+ if(e.entityType==='ATTRACTION')at.push({nom:e.name,parc:pk,estat:e.status,espera:e.queue?.STANDBY?.waitTime??null});
+ else if(e.entityType==='SHOW'&&e.showtimes?.length)sh.push({nom:e.name,parc:pk,hores:e.showtimes.map(s=>s.startTime).filter(Boolean)})}});return {atraccions:at,espectacles:sh}}
+async function loadLive(){let L=null;
+ try{const r=await fetch(LIVE_URL+'?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(r.ok)L=await r.json()}catch(e){}
+ if(L&&L.parcs){try{const parts=await Promise.all(L.parcs.map(p=>fetch(API+p.id+'/live').then(r=>{if(!r.ok)throw 0;return r.json()})));L={...L,...parseLive(parts,L.parcs),actualitzat:new Date().toISOString(),directe:true}}catch(e){}}
+ if(L){try{localStorage.setItem('dlp-live',JSON.stringify(L))}catch(e){}}
+ else{try{L=JSON.parse(localStorage.getItem('dlp-live')||'null')}catch(e){}}
+ if(!L)return;window.LIVE=L;
+ const idx={};for(const a of L.atraccions||[])idx[norm(a.nom)]=a;
+ window.liveFor=nom=>{const k=norm(nom);if(idx[k])return idx[k];for(const kk in idx)if(kk.length>6&&k.length>6&&(kk.includes(k)||k.includes(kk)))return idx[kk];return null};
+ dispatchEvent(new CustomEvent('live',{detail:L}));renderAra();renderParcsLive()}
+const PKN={dlp:'Disneyland Park',daw:'Adventure World'};
+function hoursCell(rows){if(!rows||!rows.length)return '<span class="k">—</span>';const op=rows.find(r=>r.tipus==='OPERATING'),ex=rows.find(r=>r.tipus==='EXTRA_HOURS');
+ if(!op)return 'Tancat';return `${esc(hm(new Date(op.obre)))}–${esc(hm(new Date(op.tanca)))}${ex?`<small>accés anticipat ${esc(hm(new Date(ex.obre)))}</small>`:''}`}
+function hoursTable(dates){const H=window.LIVE?.horaris;if(!H)return '';const rows=dates.filter(d=>['dlp','daw'].some(p=>H[p]?.some(r=>r.data===d)));if(!rows.length)return '';
+ return `<table class="hours"><thead><tr><th>Dia</th><th>${PKN.dlp}</th><th>${PKN.daw}</th></tr></thead><tbody>${rows.map(d=>`<tr${d===ymd(ara())?' class="today"':''}><td>${d===ymd(ara())?'Avui':esc(dshort(d))}</td><td>${hoursCell(H.dlp?.filter(r=>r.data===d))}</td><td>${hoursCell(H.daw?.filter(r=>r.data===d))}</td></tr>`).join('')}</tbody></table>`}
+function showsToday(now,max){const L=window.LIVE;if(!L?.espectacles)return [];const out=[];for(const s of L.espectacles)for(const t of s.hores){const x=new Date(t);if(x>now&&ymd(x)===ymd(now))out.push({nom:s.nom,parc:s.parc,t:x})}
+ return out.sort((a,b)=>a.t-b.t).slice(0,max)}
+function stamp(){const L=window.LIVE;if(!L)return '';const t=new Date(L.actualitzat);return `<p class="src">Dades de ThemeParks.wiki · ${ymd(t)===ymd(new Date())?'actualitzat a les '+esc(hm(t)):'del '+esc(dshort(ymd(t)))+' a les '+esc(hm(t))}. Per a Premier Access i canvis d'última hora, l'app oficial.</p>`}
+function waitsList(max){const AT=D.atraccions.filter(a=>!a.tancada);const rows=[];for(const a of AT){const l=window.liveFor?.(a.nom);if(l&&l.estat==='OPERATING'&&l.espera!=null)rows.push({a,w:l.espera})}
+ return rows.sort((x,y)=>x.w-y.w).slice(0,max)}
+function liveAra(now){const L=window.LIVE;if(!L)return '';const t0=dt(D.viatge.inici),inTrip=now>=t0&&now<=dt(D.viatge.fi);let h='';
+ const tab=hoursTable(inTrip?[ymd(now)]:[ymd(now),...D.dies.map(d=>d.data)].filter((v,i,a)=>a.indexOf(v)===i).sort());
+ if(tab)h+=`<h3 class="sub2">${inTrip?'Parcs avui':'Horaris dels parcs'}</h3>${tab}`;
+ const w=waitsList(8);if(w.length)h+=`<h3 class="sub2">Cues més curtes ara</h3><ul class="mini waits">${w.map(x=>`<li><b class="w ${x.w>=45?'hi':x.w>=20?'md':'lo'}">${x.w} min</b><span>${esc(x.a.nom)}<small>${esc(PKN[x.a.parc])}</small></span></li>`).join('')}</ul><button type="button" class="link" data-go="#parcs">Totes les atraccions</button>`;
+ const s=showsToday(now,5);if(s.length)h+=`<h3 class="sub2">Propers espectacles</h3><ul class="mini">${s.map(x=>`<li><b>${esc(hm(x.t))}</b><span>${esc(x.nom)}<small>${esc(PKN[x.parc]||'')}</small></span></li>`).join('')}</ul>`;
+ return h?h+stamp():''}
+function renderParcsLive(){const el=$('#plive');if(!el||!window.LIVE)return;const now=ara();
+ const tab=hoursTable([ymd(now),...D.dies.map(d=>d.data)].filter((v,i,a)=>a.indexOf(v)===i).sort());
+ const s=showsToday(now,8);
+ el.innerHTML=(tab?`<h3 class="sub2">Horaris</h3>${tab}`:'')+(s.length?`<h3 class="sub2">Espectacles d'avui</h3><ul class="mini">${s.map(x=>`<li><b>${esc(hm(x.t))}</b><span>${esc(x.nom)}<small>${esc(PKN[x.parc]||'')}</small></span></li>`).join('')}</ul>`:'')+stamp();el.hidden=false}
+
+// ---- start ----
+function start(d){D=d;window.VIATGE=d;$('#carrega')?.remove();
+ renderDies();renderRes();renderFilters();renderList();renderTransport();renderPend();renderAra();
+ dispatchEvent(new CustomEvent('dades',{detail:d}));route();
+ setInterval(renderAra,60*1000);loadLive();setInterval(loadLive,5*60*1000)}
+fetch('data/viatge.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{const c=$('#carrega');if(c)c.textContent="No s'han pogut carregar les dades del viatge. Torneu-ho a provar amb connexió."});
+})();
 </script>
 <script>
-{
+addEventListener('dades',ev=>{const DD=ev.detail;
 const C={atr:'#6d4bb3',rest:'var(--red)',hotel:'var(--sea)',park:'var(--red)',tr:'#2f8f6b',vil:'#b07d12',j:'transparent'};
 const N={
- nbc:{l:'Newport Bay Club',k:'hotel',b:['Cape Cod · dl 4 i dc 6']},sf:{l:'Disney Hotel Santa Fe',s:'Hotel Santa Fe',k:'hotel'},lakeN:{l:'',st:'Passeig vora el llac',k:'j'},fj:{l:'',st:'Entrada de Frontierland',k:'j'},aw:{l:'',st:'Adventure Way',k:'j'},hny:{l:'Disney Hotel New York',s:'Hotel New York',k:'hotel'},seq:{l:'Sequoia Lodge',k:'hotel'},
+ nbc:{l:'Newport Bay Club',k:'hotel'},sf:{l:'Disney Hotel Santa Fe',s:'Hotel Santa Fe',k:'hotel'},lakeN:{l:'',st:'Passeig vora el llac',k:'j'},fj:{l:'',st:'Entrada de Frontierland',k:'j'},aw:{l:'',st:'Adventure Way',k:'j'},hny:{l:'Disney Hotel New York',s:'Hotel New York',k:'hotel'},seq:{l:'Sequoia Lodge',k:'hotel'},
  vW:{l:'The Steakhouse',k:'vil'},vM:{l:'Billy Bob\'s',k:'vil'},vE:{l:'Annette\'s Diner',k:'vil'},
  plaza:{l:'Entrada als parcs',s:'Entrada parcs',k:'tr'},station:{l:'Estació de tren (RER A)',s:'Estació RER A',k:'tr'},bus:{l:'Llançadora de l\'hotel',s:'Llançadora',k:'tr'},
  gate:{l:'Entrada Disneyland Park',s:'Entrada Disneyland',k:'park'},main:{l:'Main Street',k:'park'},hub:{l:'Castell',dl:'Central Plaza',st:'Central Plaza',k:'park'},adv:{l:'Adventureland',k:'park'},front:{l:'Frontierland',k:'park'},fanta:{l:'Fantasyland',k:'park'},disco:{l:'Discoveryland',k:'park'},
- r1:{l:'Cape Cod',k:'rest',num:1,ty:'Bufet',bk:'dl 4, 21:15 · dc 6, 21:30'}, r2:{l:'Yacht Club',k:'rest',num:2,ty:'Taula',bk:''}, r3:{l:'Downtown Restaurant',k:'rest',num:3,ty:'Bufet',bk:''}, r4:{l:'Manhattan Restaurant',k:'rest',num:4,ty:'Taula',bk:''}, r5:{l:'Hunter\'s Grill',k:'rest',num:5,ty:'Bufet',bk:''}, r6:{l:'Plaza Gardens',k:'rest',num:6,ty:'Bufet',bk:'',x:'Tancat per obres; reobre a principis del 2027, sense data'}, r7:{l:'Walt\'s',k:'rest',num:7,ty:'Taula',bk:''}, r8:{l:'Agrabah Café',k:'rest',num:8,ty:'Bufet',bk:'dl 4, 15:30'}, r9:{l:'Captain Jack\'s',k:'rest',num:9,ty:'Taula',bk:'dj 7, 12:45'}, r10:{l:'Silver Spur Steakhouse',k:'rest',num:10,ty:'Taula',bk:''}, r11:{l:'Lucky Nugget Saloon',k:'rest',num:11,ty:'Taula',bk:''}, r12:{l:'PYM Kitchen',k:'rest',num:12,ty:'Bufet',bk:''}, r13:{l:'Bistrot Chez Rémy',k:'rest',num:13,ty:'Taula',bk:''}, r14:{l:'La Cantina',k:'rest',num:14,ty:'Bufet',bk:'dt 5, 21:00'},
- castle:{l:'Castell de la Bella Dorment',s:'Castell',k:'atr',nt:'El drac de sota el castell (La Tanière du Dragon) tanca per obres el 4 de gener'}, bt:{l:'Big Thunder Mountain',k:'atr'}, pm:{l:'Phantom Manor',k:'atr'}, pc:{l:'Pirates of the Caribbean',k:'atr'}, ij:{l:'Indiana Jones',k:'atr',x:'Tancada per obres des del 4 de gener de 2027'}, pp:{l:'Peter Pan\'s Flight',k:'atr'}, du:{l:'Dumbo',k:'atr'}, sw:{l:'"it\'s a small world"',s:'Small World',k:'atr'}, hm:{l:'Star Wars Hyperspace Mountain',s:'Hyperspace Mountain',k:'atr'}, bl:{l:'Buzz Lightyear Laser Blast',s:'Buzz Lightyear',k:'atr'}, tot:{l:'The Twilight Zone Tower of Terror',s:'Tower of Terror',k:'atr'}, sm:{l:'Spider-Man W.E.B. Adventure',s:'Spider-Man W.E.B.',k:'atr'}, ff:{l:'Avengers Assemble: Flight Force',s:'Flight Force',k:'atr'}, rat:{l:'Ratatouille: The Adventure',s:'Ratatouille',k:'atr'}, cr:{l:'Crush\'s Coaster',k:'atr',x:'Tancada per obres fins a l\'estiu del 2027'}, ts:{l:'Toy Story Playland',k:'atr'}, fea:{l:'Frozen Ever After',k:'atr'}, tg:{l:'Raiponce Tangled Spin',k:'atr'},
+ r1:{l:'Cape Cod',k:'rest',num:1,ty:'Bufet'}, r2:{l:'Yacht Club',k:'rest',num:2,ty:'Taula'}, r3:{l:'Downtown Restaurant',k:'rest',num:3,ty:'Bufet'}, r4:{l:'Manhattan Restaurant',k:'rest',num:4,ty:'Taula'}, r5:{l:'Hunter\'s Grill',k:'rest',num:5,ty:'Bufet'}, r6:{l:'Plaza Gardens',k:'rest',num:6,ty:'Bufet'}, r7:{l:'Walt\'s',k:'rest',num:7,ty:'Taula'}, r8:{l:'Agrabah Café',k:'rest',num:8,ty:'Bufet'}, r9:{l:'Captain Jack\'s',k:'rest',num:9,ty:'Taula'}, r10:{l:'Silver Spur Steakhouse',k:'rest',num:10,ty:'Taula'}, r11:{l:'Lucky Nugget Saloon',k:'rest',num:11,ty:'Taula'}, r12:{l:'PYM Kitchen',k:'rest',num:12,ty:'Bufet'}, r13:{l:'Bistrot Chez Rémy',k:'rest',num:13,ty:'Taula'}, r14:{l:'La Cantina',k:'rest',num:14,ty:'Bufet'},
+ castle:{l:'Castell de la Bella Dorment',s:'Castell',k:'atr'}, bt:{l:'Big Thunder Mountain',k:'atr'}, pm:{l:'Phantom Manor',k:'atr'}, pc:{l:'Pirates of the Caribbean',k:'atr'}, ij:{l:'Indiana Jones',k:'atr'}, pp:{l:'Peter Pan\'s Flight',k:'atr'}, du:{l:'Dumbo',k:'atr'}, sw:{l:'"it\'s a small world"',s:'Small World',k:'atr'}, hm:{l:'Star Wars Hyperspace Mountain',s:'Hyperspace Mountain',k:'atr'}, bl:{l:'Buzz Lightyear Laser Blast',s:'Buzz Lightyear',k:'atr'}, tot:{l:'The Twilight Zone Tower of Terror',s:'Tower of Terror',k:'atr'}, sm:{l:'Spider-Man W.E.B. Adventure',s:'Spider-Man W.E.B.',k:'atr'}, ff:{l:'Avengers Assemble: Flight Force',s:'Flight Force',k:'atr'}, rat:{l:'Ratatouille: The Adventure',s:'Ratatouille',k:'atr'}, cr:{l:'Crush\'s Coaster',k:'atr'}, ts:{l:'Toy Story Playland',k:'atr'}, fea:{l:'Frozen Ever After',k:'atr'}, tg:{l:'Raiponce Tangled Spin',k:'atr'},
  dgate:{l:'Entrada Adventure World',s:'Entrada Adventure',k:'park'},dhub:{l:'World Premiere Plaza',s:'Premiere Plaza',k:'park'},aven:{l:'Avengers Campus',k:'park'},pixar:{l:'Worlds of Pixar',k:'park'},frozen:{l:'World of Frozen',k:'park'}};
+{const byR={},sh=d=>{const x=new Date(d+'T12:00');return ['dg','dl','dt','dc','dj','dv','ds'][x.getDay()]+' '+x.getDate()};
+ for(const x of DD.reserves)(byR[x.rest]=byR[x.rest]||[]).push(x);
+ for(const r of DD.restaurants){const n=N[r.mapa];if(!n)continue;const xs=byR[r.id]||[];if(n.k==='rest')n.bk=xs.map(x=>sh(x.data)+', '+x.hora).join(' · ');
+  if(r.tancat&&n.k==='rest')n.x=r.tancat;
+  if(r.hotel&&xs.length&&N[r.hotel])(N[r.hotel].b=N[r.hotel].b||[]).push(r.nom+' · '+[...new Set(xs.map(x=>sh(x.data)))].join(' i '))}
+ for(const a of DD.atraccions){const n=N[a.mapa];if(!n||n.k!=='atr')continue;if(a.tancada)n.x=a.tancada;if(a.notaMapa)n.nt=a.notaMapa}}
+const SL=DD.transport.llancadores,BW=SL.espera,LIN={},BADJ={},BUS=[];
+for(const l of SL.linies){LIN[l.lletra]=l.min;for(const p of l.parades){BUS.push(['bus',p,l.lletra]);(BADJ.bus=BADJ.bus||[]).push([p,l.min,l.lletra]);(BADJ[p]=BADJ[p]||[]).push(['bus',l.min,l.lletra])}}
+let mode='peu',via={},tm={},wd=null;const WP=1.4;
+
 const LAY={
  land:{vb:'0 0 1000 720',
   zones:'<rect x="575" y="20" width="405" height="310" rx="28" fill="var(--red)" fill-opacity=".09"/><text class="zone-l" x="595" y="48">Disneyland Park</text><rect x="250" y="20" width="300" height="290" rx="28" fill="var(--sea2)" fill-opacity=".12"/><text class="zone-l" x="270" y="48">Disney Adventure World</text><path d="M640 455 L380 560" stroke="var(--soft)" stroke-opacity=".18" stroke-width="44" stroke-linecap="round"/><text class="zone-l" x="470" y="490" transform="rotate(-21 470 490)">Disney Village</text><ellipse cx="260" cy="610" rx="150" ry="52" fill="#5b8bd0" fill-opacity=".3"/><text class="zone-l" x="215" y="655">Llac Disney</text>',
@@ -534,14 +619,14 @@ const vis=k=>{const n=N[k];if(k===from||k===sel||show==='all')return true;
  return n.k==='atr'||(L.detail&&n.k==='park')};
 const AS={ts:'Toy Story',sm:'Spider-Man',castle:'Castell',pc:'Pirates',tg:'Tangled Spin',pp:'Peter Pan',sw:'Small World',ij:'Indiana Jones'};
 const leafHidden=k=>['rest','atr','vil'].includes(N[k].k)&&!vis(k);
-function solve(){dist={};prev={};const q=new Set(Object.keys(N));for(const k in N)dist[k]=Infinity;dist[from]=0;
- while(q.size){let u=null;for(const k of q)if(u===null||dist[k]<dist[u])u=k;q.delete(u);for(const [v,m] of adj[u]){const d=dist[u]+m;if(d<dist[v]){dist[v]=d;prev[v]=u}}}}
+function solve(){dist={};prev={};via={};tm={};const WF=mode==='bus'?WP:1;const q=new Set(Object.keys(N));for(const k in N){dist[k]=Infinity;tm[k]=Infinity}dist[from]=0;tm[from]=0;
+ while(q.size){let u=null;for(const k of q)if(u===null||dist[k]<dist[u])u=k;q.delete(u);for(const [v,m] of adj[u]){const d=dist[u]+m*WF;if(d<dist[v]){dist[v]=d;tm[v]=tm[u]+m;prev[v]=u;via[v]=null}}if(mode==='bus')for(const [v,mm,bl] of BADJ[u]||[]){const d=dist[u]+(BW+mm)*pace;if(d<dist[v]){dist[v]=d;tm[v]=tm[u]+(BW+mm)*pace;prev[v]=u;via[v]=bl}}}}
 const mins=m=>Math.max(1,Math.ceil(m/pace));
 const km=m=>m>=1000?(m/1000).toFixed(1).replace('.',',')+' km':Math.round(m/10)*10+' m';
 function draw(){
  const P=L.p;const rl=L===LAY.land?RL.land:L===LAY.port?RL.port:null;const svg=document.getElementById('map');svg.setAttribute('viewBox',L.vb);document.getElementById('zones').innerHTML=L.zones+(L.ranch||'');
- document.getElementById('edges').innerHTML=E.filter(([a,b])=>P[a]&&P[b]&&!leafHidden(a)&&!leafHidden(b)).map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('');
- document.getElementById('nodes').innerHTML=Object.entries(N).filter(([k,n])=>n.k!=='j'&&P[k]&&(vis(k)||k===sel)).map(([k,n])=>{const t=k===from?'sortida':mins(dist[k])+' min';const [x,y,dx,dy,an]=P[k];const lb=L.detail&&n.dl?n.dl:(L.short&&n.s?n.s:n.l);
+ document.getElementById('edges').innerHTML=E.filter(([a,b])=>P[a]&&P[b]&&!leafHidden(a)&&!leafHidden(b)).map(([a,b])=>`<line class="edge" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')+(mode==='bus'?BUS.filter(([a,b])=>P[a]&&P[b]).map(([a,b])=>`<line class="edge bus" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join(''):'');
+ document.getElementById('nodes').innerHTML=Object.entries(N).filter(([k,n])=>n.k!=='j'&&P[k]&&(vis(k)||k===sel)).map(([k,n])=>{const t=k===from?'sortida':mins(tm[k])+' min';const [x,y,dx,dy,an]=P[k];const lb=L.detail&&n.dl?n.dl:(L.short&&n.s?n.s:n.l);
   if(n.k==='rest')return `<g class="nd rs${n.bk?' on':''}${n.x?' x':''}" data-k="${k}" tabindex="0" role="button" aria-label="${n.num}. ${esc(n.l)}, ${esc(t)}${n.bk?', reservat '+esc(n.bk):''}"><circle cx="${x}" cy="${y}" r="11"/><text class="num" x="${x}" y="${y+4.5}" text-anchor="middle">${n.num}</text>${L.names?`<text class="rn${n.bk?' b':''}" x="${x+dx+4}" y="${y+dy}" text-anchor="${an}">${esc(RS[k]||n.l)}${n.bk?' · '+esc(hrs(n.bk)):''}</text>`:(show==='rest'&&rl&&rl[k]?`<text class="rn${n.bk?' b':''}" x="${x+rl[k][0]}" y="${y+rl[k][1]}" text-anchor="${rl[k][2]}">${esc(L===LAY.port&&RS[k]||n.l)}${n.bk?' · '+esc(hrs(n.bk)):''}${L===LAY.port?'':` <tspan class="t">${esc(t)}</tspan>`}</text>`:'')}</g>`;
   if(n.k==='atr')return `<g class="nd at${n.x?' x':''}" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(n.x||t)}"><rect x="${x-6}" y="${y-6}" width="12" height="12" rx="2" transform="rotate(45 ${x} ${y})" fill="${C.atr}"/>${L.detail?`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(L.short&&n.s?n.s:n.l)}</text>`:show==='atr'||k===sel||k===from?`<text x="${x+dx}" y="${y+dy}" text-anchor="${an}">${esc(AS[k]||n.s||n.l)}</text>`:''}</g>`;
   return `<g class="nd" data-k="${k}" tabindex="0" role="button" aria-label="${esc(n.l)}, ${esc(t)}"><circle class="dot" cx="${x}" cy="${y}" r="${k===from?13:9}" fill="${C[n.k]}"/>
@@ -549,29 +634,35 @@ function draw(){
  const r=document.getElementById('route');
  if(sel&&sel!==from&&P[sel]){const p=[];let c=sel;while(c){p.unshift(c);c=prev[c]}const q=p.filter(k=>P[k]);r.setAttribute('d',q.length>1?'M'+q.map(k=>P[k][0]+' '+P[k][1]).join(' L'):'')}else r.setAttribute('d','');
 }
+function sumTxt(p){const bl=p.filter(k=>via[k]).map(k=>via[k]);const walk=p.reduce((s,k,i)=>i&&!via[k]?s+tm[k]-tm[p[i-1]]:s,0);const pc=pace===50?'a pas tranquil':'a ritme normal';
+ const cmp=wd&&wd[sel]<Infinity?` A peu serien uns ${mins(wd[sel])} minuts.`:'';
+ return bl.length?`Uns ${mins(tm[sel])} minuts amb la llançadora ${bl.join(' i després la ')}, comptant l'espera, i ${km(walk)} a peu.${cmp} Passen de 6:30 a 23:45`:`${km(tm[sel])} · uns ${mins(tm[sel])} minuts a peu, ${pc}${mode==='bus'?'. Aquí la llançadora no ajuda':''}`}
 function detail(){const el=document.getElementById('detail');
  if(!sel||sel===from){el.innerHTML='';el.textContent='Toqueu un lloc del mapa per veure la ruta des de '+N[from].l+'.';return}
  const p=[];let c=sel;while(c){p.unshift(c);c=prev[c]}
  const nm=k=>N[k].st||N[k].l;
  const steps=p.map((k,i)=>{const n=N[k];const sub=i===0?'Sortida':(i===p.length-1?'Arribada':(n.k==='rest'?'Restaurant':n.k==='atr'?'Atracció':n.k==='hotel'?'Hotel':n.k==='tr'?'Transport':n.k==='vil'?'Disney Village':n.k==='j'?'Camí':'Zona del parc'));
-  return `<li><i></i><span>${esc(nm(k))}<small>${esc(sub)}${i>0?' · '+esc(km(dist[k]-dist[p[i-1]])):''}</small></span><b>${i===0?'0 min':mins(dist[k])+' min'}</b></li>`}).join('');
+  return `<li><i></i><span>${esc(nm(k))}<small>${esc(sub)}${i>0?' · '+esc(via[k]?`llançadora ${via[k]}: ~${BW} min d'espera + ${LIN[via[k]]} min`:km(tm[k]-tm[p[i-1]])):''}</small></span><b>${i===0?'0 min':mins(tm[k])+' min'}</b></li>`}).join('');
  const here=[...INFO.atr,...INFO.tr].filter(x=>x[0]===sel&&x[1]!==N[sel].l).map(x=>x[1]);if(N[sel].bk)here.unshift('reserva '+N[sel].bk);if(N[sel].nt)here.unshift(N[sel].nt);if(N[sel].x)here.unshift(N[sel].x);
  const ip=p.indexOf('plaza'),ig=Math.max(p.indexOf('gate'),p.indexOf('dgate'));const sec=ip>=0&&ig>ip?'<p class="sum">Compteu uns minuts més pel control de seguretat de l\'entrada.</p>':'';
- el.innerHTML=`<div class="route-box"><h3>${esc(N[from].l)} → ${esc(N[sel].l)}</h3><p class="sum">${esc(km(dist[sel]))} · uns ${mins(dist[sel])} minuts a peu, ${pace===50?'a pas tranquil':'a ritme normal'} · ${p.length-1} trams</p>${sec}<ol class="steps">${steps}</ol>${here.length?`<p class="here">Aquí: ${esc(here.join(', '))}.</p>`:''}<div class="rbtn"><button type="button" data-act="from">Sóc aquí: surt d'aquest punt</button><button type="button" class="alt" data-act="clear">Tanca la ruta</button></div></div>`}
+ el.innerHTML=`<div class="route-box"><h3>${esc(N[from].l)} → ${esc(N[sel].l)}</h3><p class="sum">${esc(sumTxt(p))} · ${p.length-1} trams</p>${sec}<ol class="steps">${steps}</ol>${here.length?`<p class="here">Aquí: ${esc(here.join(', '))}.</p>`:''}<div class="rbtn"><button type="button" data-act="from">Sóc aquí: surt d'aquest punt</button><button type="button" class="alt" data-act="clear">Tanca la ruta</button></div></div>`}
 document.getElementById('detail').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;if(b.dataset.act==='from'){from=sel;sel=null}else sel=null;all()});
 function table(){
- const li=([k,n,s])=>`<li><span>${esc(n)}<small>${esc(N[k].l)}${s?' · '+esc(s):''}</small></span><b>${k===from?'aquí':mins(dist[k])+' min'}</b></li>`;
+ const li=([k,n,s])=>`<li><span>${esc(n)}<small>${esc(N[k].l)}${s?' · '+esc(s):''}</small></span><b>${k===from?'aquí':mins(tm[k])+' min'}</b></li>`;
  const sec=(h3,rows)=>`<article><h3>${h3}</h3><ul>${rows}</ul></article>`;
  const by=a=>a.slice().sort((x,y)=>dist[x[0]]-dist[y[0]]);
  const rs=Object.entries(N).filter(([,n])=>n.k==='rest').map(([k,n])=>[k,n]).concat([['vW',{l:'The Steakhouse',ty:'Taula'}],['vM',{l:'La Grange at Billy Bob\'s',ty:'Bufet'}],['vE',{l:'Annette\'s Diner',ty:'Taula'}]]).sort((a,b)=>dist[a[0]]-dist[b[0]]);
- const rrows=rs.map(([k,n])=>`<li${n.bk?' style="color:var(--red);font-weight:600"':''}><span>${n.num?`<span class="n${n.bk?' on':''}">${n.num}</span>`:''}${esc(n.l)}<small>${esc(n.ty||'')}${n.x?' · tancat per obres':''}${n.bk?' · reservat '+esc(n.bk):''}</small></span><b>${mins(dist[k])+' min'}</b></li>`).join('');
+ const rrows=rs.map(([k,n])=>`<li${n.bk?' style="color:var(--red);font-weight:600"':''}><span>${n.num?`<span class="n${n.bk?' on':''}">${n.num}</span>`:''}${esc(n.l)}<small>${esc(n.ty||'')}${n.x?' · tancat per obres':''}${n.bk?' · reservat '+esc(n.bk):''}</small></span><b>${mins(tm[k])+' min'}</b></li>`).join('');
  document.getElementById('tt').innerHTML=(show!=='atr'?sec('Restaurants',rrows):'')+(show==='all'?sec('Transport i trobades',by(INFO.tr).map(li).join('')):'')+(show!=='rest'?sec('Atraccions principals',by(INFO.atr).map(li).join('')):'');
 }
 function ctl(){document.getElementById('origins').innerHTML='<span>Des de:</span><button type="button" data-geo="1" class="geo">La meva ubicació</button>'+(ORIG.some(o=>o[0]===from)?'':`<button type="button" data-o="${from}" aria-pressed="true">${esc(N[from].st||N[from].l)}</button>`)+ORIG.map(([k,n])=>`<button type="button" data-o="${k}" aria-pressed="${k===from}">${esc(n)}</button>`).join('');
  document.getElementById('shows').innerHTML='<span>Mostrar:</span>'+SHOWS.map(([v,n])=>`<button type="button" data-s="${v}" aria-pressed="${v===show}">${esc(n)}</button>`).join('');
  document.getElementById('paces').innerHTML='<span>Ritme:</span>'+PACE.map(([v,n])=>`<button type="button" data-p="${v}" aria-pressed="${v===pace}">${esc(n)}</button>`).join('');
+ document.getElementById('modes').innerHTML='<span>Com:</span>'+[['peu','A peu'],['bus','Amb llançadora']].map(([v,n])=>`<button type="button" data-m="${v}" aria-pressed="${v===mode}">${esc(n)}</button>`).join('');
  document.getElementById('views').innerHTML='<span>Vista:</span>'+VIEWS.map(([v,n])=>`<button type="button" data-v="${v}" aria-pressed="${v===view}">${esc(n)}</button>`).join('')}
-function all(){solve();ctl();draw();detail();table()}
+function all(){if(mode==='bus'){const m=mode;mode='peu';solve();wd={...tm};mode=m}else wd=null;solve();ctl();draw();detail();table()}
+document.getElementById('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;all()});
+addEventListener('modebus',()=>{mode='bus';all()});
 document.getElementById('origins').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.geo){locate();return}from=b.dataset.o;if(sel===from)sel=null;all()});
 function geoMsg(t){const el=document.getElementById('detail');el.innerHTML='';el.textContent=t}
 function locate(){
@@ -599,78 +690,41 @@ try{mq.addEventListener('change',()=>{setL();draw()})}catch(e){}
 all();
 
 // ---- Atraccions tab ----
-const AT=[
-// Disneyland Park
-{n:'Disneyland Railroad',p:'dlp',z:'Main Street, U.S.A.',m:'main',t:'pas',h:0,d:'Tren de vapor que fa la volta al parc, amb estacions a Main Street, Frontierland, Fantasyland i Discoveryland.',i:['Bona manera de descansar i creuar el parc.','L\'estació de Main Street tanca per obres a partir del 7 de gener.']},
-{n:'Big Thunder Mountain',p:'dlp',z:'Frontierland',m:'bt',t:'fort',h:102,d:'Tren miner desbocat per una muntanya de l\'Oest, amb corbes i baixades ràpides però sense loopings. Passa per sota el riu.',i:['Una de les cues més llargues: millor a primera hora o al vespre.']},
-{n:'Phantom Manor',p:'dlp',z:'Frontierland',m:'pm',t:'fam',h:0,d:'Recorregut per una mansió encantada, ple de fantasmes i efectes.',i:['Fosc i amb escenes que poden fer por als més petits.']},
-{n:'Thunder Mesa Riverboat Landing',p:'dlp',z:'Frontierland',m:'front',t:'pas',h:0,d:'Vaixell de vapor que fa la volta a l\'illa de Big Thunder Mountain.',x:'Tancada per obres del 4 al 22 de gener'},
-{n:'Pirates of the Caribbean',p:'dlp',z:'Adventureland',m:'pc',t:'fam',h:0,d:'Barca per una cova i un port assetjat pels pirates, amb dues baixades curtes.',i:['Fosc i amb soroll de canons.','El restaurant Captain Jack\'s és a dins.']},
-{n:'Indiana Jones and the Temple of Peril',s:'Indiana Jones',p:'dlp',z:'Adventureland',m:'ij',t:'fort',h:140,d:'Muntanya russa a l\'aire lliure entre ruïnes de la jungla, amb un looping.',x:'Tancada per obres des del 4 de gener, durant uns quants mesos'},
-{n:'La Cabane des Robinson',p:'dlp',z:'Adventureland',m:'adv',t:'pas',h:0,d:'Casa dalt d\'un arbre gegant que es visita a peu.',i:['Moltes escales.']},
-{n:'Adventure Isle',p:'dlp',z:'Adventureland',m:'adv',t:'pas',h:0,d:'Illa per explorar a peu, amb coves, ponts penjants, la Roca de la Calavera i un vaixell pirata.'},
-{n:'Le Passage Enchanté d\'Aladdin',p:'dlp',z:'Adventureland',m:'adv',t:'pas',h:0,d:'Passatge a peu amb escenes de la història d\'Aladdin.'},
-{n:'Castell de la Bella Dorment',s:'Castell',p:'dlp',z:'Fantasyland',m:'castle',t:'pas',h:0,d:'S\'hi entra a peu. A dalt hi ha la galeria de la Bella Dorment, amb vitralls i tapissos.',i:['El drac de sota el castell (La Tanière du Dragon) tanca per obres el 4 de gener.']},
-{n:'Peter Pan\'s Flight',p:'dlp',z:'Fantasyland',m:'pp',t:'fam',h:0,d:'Vaixell volador que passa per sobre de Londres i el País de Mai Més.',i:['Cua molt llarga tot el dia: millor a primera hora.']},
-{n:'Dumbo the Flying Elephant',s:'Dumbo',p:'dlp',z:'Fantasyland',m:'du',t:'pet',h:0,d:'Elefants que volen en cercle; des de dins es controla l\'alçada.'},
-{n:'"it\'s a small world"',p:'dlp',z:'Fantasyland',m:'sw',t:'fam',h:0,d:'Barca tranquil·la entre nines de tot el món que canten.'},
-{n:'Mad Hatter\'s Tea Cups',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Tasses que giren; com més es gira el volant, més voltes.',i:['Pot marejar.']},
-{n:'Casey Jr. – le Petit Train du Cirque',s:'Casey Jr.',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Tren de circ que fa de muntanya russa suau per als petits.'},
-{n:'Le Pays des Contes de Fées',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Barqueta tranquil·la entre miniatures de contes.'},
-{n:'Alice\'s Curious Labyrinth',p:'dlp',z:'Fantasyland',m:'fanta',t:'pas',h:0,d:'Laberint a peu amb personatges d\'Alícia i el castell de la Reina de Cors al final.'},
-{n:'Blanche-Neige et les Sept Nains',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Recorregut a les fosques per la història de la Blancaneu.',i:['Les escenes de la bruixa poden fer por als petits.']},
-{n:'Les Voyages de Pinocchio',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Recorregut a les fosques per la història de Pinotxo.'},
-{n:'Le Carrousel de Lancelot',p:'dlp',z:'Fantasyland',m:'fanta',t:'pet',h:0,d:'Carrusel de cavalls davant del castell.'},
-{n:'Star Wars Hyperspace Mountain',s:'Hyperspace Mountain',p:'dlp',z:'Discoveryland',m:'hm',t:'fort',h:120,d:'Muntanya russa a les fosques, amb llançament i loopings, enmig d\'una batalla de Star Wars.',i:['La més intensa del parc.']},
-{n:'Buzz Lightyear Laser Blast',s:'Buzz Lightyear',p:'dlp',z:'Discoveryland',m:'bl',t:'fam',h:0,d:'Es dispara amb pistoles làser contra dianes i se sumen punts.'},
-{n:'Star Tours: L\'Aventure Continue',s:'Star Tours',p:'dlp',z:'Discoveryland',m:'disco',t:'fort',h:102,d:'Simulador de nau amb ulleres 3D, que es mou molt, per destinacions de Star Wars que canvien cada viatge.',i:['Pot marejar.']},
-{n:'Orbitron',p:'dlp',z:'Discoveryland',m:'disco',t:'pet',h:0,d:'Naus que giren en alçada; des de dins es puja i es baixa.'},
-{n:'Autopia',p:'dlp',z:'Discoveryland',m:'disco',t:'fam',h:81,hx:'81 cm amb un adult; 1,32 m per conduir sol',d:'Cotxes per un circuit guiat.'},
-{n:'Les Mystères du Nautilus',p:'dlp',z:'Discoveryland',m:'disco',t:'pas',h:0,d:'Visita a peu de l\'interior del submarí de Vint mil llegües de viatge submarí.'},
-{n:'Mickey\'s PhilharMagic',p:'dlp',z:'Discoveryland',m:'disco',t:'fam',h:0,d:'Cinema 3D amb l\'ànec Donald i cançons de pel·lícules Disney.'},
-// Disney Adventure World
-{n:'The Twilight Zone Tower of Terror',s:'Tower of Terror',p:'daw',z:'Production Courtyard',m:'tot',t:'fort',h:102,d:'Ascensor d\'un hotel embruixat de Hollywood, amb caigudes lliures a les fosques.',i:['Molt intensa; fa por.']},
-{n:'Spider-Man W.E.B. Adventure',s:'Spider-Man',p:'daw',z:'Avengers Campus',m:'sm',t:'fam',h:0,d:'Atracció interactiva amb ulleres 3D: es llancen teranyines movent els braços contra robots.'},
-{n:'Avengers Assemble: Flight Force',s:'Flight Force',p:'daw',z:'Avengers Campus',m:'ff',t:'fort',h:120,d:'Muntanya russa amb llançament i loopings a les fosques, amb Iron Man i Capitana Marvel.'},
-{n:'Doctor Strange: Mystery of the Mystics',s:'Doctor Strange',p:'daw',z:'Avengers Campus',m:'aven',t:'esp',h:0,d:'Espectacle a l\'aire lliure al vespre, amb Doctor Strange.',i:['Horaris del dia a l\'app de Disneyland Paris.']},
-{n:'Ratatouille: The Adventure',s:'Ratatouille',p:'daw',z:'Worlds of Pixar',m:'rat',t:'fam',h:0,d:'Vehicles amb forma de rata per la cuina del restaurant Gusteau\'s, sense rails i amb ulleres 3D.',i:['El restaurant Chez Rémy és al costat.']},
-{n:'Crush\'s Coaster',p:'daw',z:'Worlds of Pixar',m:'cr',t:'fort',h:107,d:'Muntanya russa giratòria en closques de tortuga, pel món de Nemo.',x:'Tancada per obres fins a l\'estiu del 2027'},
-{n:'RC Racer',p:'daw',z:'Worlds of Pixar · Toy Story Playland',m:'ts',t:'fort',h:120,d:'Cotxe teledirigit gegant que puja i baixa per una mitja pipa.'},
-{n:'Toy Soldiers Parachute Drop',p:'daw',z:'Worlds of Pixar · Toy Story Playland',m:'ts',t:'fam',h:81,d:'Torre de paracaigudes dels soldadets de Toy Story.'},
-{n:'Slinky Dog Zigzag Spin',p:'daw',z:'Worlds of Pixar · Toy Story Playland',m:'ts',t:'pet',h:0,d:'El gos Slinky dona voltes i fa ziga-zagues; per als petits.'},
-{n:'Cars ROAD TRIP',p:'daw',z:'Worlds of Pixar',m:'pixar',t:'pas',h:0,d:'Tren pels decorats de la Ruta 66 de Cars.'},
-{n:'Cars Quatre Roues Rallye',p:'daw',z:'Worlds of Pixar',m:'pixar',t:'pet',h:0,d:'Cotxes de Cars que giren i derrapen.'},
-{n:'Les Tapis Volants – Flying Carpets Over Agrabah',s:'Tapis Volants',p:'daw',z:'World Premiere Plaza',m:'dhub',t:'pet',h:0,d:'Catifes voladores que giren en cercle; es controla l\'alçada i la inclinació.'},
-{n:'Frozen Ever After',p:'daw',z:'World of Frozen',m:'fea',t:'fam',h:0,d:'Barca per Arendelle i el palau de gel de l\'Elsa, amb les cançons de Frozen i una baixada curta enrere.',i:['La novetat del 2026: cues molt llargues, millor a primera hora.','Zones molt fosques; et pots mullar una mica.']},
-{n:'Raiponce Tangled Spin',s:'Tangled Spin',p:'daw',z:'Adventure Way',m:'tg',t:'pet',h:0,d:'Barquetes que giren entre els fanalets de Rapunzel.'}
-].map((a,i)=>({...a,id:'a'+i}));
+const AT=DD.atraccions.map((a,i)=>({n:a.nom,p:a.parc,z:a.zona,m:a.mapa,t:a.tipus,h:a.alcada,d:a.desc,s:a.curt,hx:a.alcadaText,i:a.notes,x:a.tancada,id:'a'+i}));
 const TY={fort:'Emocions fortes',fam:'Per a tothom',pet:'Per als petits',pas:'Passejar i veure',esp:'Espectacle'};
 const PK={dlp:'Disneyland Park',daw:'Disney Adventure World'};
-let aq='',ap='all',at='all',hotelDist=null;
-function hd(){if(hotelDist)return hotelDist;const f=from,s=sel;from='nbc';solve();hotelDist={...dist};from=f;sel=s;solve();return hotelDist}
+let aq='',ap='all',at='all',ao='zona',hotelDist=null;
+const LV=a=>window.liveFor?window.liveFor(a.n):null;
+const lvB=a=>{const l=LV(a);if(!l||a.x)return '';if(l.estat==='OPERATING'&&l.espera!=null)return `<span class="b bw ${l.espera>=45?'hi':l.espera>=20?'md':'lo'}">${l.espera} min</span>`;if(l.estat==='DOWN')return '<span class="b bw dn">Aturada ara</span>';if(l.estat==='REFURBISHMENT')return '<span class="b bw dn">En obres</span>';return ''};
+function hd(){if(hotelDist)return hotelDist;const f=from,s=sel,mo=mode;from='nbc';mode='peu';solve();hotelDist={...tm};from=f;sel=s;mode=mo;solve();return hotelDist}
 const hfmt=a=>a.hx?a.hx:a.h?(a.h<100?`Mínim ${a.h} cm`:`Mínim ${(a.h/100).toFixed(2).replace('.',',')} m`):'Sense alçada mínima';
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 function atrRender(){
  const D=hd(),q=norm(aq.trim());
- const rows=AT.filter(a=>(ap==='all'||a.p===ap)&&(at==='all'||a.t===at)&&(!q||norm([a.n,a.s||'',a.z,PK[a.p],TY[a.t],a.d,(a.i||[]).join(' ')].join(' ')).includes(q)));
+const rows0=AT.filter(a=>(ap==='all'||a.p===ap)&&(at==='all'||a.t===at)&&(!q||norm([a.n,a.s||'',a.z,PK[a.p],TY[a.t],a.d,(a.i||[]).join(' ')].join(' ')).includes(q)));
+ const wv=a=>{const l=LV(a);return l&&l.estat==='OPERATING'&&l.espera!=null?l.espera:1e9};const rows=ao==='cua'?rows0.slice().sort((x,y)=>wv(x)-wv(y)):rows0;
  document.getElementById('acount').textContent=rows.length===1?'1 atracció':rows.length+' atraccions';
- document.getElementById('alist').innerHTML=rows.map(a=>`<details class="ac${a.x?' off':''}" id="${a.id}"><summary><span class="an">${esc(a.n)}</span><span class="az">${esc(PK[a.p])} · ${esc(a.z)}</span><span class="ab"><span class="b ${a.h?'bh':'b0'}">${esc(a.h?hfmt(a).replace(' amb un adult; 1,32 m per conduir sol',' amb adult'):'Sense alçada mínima')}</span><span class="b bt-${a.t}">${esc(TY[a.t])}</span>${a.x?'<span class="b bx">Tancada</span>':''}</span></summary>
+ document.getElementById('alist').innerHTML=rows.map(a=>`<details class="ac${a.x?' off':''}" id="${a.id}"><summary><span class="an">${esc(a.n)}</span><span class="az">${esc(PK[a.p])} · ${esc(a.z)}</span><span class="ab"><span class="b ${a.h?'bh':'b0'}">${esc(a.h?hfmt(a).replace(' amb un adult; 1,32 m per conduir sol',' amb adult'):'Sense alçada mínima')}</span><span class="b bt-${a.t}">${esc(TY[a.t])}</span>${a.x?'<span class="b bx">Tancada</span>':''}${lvB(a)}</span></summary>
  <div class="ad">${a.x?`<p class="ax">${esc(a.x)}.</p>`:''}<p>${esc(a.d)}</p><ul><li><b>Alçada:</b> ${esc(hfmt(a))}</li>${(a.i||[]).map(t=>`<li>${esc(t)}</li>`).join('')}<li><b>Des de l'hotel:</b> uns ${mins(D[a.m])} min a peu, a pas tranquil</li></ul><button type="button" class="tomap" data-m="${a.m}">Veure al mapa</button></div></details>`).join('')||'<p class="intro">Cap atracció coincideix amb la cerca.</p>';
 }
 function atrCtl(){
  const chip=(set,k,n,cur)=>`<button type="button" data-${set}="${k}" aria-pressed="${k===cur}">${esc(n)}</button>`;
  document.getElementById('apark').innerHTML='<span>Parc:</span>'+[['all','Tots'],['dlp','Disneyland Park'],['daw','Adventure World']].map(([k,n])=>chip('p',k,n,ap)).join('');
+document.getElementById('asort').innerHTML=window.LIVE?'<span>Ordre:</span>'+[['zona','Per parc i zona'],['cua','Per cua, de menys a més']].map(([k,n])=>chip('o',k,n,ao)).join(''):'';
  document.getElementById('atype').innerHTML='<span>Tipus:</span>'+[['all','Totes'],...Object.entries(TY)].map(([k,n])=>chip('t',k,n,at)).join('');
 }
 document.getElementById('aq').addEventListener('input',e=>{aq=e.target.value;atrRender()});
 document.getElementById('apark').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ap=b.dataset.p;atrCtl();atrRender()});
 document.getElementById('atype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;at=b.dataset.t;atrCtl();atrRender()});
-document.getElementById('alist').addEventListener('click',e=>{const b=e.target.closest('.tomap');if(!b)return;const m=b.dataset.m;
- view=LAY.dlp.p[m]?'dlp':LAY.daw.p[m]?'daw':'all';show='all';sel=m;setL();location.hash='#mapa';all();
- setTimeout(()=>document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'start'}),60)});
+function veure(m){if(!N[m])return;view=LAY.dlp.p[m]?'dlp':LAY.daw.p[m]?'daw':'all';show='all';sel=m;setL();location.hash='#mapa';all();
+ setTimeout(()=>document.getElementById('mapbox').scrollIntoView({behavior:'smooth',block:'start'}),60)}
+document.getElementById('alist').addEventListener('click',e=>{const b=e.target.closest('.tomap');if(!b)return;veure(b.dataset.m)});
+addEventListener('veure',e=>veure(e.detail));
+document.getElementById('asort').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ao=b.dataset.o;atrCtl();atrRender()});
+addEventListener('live',()=>{atrCtl();atrRender()});
 atrCtl();atrRender();
 
-}
+});
 </script>
 </body>
 </html>
