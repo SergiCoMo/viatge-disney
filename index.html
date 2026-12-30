@@ -24,9 +24,12 @@ button{background:#ffd23f;color:#14173f;font-weight:700;font-size:24px}button:di
 const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 // L'enllaç personal porta l'identificador després del #: no s'envia a cap servidor i s'esborra de l'adreça.
 const h=location.hash.slice(1);if(/^[\w-]{40,120}$/.test(h)){set('vd-id',h);history.replaceState(null,'',location.pathname)}
-const id=get('vd-id'),MSG={clau:'La contrasenya no és correcta.',bloquejat:'Massa intents. Espera 15 minuts.',config:'Falta posar la contrasenya al programa.'};
+// Una pàgina massa curta és la plantilla buida d'Apps Script: ni es desa ni s'obre.
+const plena=t=>!!t&&t.length>5000;
+if(!plena(get('vd-app')))for(const k of ['vd-app','vd-v'])try{localStorage.removeItem(k)}catch{}
+const id=get('vd-id'),MSG={clau:'La contrasenya no és correcta.',bloquejat:'Massa intents. Espera 15 minuts.',config:'Falta posar la contrasenya al programa.',buida:'La contrasenya és bona, però el fitxer «pagina» del programa és buit.'};
 const demana=async clau=>{const r=await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op:'pagina',clau,v:get('vd-app')?get('vd-v')||'':''})});return r.json()};
-const desa=r=>{if(r.html){set('vd-app',r.html);set('vd-v',r.v)}};
+const desa=r=>{if(plena(r.html)){set('vd-app',r.html);set('vd-v',r.v)}};
 const oblida=()=>{for(const k of ['vd-clau','vd-app','vd-v'])try{localStorage.removeItem(k)}catch{}};
 const obre=html=>{const f=()=>{document.open();document.write(html);document.close()};document.readyState==='complete'?f():addEventListener('load',()=>setTimeout(f))};
 const surt=t=>{$('f').hidden=false;$('e').textContent=t||'';$('c').focus()};
@@ -36,7 +39,7 @@ if(!id){surt('Obre l\'enllaç que t\'han enviat.');$('c').disabled=$('b').disabl
 else if(clau&&app){demana(clau).then(r=>r.err==='clau'?oblida():desa(r)).catch(()=>{});obre(app)}
 else surt();
 $('f').onsubmit=async e=>{e.preventDefault();const c=$('c').value.trim();if(!c)return;$('b').disabled=true;$('b').textContent='Obrint…';
- try{const r=await demana(c);if(r.err)throw r.err;desa(r);set('vd-clau',c);obre(r.html||get('vd-app'))}
+ try{const r=await demana(c);if(r.err)throw r.err;if(!plena(r.html||get('vd-app')))throw 'buida';desa(r);set('vd-clau',c);obre(r.html||get('vd-app'))}
  catch(x){$('e').textContent=MSG[x]||'No s\'ha pogut connectar. Torna-ho a provar.';$('b').disabled=false;$('b').textContent='Entrar'}};
 }
 </script>
