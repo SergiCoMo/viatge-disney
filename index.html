@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<title>Viatge</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#232766">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline' https://fonts.googleapis.com;font-src https://fonts.gstatic.com;img-src 'self' data:;manifest-src 'self';worker-src 'self';connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://api.themeparks.wiki;base-uri 'none';form-action 'none'">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#232766;color:#fff;font:20px/1.5 system-ui,sans-serif}
+form{max-width:440px;margin:auto;padding:16vh 20px 20px}h1{font-size:36px;margin:0 0 16px}label{font-weight:600}
+input,button{font:inherit;width:100%;min-height:64px;border:0;border-radius:16px;padding:12px 16px}input{background:#fff;color:#14173f;font-size:24px;margin:8px 0 6px}
+button{background:#ffd23f;color:#14173f;font-weight:700;font-size:24px}button:disabled{opacity:.6}p{min-height:60px;margin:0 0 8px;font-weight:600;color:#ffe08a}
+:focus-visible{outline:4px solid #ffe08a;outline-offset:2px}[hidden]{display:none}
+</style>
+</head>
+<body>
+<form id="f" hidden><h1>Viatge</h1><label for="c">Contrasenya</label><input id="c" type="password" autocomplete="current-password" autocapitalize="none"><p id="e" role="alert"></p><button id="b">Entrar</button></form>
+<script>
+{
+const $=i=>document.getElementById(i),get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+// L'enllaç personal porta l'identificador després del #: no s'envia a cap servidor i s'esborra de l'adreça.
+const h=location.hash.slice(1);if(/^[\w-]{40,120}$/.test(h)){set('vd-id',h);history.replaceState(null,'',location.pathname)}
+const id=get('vd-id'),MSG={clau:'La contrasenya no és correcta.',bloquejat:'Massa intents. Espera 15 minuts.',config:'Falta posar la contrasenya al programa.'};
+const demana=async clau=>{const r=await fetch('https://script.google.com/macros/s/'+id+'/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',body:JSON.stringify({op:'pagina',clau,v:get('vd-app')?get('vd-v')||'':''})});return r.json()};
+const desa=r=>{if(r.html){set('vd-app',r.html);set('vd-v',r.v)}};
+const oblida=()=>{for(const k of ['vd-clau','vd-app','vd-v'])try{localStorage.removeItem(k)}catch{}};
+const obre=html=>{const f=()=>{document.open();document.write(html);document.close()};document.readyState==='complete'?f():addEventListener('load',()=>setTimeout(f))};
+const surt=t=>{$('f').hidden=false;$('e').textContent=t||'';$('c').focus()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const clau=get('vd-clau'),app=get('vd-app');
+if(!id){surt('Obre l\'enllaç que t\'han enviat.');$('c').disabled=$('b').disabled=true}
+else if(clau&&app){demana(clau).then(r=>r.err==='clau'?oblida():desa(r)).catch(()=>{});obre(app)}
+else surt();
+$('f').onsubmit=async e=>{e.preventDefault();const c=$('c').value.trim();if(!c)return;$('b').disabled=true;$('b').textContent='Obrint…';
+ try{const r=await demana(c);if(r.err)throw r.err;desa(r);set('vd-clau',c);obre(r.html||get('vd-app'))}
+ catch(x){$('e').textContent=MSG[x]||'No s\'ha pogut connectar. Torna-ho a provar.';$('b').disabled=false;$('b').textContent='Entrar'}};
+}
+</script>
+</body>
+</html>
